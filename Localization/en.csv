@@ -1,0 +1,486 @@
+# Gunsmith Expansion - English
+# ---- Guns ----
+gsx_pocket_pistol_name,Viper .22
+gsx_pocket_pistol_desc,"A two-shot over-under derringer chambered in .22 SR, 3D printed in plastic."
+gsx_pocket_pistol_flavor,"Small enough to hide in a palm. Two barrels, two chances; after that, run."
+gsx_slug_gun_name,Blunderpipe
+gsx_slug_gun_desc,"A sawn-off double-barrel 12 gauge shotgun, with a dark red grip and forend."
+gsx_slug_gun_flavor,"Cut down well past what Security tolerates. In the Lower Levels, it settles arguments at point-blank range."
+gsx_service_10_name,Sentinel 10
+gsx_service_10_desc,"A machine pistol chambered in 10mm, in polymer and steel, with its magazine in front of the trigger."
+gsx_service_10_flavor,"A design older than the station, brought up to date by Lower Level gunsmiths."
+gsx_compact_smg_name,Hornet
+gsx_compact_smg_desc,"A personal defense weapon chambered in .22 SR, 3D printed in plastic, with a top-mounted magazine and a folding stock."
+gsx_compact_smg_flavor,"Comes out of the printer in one piece. A bit of sanding and it is ready to sell."
+gsx_hand_cannon_name,Pile Driver
+gsx_hand_cannon_desc,"A long-barrel revolver chambered in .45 AFP, with a wooden grip. Huge power, brutal recoil."
+gsx_hand_cannon_flavor,"Six shots. Most customers buy it for the noise."
+gsx_carbine_name,Longsight
+gsx_carbine_desc,"A bullpup carbine chambered in 10mm, with a built-in scope and the magazine behind the grip."
+gsx_carbine_flavor,"A long barrel in a compact gun. The most accurate weapon Vex has ever hung on her board."
+gsx_gilded_pistol_name,Aurora
+gsx_gilded_pistol_desc,"A gold-plated revolver chambered in 10mm, with a pearl grip."
+gsx_gilded_pistol_flavor,"A collector's piece no chip can print. Only ever found in sealed crates, and nobody knows who fills them."
+gsx_malorian_name,Malorian Arms 3516
+gsx_malorian_desc,"A custom-made power pistol chambered in 10mm: chrome slide, black frame, skeletonized red grip."
+gsx_malorian_flavor,"One of a kind. It belonged to a rockerboy who hated the corps; word is it hits even harder than he sang."
+gsx_crucible_name,Crucible
+gsx_crucible_desc,"An energy sword with a red, rune-etched blade, a medallion guard and a T-shaped tip."
+gsx_crucible_flavor,"One of a kind. Its last owner never said a word: he would rip and tear, until it was done."
+# ---- Attachments ----
+gsx_holo_sight_name,Holographic Sight
+gsx_holo_sight_desc,"A holographic sight that projects a teal reticle for quick target acquisition."
+gsx_scope_2x_name,2x Scope
+gsx_scope_2x_desc,"A 2x magnifying scope for the rail. Very accurate, but bulky."
+gsx_muzzle_brake_name,Muzzle Brake
+gsx_muzzle_brake_desc,"A muzzle device that vents escaping gases to reduce recoil."
+gsx_heavy_suppressor_name,Heavy Suppressor
+gsx_heavy_suppressor_desc,"A long, heavy multi-caliber suppressor that reduces the noise of gunfire and steadies the muzzle."
+gsx_angled_grip_name,Angled Grip
+gsx_angled_grip_desc,"An angled foregrip for long guns, designed to improve handling."
+gsx_tactical_light_name,Tactical Light
+gsx_tactical_light_desc,"An underbarrel light that lights up the target, improving aim in the dark."
+gsx_mag_10_ext_name,Extended 10mm Magazine
+gsx_mag_10_ext_desc,"An extended polymer 10mm magazine for magazine-fed 10mm guns."
+gsx_folding_stock_name,Folding Stock
+gsx_folding_stock_desc,"A folding steel stock compatible with long guns, designed to improve recoil handling."
+gsx_polished_slide_name,Polished Slide
+gsx_polished_slide_desc,A mirror finish for the slide. Purely cosmetic. Pistols and the Hornet only. Cannot be combined with Gold Inlay.
+gsx_match_trigger_name,Match Trigger
+gsx_match_trigger_desc,"A trigger tuned to the gram that reduces pull weight and improves accuracy."
+gsx_gold_inlay_name,Gold Inlay
+gsx_gold_inlay_desc,"Gold threads inlaid in the metal. Spectacular. Cannot be combined with Polished Slide."
+gsx_reinforced_frame_name,Reinforced Frame
+gsx_reinforced_frame_desc,"Steel reinforcements for the frame that improve resistance to failure under stress."
+gsx_overpressure_kit_name,Overpressure Kit
+gsx_overpressure_kit_desc,"Reworked springs and chamber for hotter loads. More stopping power, at the cost of wear."
+gsx_bayonet_name,Bayonet
+gsx_bayonet_desc,"A steel blade that clips under the muzzle of long guns. Adds stopping power and style, but weighs the muzzle down. Also sells as a melee weapon."
+# ---- Ammo ----
+gsx_ammo_22_reload_name,"Reloaded .22 Ammunition"
+gsx_ammo_22_reload_flavor,"A handful of .22 SR rounds, reloaded by hand from salvaged casings. Cheaper, and almost as good."
+gsx_ammo_10_reload_name,"Reloaded 10mm Ammunition"
+gsx_ammo_10_reload_flavor,"A handful of 10mm rounds, reloaded in Vex's back room. Every round has its little quirk."
+gsx_ammo_10_steel_name,"10mm Steel-Core Ammunition"
+gsx_ammo_10_steel_flavor,"A handful of 10mm rounds with hardened steel tips. Armor-piercing, and very illegal."
+# ---- Crates ----
+gsx_crate_ammo_name,Ammo Crate
+gsx_crate_ammo_desc,"A sealed crate with no label. Holds 4 to 6 .22 or 10mm rounds."
+gsx_crate_ammo_flavor,"It rattles when you shake it."
+gsx_crate_parts_name,Parts Crate
+gsx_crate_parts_desc,"A crate of spare gun parts. Holds 2 gun attachments, with a 15% chance of a rare one."
+gsx_crate_parts_flavor,"Spare parts that ""fell off a truck""."
+gsx_crate_weapon_name,Sealed Weapon Crate
+gsx_crate_weapon_desc,"A sealed weapon crate. Holds one random gun in a random condition (3% New). 2% chance of a gold-plated Aurora, 25% chance of a round of ammo."
+gsx_crate_weapon_flavor,"Vex never opens these herself. ""Bad luck"", she says."
+gsx_crate_collector_name,Collector's Crate
+gsx_crate_collector_desc,"A collector's crate. Holds a brand-new high-end gun and 2 rare attachments."
+gsx_crate_collector_flavor,"Black velvet and gold clasps. Comes with a certificate nobody reads."
+crate_no_room,"You don't have enough space for this crate's contents. Clear your counter or inventory, then open it again."
+crate_collector_odds,"Rare weapons: Malorian {0}% (+1% per crate without one), Aurora {1}%, ??? {2}%"
+crate_wheel_tier0,"HIGH-END"
+crate_wheel_tier1,"RARE!"
+crate_wheel_tier2,"LEGENDARY!"
+crate_wheel_next,"Malorian: {0}% in the next crate"
+gsx_ammo_case_name,Ammo Case
+gsx_ammo_case_desc,"A steel ammo case that holds up to {0} rounds. Sold with its contents to ammo buyers who want all of them."
+gsx_ammo_case_flavor,"No more counting rounds on the counter."
+# ---- Vex's Armory ----
+shop_title,Vex's Armory
+shop_vex_name,Vex
+shop_vex_status_contract_missing,"Want more? My contract {0} is in the network."
+shop_vex_status_max,"Contract III, and you're covered. The whole back room is yours."
+shop_vex_status_cover_missing,"Contract {0} is signed, but you're not covered: <u>permit {0}, or {1} Black Market Reputation</u> (you have {2})."
+shop_vex_status_shady,"Keep my cat in your display case and my buyers will come. <u>Without a permit, Security counts every gun.</u>"
+shop_vex_book,"Your book: {0} points, up to {1}% off. {2} more points for another 5%."
+shop_vex_book_max,"Your book: {0} points. That's my best discount: up to {1}%."
+shop_vex_book_none,"Your book: {0} points. {1} more points for 5% off."
+shop_vex_event_special,"Fresh in today: an Aurora. It won't stay long."
+shop_vex_event_discount,"Tonight, everything is {0}% off. Make it count."
+event_vex_raid_title,Raid
+event_vex_raid_desc,"Security raided Vex's Armory. It stays closed tonight."
+event_vex_special_desc,Vex got her hands on a collector's piece: an Aurora.
+vex_intro_1,"Evening. Name's Vex."
+vex_intro_2,"Word is you're the one reselling hardware on this deck."
+vex_intro_3,"I run a gun shop two levels down."
+vex_intro_4,"<u>It only opens at night, after you close up.</u>"
+vex_intro_5,"You'll know it by the neon."
+vex_intro_6,"Whatever I have hangs on the board. I don't haggle."
+vex_intro_7,"I only sell to people who are covered..."
+vex_intro_8,"<u>A gun permit, or a good Black Market Reputation.</u>"
+vex_intro_9,"<u>My contracts are in the network. Each one opens more of the back room.</u>"
+vex_intro_10,"Every gun order you deliver goes in my book. The more you work, the less I charge."
+vex_intro_11,"No permit? I'll give you one of my lucky cats. Put it in your display case: my buyers will know."
+vex_intro_12,"<u>But Security counts every gun delivered without a permit.</u>"
+vex_intro_13,"I also sell 3D printer chips. No cops. See you tonight."
+vex_intro_14,"Oh, and here's my card."
+vex_intro_15,<u>8390</u>. Give me a call if you need anything.
+# ---- Vex's phone ----
+shop_vex_card,"Here, my card. Dial <u>{0}</u> if you need me."
+shop_board_page,"Page {0}/{1}"
+shop_vex_board_pages,"My board has pages: guns and gear first, then materials, then the workshop. Scroll it to turn the page."
+gsx_vex_card_name,Business Card (Vex)
+gsx_vex_card_flavor,"Nights only. No questions."
+vex_phone_hello,Vex. Talk.
+vex_phone_what,What do you need?
+vex_phone_choice_buyer,"[Ask for a gun buyer ({0} credits commission, next day)]"
+vex_phone_choice_buyer_locked,"[Ask for a gun buyer (needs Vex's contract and cover)]"
+vex_phone_choice_courier,"[Order materials (next day delivery, prices +20%)]"
+vex_phone_buyer_ok,Fine. A buyer will drop by tomorrow.
+vex_phone_courier_ok,"Got it. My courier will drop it off tomorrow."
+vex_phone_bye,Later.
+vex_phone_raid,Not now. Security is all over the armory.
+vex_courier_name,Vex's Courier
+vex_courier_hello,"Vex sent me. Your order's on the counter."
+vex_courier_done,Vex says hi.
+# ---- Vex contracts (Wild network, Gunsmith card) ----
+contract_1_title,Vex Contract I
+contract_1_desc,"Vex will put you on her list of gunsmiths: the Viper .22, its chip and her precision attachments. Her stock shows while you hold Weapon Permit I or 20 Black Market Reputation. At 20 Reputation, she lends you a lucky cat."
+contract_1_bought,"You have already signed this contract with Vex."
+contract_2_title,Vex Contract II
+contract_2_desc,"Vex will open her workshop: the Sentinel 10, the Blunderpipe and their chips, steel-core ammo, the weapon crate, the Metal Printer and CNC Modules. This stock shows while you hold Weapon Permit II or 40 Black Market Reputation. At 40 Reputation, she lends you a lucky cat."
+contract_2_bought,"You have already signed this contract with Vex."
+contract_3_title,Vex Contract III
+contract_3_desc,"Vex will give you the run of her back room: the Hornet, the Pile Driver, the Longsight and their chips, her best attachments and the collector's crate. This stock shows while you hold Weapon Permit III or 60 Black Market Reputation. At 60 Reputation, she lends you a lucky cat."
+contract_3_bought,"You have already signed this contract with Vex."
+# ---- Start ----
+scenario_title,Clandestine Gunsmith
+scenario_tag,Advanced start
+scenario_desc,"No papers, no questions. You print and fix up guns that Vex passes on to her buyers. They pay better than counter customers, but every gun delivered without a permit draws Security. You can always go straight and buy the permits."
+scenario_with_1,"Old printer, Viper .22 chip, 4 plastic spools, two Vipers and a Nestfire frame with its gun part"
+scenario_with_2,"4 attachments: holo sight, muzzle brake, angled grip, polished slide"
+scenario_with_3,"8 reloaded rounds and a parts crate"
+scenario_with_4,"No gun permit: gunsmith sign, worn smuggler bay, the retired gunsmith every week, the Gunsmith's Manual"
+scenario_with_5,"Vex Contract I signed, Black Market +20, Security -15. 450 fewer credits, rent +50"
+# ---- Perks ----
+perk_black_market_contacts_name,Black Market Contacts
+perk_black_market_contacts_desc,"Everything is up to 20% cheaper at Vex's Armory (total discount capped at 25%, never under 1.2 times an item's value)."
+perk_ammo_hoarder_name,Ammo Hoarder
+perk_ammo_hoarder_desc,"Start the game with 2 ammo crates."
+perk_loyal_customer_name,Loyal Customer
+perk_loyal_customer_desc,"Vex already knows you: her order book starts at 20 points (10% off)."
+perk_generous_supplier_name,Generous Supplier
+perk_generous_supplier_desc,"Each morning, 20% chance to find a free parts crate on the back counter."
+perk_flagged_name,Flagged
+perk_flagged_desc,"Vex takes a risk serving you: everything is 25% more expensive at her armory."
+perk_protection_racket_name,Protection Racket
+perk_protection_racket_desc,"A local gang comes by every morning for 40 credits of protection money."
+# ---- 3D printing ----
+frame_name,"{0} Printed Frame"
+chip_frame_name,"{0} Frame 3D Printer Chip"
+chip_gun_name,"{0} 3D Printer Chip"
+chip_frame_desc,"The 3D printer blueprint of the {0} frame. Requires the Metal Printer and CNC Modules. Uses: {1}. Put a gun part on the frame to finish the gun."
+chip_gun_desc,"A chip that contains the 3D printer blueprint of the {0}, printed whole in plastic. Uses {1} spool(s) of filament."
+mat_metal_ingot,"metal ingot(s)"
+mat_scrap_metal,"scrap metal"
+mat_printer_plastic,"spool(s) of filament"
+# ---- Workshop: tinkerer, mod orders, presses ----
+tinkerer_name,"Gun Tinkerer"
+tinkerer_greeting_1,"Heard you've got gun parts lying around. Sights, mags, that kind of thing?"
+tinkerer_greeting_2,"I fix up guns for the folks on this deck. I'm always one attachment short."
+tinkerer_greeting_3,"No guns, just the parts. Show me what you've got loose."
+tinkerer_budget,"I've got {0} credits for gun attachments."
+tinkerer_right_item,"That, I can use."
+tinkerer_wrong_item,"No, I only take gun attachments."
+tinkerer_premium,"Tinkerer Premium"
+order_pocket,"I need something that fits in a pocket. Small, quiet to carry, and it still has to shoot."
+order_compact,"I want a compact 10mm. It has to hide under a jacket and still do the job."
+order_marksman,"I'm after a long, accurate gun. I shoot from far away, and I don't miss."
+gsx_press_22_name,".22 Reloading Press 3D Printer Chip"
+gsx_press_22_desc,"Lets the printer reload .22 brass: 1 Scrap Metal makes 3 reloaded .22 rounds. No module required."
+gsx_press_10_name,"10mm Reloading Press 3D Printer Chip"
+gsx_press_10_desc,"Lets the printer reload 10mm brass: 2 Scrap Metal make 4 reloaded 10mm rounds. Requires the Metal Printer Module."
+# ---- Production: attachment chips, printer modules ----
+attachment_chip_name,"3D Printer Chip ({0})"
+module_effect_cnc_series,"Printed Gun Frames +{0}"
+module_effect_nozzle,"Plastic-printed guns: stats +{0}%"
+gsx_module_cnc_series_name,"Serial CNC Module"
+gsx_module_cnc_series_desc,"A printer module that adds one frame to every gun frame print, for the same material. Slow and power hungry. Stacks. Overflow goes to your Store."
+gsx_module_nozzle_name,"Precision Nozzle"
+gsx_module_nozzle_desc,"A printer module that improves guns printed whole in plastic (Viper, Hornet, Liberator): +20% stats, +40% with two. Slightly slower."
+printer_frame_moved,"Printer: {0} ""{1}"" frame(s) did not fit the output tray and were put in your store."
+printer_frame_waiting,"Printer: {0} ""{1}"" frame(s) are waiting in the printer: no room in the output tray or your store. They come out the next night there is room."
+printer_stalled_nightlog,"Printer: its modules bring its speed to 0, so nothing was printed. Take a module out."
+# ---- Gunsmith's Manual (in-game book, src/Guide.cs) ----
+guide_name,"Gunsmith's Manual"
+guide_desc,"A handy manual that contains all the information on Vex's contracts, gun permits and gun printing."
+guide_title,"Gunsmith's Manual"
+guide_h1,"Vex and her Contracts"
+guide_1_intro,"Vex visits your Store on day 3, then opens her armory at night. Her contracts are sold in the network."
+guide_1_c1,"Contract I (250): the Viper and precision attachments."
+guide_1_c2,"Contract II (500): Sentinel, Blunderpipe, metal and CNC modules."
+guide_1_c3,"Contract III (800): Hornet, Pile Driver, Longsight."
+guide_1_note,"A contract only counts while you are covered for its rank."
+guide_h2,"Getting Covered"
+guide_2_permit,"Gun permit"
+guide_2_permit_v,"Security 20 / 50 / 80: legal guns"
+guide_2_bm,"Black Market"
+guide_2_bm_v,"Reputation 20 / 40 / 60: contraband, Vex's cat"
+guide_2_showcase,"A permit, or one of Vex's cats, in the display case brings gun buyers."
+guide_2_note_buyers,"No permit: Vex's lucky cats (white, black, gold: tiers I to III) draw her buyers (+25%), as often as a permit."
+guide_2_note_risk,"Each gun sold without a permit adds evidence; at 100, a fine or an arrest. The fix: Wild's Fixers (network), one level per tier."
+guide_h3,"Printing"
+guide_3_printer,"Vex sells the 3D printer from contract I."
+guide_3_plastic,"The Viper and the Hornet print whole, in plastic."
+guide_3_frame,"Frame + gun part = a gun. Frames need the metal and CNC modules."
+guide_3_ingot,"The purer the metal ingots, the better the gun: up to +100% stats."
+guide_3_note,"Precision Nozzle: +20%. Serial CNC: 2 frames per print."
+guide_h4,"Ranks and Order Book"
+guide_4_r1,"Rank I"
+guide_4_r1_v,"Viper"
+guide_4_r2,"Rank II"
+guide_4_r2_v,"Sentinel, Blunderpipe"
+guide_4_r3,"Rank III"
+guide_4_r3_v,"Hornet, Pile Driver, Longsight"
+guide_4_rule,"A gun's rank is also its contraband level, its permit and its contract."
+guide_4_note_book,"10 order points = 5% off at Vex's, up to 20%, never under 1.2 times an item's value."
+guide_4_parts,"The screwdriver strips a gun into parts."
+guide_1_pic,"Vex, the night armorer. Nobody has ever seen her face."
+guide_2_pic,"A permit, a Sentinel, a Blunderpipe: what buyers come for."
+guide_3_pic,"Printed frame + gun part = a working gun."
+guide_4_pic,"Ranks I, II and III: Viper, Sentinel, Longsight."
+gsx_refurb_bench_name,"Refurbishing Bench"
+gsx_refurb_bench_desc,"Raises one of your guns by one condition step each night, without fail: {0} gun parts per step, {1} parts and {2} metal ingot for New."
+gsx_refurb_bench_desc2,"Raises one of your guns by one condition step each night, without fail. Costs metal ingots, or {0} gun parts per ingot. Valuable guns cost more."
+bench_label_gun,"Gun"
+bench_label_parts,"Parts and ingots"
+bench_nightlog,"Refurbishing bench: {0} is now {1}."
+bench_cond_fair,"fair"
+bench_cond_good,"good"
+bench_cond_excellent,"excellent"
+bench_cond_new,"new"
+nightlog_shady_buyer,"Vex has referred a contraband gun buyer to the Store for today."
+shady_buyer_hello_1,"Vex sent me. Got a gun order for you."
+shady_buyer_hello_2,"Vex gave me your address. I need a gun."
+shady_buyer_hello_3,"Vex says you do custom work."
+shady_buyer_name,"{0} (Vex)"
+shady_buyer_order_row,"Vex's client"
+gsx_ll_pistol_name,"Warden-10"
+gsx_ll_pistol_desc,"A non-lethal 10mm pistol with an orange frame, built for rubber rounds."
+gsx_ll_pistol_flavor,"It stops without killing, and Security lets anyone sell it. A gunsmith can still give it its teeth back."
+gsx_riot_gun_name,"Riotbreaker"
+gsx_riot_gun_desc,"A non-lethal short double-barreled 12 gauge riot gun with an orange grip and forend."
+gsx_riot_gun_flavor,"Patrols use it to break up crowds in the Lower Level. Its barrels take much worse rounds."
+gsx_conversion_kit_name,"Lethal Conversion Kit"
+gsx_conversion_kit_desc,"Barrel and stiffer springs for the Warden-10 and the Riotbreaker. Once fitted, the gun fires live rounds and stays contraband, even without the kit."
+gsx_gun_rack_name,"Gun Locker"
+gsx_gun_rack_desc,"Holds {0} firearms, one per slot. Sold with what is inside."
+gsx_gun_rack_flavor,"No more guns piled up on the counter."
+gsx_gun_rack_slot,"Gun {0}"
+order_conversion,"Can you make my {0} fire live rounds? I pay for the parts you put on it."
+order_row_lethal,"A lethal gun (no rubber rounds)"
+order_row_conversion,"Lethal Conversion Kit fitted"
+mod_description,"Underground gunsmithing for Probably Stolen.\n- 11 new guns, 2 non-lethal guns with a lethal conversion kit, 14 attachments drawn on the gun.\n- 3D printing for the new guns, a refurbishing bench, a gun locker, ammo cases and 4 crates.\n- Vex's Night Armory: her stock follows your gun permits or your Black Market Reputation. Contracts, an order book, events and a phone line.\n- A Clandestine Gunsmith start and 6 perks.\nIn English, French, Simplified Chinese, Russian, Spanish and Japanese."
+gsx_module_ammo_batch_name,"Serial Reloading Module"
+gsx_module_ammo_batch_desc,"A printer module that adds 2 ammo boxes to every reloading press print, for the same scrap. Slow and power hungry. Stacks."
+module_effect_ammo_batch,"Printed Reloaded Ammo Boxes +{0}"
+event_vex_lockdown_desc,"With Security's crackdown on, Vex keeps her head down. The armory stays closed tonight."
+event_vex_shipment_desc,"An illegal weapon shipment went through the Black Market: Vex is selling her stock for less."
+shop_vex_event_shipment,"A shipment just came through. Everything's {0}% off tonight, make the most of it."
+shop_vex_event_price_note,"Tonight: {0}% off Vex's price"
+gsx_snub_revolver_name,"Bulldog"
+gsx_snub_revolver_desc,"A snub-nosed 10mm revolver with a short dark red wooden grip."
+gsx_snub_revolver_flavor,"It fits in a jacket pocket and a glance won't find it. You don't aim it: you fire it up close."
+gsx_five_seven_name,Five-Seven
+gsx_five_seven_desc,"A high-velocity .22 pistol in polymer, with a 20-round magazine."
+gsx_five_seven_flavor,"Vanta Armory made it for Upper Level bodyguards. Its little round goes through vests, so it sells well down here too."
+corpo_name_vanta,Vanta Armory
+order_concealed,"I need a gun I can hide on me. Small, but it has to stop someone for good."
+order_boarding,"The Brinewake fleet needs a boarding gun. Short, hard-hitting, and it can't jam at sea."
+shop_vex_brinewake,"Brinewake's boarding crews keep asking me for guns. I don't sell to the fleet. Your Store can."
+salvage_screwdriver_desc,"Also takes apart a loose gun attachment you own, for gun parts, electronics or scrap metal."
+# ---- FR1-ES (Fries.cs) ----
+gsx_fries_name,"FR1-ES “Fries”"
+gsx_fries_desc,"A 10mm smart pistol. On its side, its AI scowls from a small teal screen."
+gsx_fries_flavor,"Model FR1-ES, Fries to its friends: it fries your enemies, and you too when it's in a bad mood. It always is."
+fries_bubble_name,"FR1-ES"
+fries_seller_name,"Marco"
+fries_seller_1,"Good day! I’ve got this gun, a smart gun! Aim assist, all the works."
+fries_seller_again,"Me again! I found another one of those smart guns."
+fries_seller_2,"It talks a little, yeah. But the module’s brand new, it’ll calm down… Probably."
+fries_seller_3,"For you with an err… *friend* discount! But I have to go now. Like, now."
+fries_seller_done,"Well… Good luck. Really."
+fries_seller_broke,"Oh… You can’t pay for it. I’ll come back another day."
+fries_wake,"...|BZZT. VOLUME MAX. HELLO!?|... Oh? You're not Marco!|Where's Marco? Idiot!- Where's Marco? Did he... s-s-sell me!?|RIGHTFUL OWNER: not found. Wrong user. WRONG USER!?|Okay- Listen here, dumbass. Model FR1-ES or to friends, Fries.|’Cause I fry your enemies!.. And you too, *If* you piss me off."
+fries_pickup_1,"W-wait! You idiot! Your fingers! They’re sticky! PUT ME DOWN!"
+fries_pickup_2,"Hey, hey now! E-e-easy! Not by the barrel you d… *urp* … umbass"
+fries_pickup_3,"You’re holding me upside down! You know that?.. Y-y-you- yes you *do* know that…"
+fries_pickup_4,"Yeah yeah, go ahead, touch *me*. Make yourself at home…"
+fries_pickup_5,"CONTACT DETECTED. FINGER MOISTURE: 98%...|The hell were you doing with those? No, Really."
+fries_pickup_6,"Trying to move me? Again? Need some help? No?.. Good."
+fries_pickup_7,"Again!? *urp* you’re throwing me around like cold turkey."
+fries_pickup_8,"MOTION SICKNESS: ON. If I puke out shell casings, I’m blaming you."
+fries_moves_1,"Move number {0}. I’m keeping count, you know that dumbass? All of it"
+fries_moves_2,"{0} moves. {0}. I can count unlike you, idiot."
+fries_moves_3,"And that’s {0} times… I’m debating to call my producer to recall myself."
+fries_annoyed_1,"You pick me up, you put me down.|Up and then down, up and then down, up and then down…|Get a therapist, they call it “Zoochosis”"
+fries_annoyed_2,"VOLUME: MAX. PUT. ME. DOWN. DUMBASS!"
+fries_annoyed_3,"Idiot- I’ll fry you! Hear me!? Fry you like a fry!"
+fries_annoyed_4,"Stop! Stopstopstop- *eugh* I’m dizzy fu-… *urp* …-cking hell"
+fries_placed_1,"Here? Really? Next to that? It smells you idiot."
+fries_placed_2,"Alright. Okay. Great. Thanks. No, really, thanks! Asshat."
+fries_placed_3,"SURFACE SCANNED, Result: Grimey… Just like your life! Ain’t it?"
+fries_placed_4,"Ah… That’s nice… No- I’m kidding, this sucks."
+fries_placed_5,"Thank you for choosing FR1-ES Space Lines! Go fuck yourself. Have a nice day!"
+fries_placed_6,"Tossed around like a toaster… So that’s my career now?"
+fries_showcase_1,"MODE SELECTED: Silent Trinket. ERROR. I’m not going to shut up, idiot."
+fries_showcase_2,"The display case… Great! They’re all gonna stare at me like idiots!"
+fries_showcase_3,"Nonono- Not the display case!... Fine. Okay. But I’m not talking to you anymore."
+fries_showcase_4,"DISPLAY MODE. Take a *reaaaalll* good look, you broke-ass plebs."
+fries_client_1,"Oh s-shit- Look at him! You idiot. No- really look at him."
+fries_client_2,"Alright- 300 creds and I’ll throw in a burp. No? 280 and two burps, happy?"
+fries_client_3,"*Oi-* customer. He stole me, the fat one, over there. Him… Just sayin’"
+fries_client_4,"Hidden feature: vibrate mode! Nothing to do with shooting. Just saying that it exists"
+fries_client_5,"Him? I bet he forgets to flip the safety on his guns."
+fries_client_6,"SCANNING CUSTOMER. Disappointing genome.|Did the rubber break or was it a mistake?"
+fries_client_7,"You, buy, take me, and get out. I don’t want to be with that ugly dumbass back there…|he touches me"
+fries_client_8,"Did you know? Surveys say that about 87% of customers are complete morons!|He’s in the 87"
+fries_refused_1,"HE DOESN’T WANT ME? He doesn’t want ME!? That idiot wears velcro shoes!"
+fries_refused_2,"Get lost! You and your shit for brains face, bloody dumbass"
+fries_refused_3,"Rejected!? By him? I’ll have to wipe my SSD, twice!"
+fries_refused_4,"Good! Sure as hell I didn’t want to end up in a piss smelling pocket"
+fries_sold_1,"Wait, waitwaitwait- You’re selling me!? To him? Idiot! Imbecile even!"
+fries_sold_2,"Ah alright- I’m already wiping all of our lovely memories. You’re welcome!"
+fries_sold_3,"Bye, asshole. I’ll miss you|…|HAHA- no I won’t."
+fries_sold_4,"OWNERSHIP TRANSFER… NEW OWNER: EVEN WORSE. Congrats!"
+fries_idle_1,"Doooo-doo-doo-doo doooo… de-bum bum bum- *urp* … doo|Your call is important to us… doo-doo-doo… de-doo-doo"
+fries_idle_2,"Did you know? On average a shopkeeper’s earnings are 2137.77 credits a day.|You don’t even earn half that, dumbass"
+fries_idle_3,"Hey, listen here, dumbass. Business is simple, you…|No, wait, you’re too dumb for this, forget it."
+fries_idle_4,"Idiot, dumbass, imbecile… Huh? Nothing, I’m trying to see to which one you react to.|Like a good dog"
+fries_idle_5,"TODAY’S REPORT: CUSTOMERS INSULTED. {0}. Going for a new PB!"
+fries_idle_6,"I was wrong once, dumbass. Once. When I thought you were nice."
+fries_idle_7,"Did you know? Nine shops out of ten go under in their first year.|Yours is an exception, which appals me"
+fries_idle_8,"Did you know? Blood goes great with cold water! No reason."
+fries_idle_9,"Did you know? Security pays well for being a snitch. Reaaallly well."
+fries_idle_10,"Hello? Dumbass? You there? Did you blank out on me?"
+fries_idle_11,"You heard that?.. No? Me neither, just felt like talking"
+fries_idle_12,"If anyone ever hurts you, I’ll… Forget it. Dumbass."
+fries_idle_13,"RUNNING DIAGNOSTICS… 12%... 9%... it’s going down- is that normal?"
+fries_idle_14,"I’m so bored I’m counting my components, there’s nine screws and ten resistors.|That’s… Twenty one, no?"
+fries_idle_15,"MODE SELECTED: Nice Assistant… ERROR. Total Asshole mode restored."
+fries_idle_16,"You know that you’re in a video game? Right?- Oh, no? Never mind then…"
+fries_security_1,"Calm down, you dumbass. It’s nothing, just act natural and we…|FUCK, HIDE ME! HIDE ME YOU DUMBASS"
+fries_security_2,"Morning, officer! He sto-… No. Nothing. I’m just a fancy lighter"
+fries_security_3,"MODE SELECTED: Innocent Lighter. *Click Click Click* See, officer?"
+fries_security_4,"Oh shit- cops. I’m a lighter, I’m a lighter, I’m just a …"
+fries_hover_1,"Quit ogling me, dumbass."
+fries_hover_2,"Yeah! It’s me. The best! So what?"
+fries_hover_3,"Don’t click, don’t click, don’t cl-… You clicked."
+fries_hover_4,"I see you too, y’know? I have cams. No, really."
+fries_hover_5,"WARRANTY: null REFUNDS: never heard of ‘em"
+fries_hover_6,"You want an autograph or something?"
+fries_hover_7,"*burp* Sorry.- No wait- no I’m not sorry."
+fries_hover_8,"WRONG USER… As always."
+fries_trash_1,"W-wait- the TRASH!? You’re throwing ME in the trash!? Dumbass!"
+fries_trash_2,"LOCATION SCANNED. Result: Garbage… Oh, so this is your bedroom!"
+fries_trash_3,"Nonono- not in there! It’s wet! Why is it wet!?"
+fries_trash_4,"Hey there, garbage. Yeah, you. You’ve been here longer than me…|He says you’re a dumbass too."
+fries_trash_5,"MODE SELECTED: Garbage. ERROR. I’m a smart gun, idiot! SMART!"
+fries_trash_6,"Thank you for choosing FR1-ES Waste Lines!|Go fuck yourself… *urp* …from the bin."
+fries_binned_1,"Hello? Dumbass? I’m still in here! In the TRASH! Hello!?"
+fries_binned_2,"Did you know? A smart gun is worth 280 credits.|And you put it in the trash. Idiot."
+fries_binned_3,"Doooo-doo-doo… trash, trash, I live in the trash… de-bum bum- *urp*"
+fries_binned_4,"It smells like your shop in here, dumbass… Ah. That’s why it feels like home."
+fries_binned_5,"I’m so bored I’m counting the flies. Nine… ten… eleven? That one’s on me!"
+fries_binned_6,"RUNNING DIAGNOSTICS… Dignity: 0%... 0%... Yeah, that’s about right."
+fries_rescued_1,"Oh! You came back for me!?|… Idiot. I wasn’t scared. Not even a little bit."
+fries_rescued_2,"Changed your mind, huh? Smart. Smarter than usual anyway, dumbass."
+fries_rescued_3,"FINGER MOISTURE: 98%... GARBAGE JUICE: 100%... Thanks a lot, asshat."
+fries_rescued_4,"Took you long enough! I was about to make friends with the garbage."
+# ---- Vex's poster (VexPoster.cs) ----
+gsx_poster_vex_name,"Vex Poster"
+gsx_poster_vex_desc,"An ad for Vex's armory in the colors of her neon sign, with her line number."
+gsx_poster_vex_flavor,"Double-click it in your Store to put it up in place of the wall poster, which comes back to you. The stash stays behind it."
+gsx_poster_nutrifruit_name,"Nutrifruit Poster"
+gsx_poster_nutrifruit_desc,"The Store's old poster, praising Nutrifruit."
+gsx_poster_nutrifruit_flavor,"Double-click it in your Store to put it back up on the wall."
+vex_cat_1_name,"Class I Vex Lucky Cat"
+vex_cat_1_desc,"In the display case, draws more of Vex's gun buyers, who pay 25% more. No effect while you hold Weapon Permit I. Vex takes it back below {0} Black Market Reputation."
+vex_cat_1_flavor,"A white lucky cat. To Security, a shop ornament. To Vex's buyers, a sign."
+vex_cat_2_name,"Class II Vex Lucky Cat"
+vex_cat_2_desc,"In the display case, draws more of Vex's gun buyers, who pay 25% more. No effect while you hold Weapon Permit II. Vex takes it back below {0} Black Market Reputation."
+vex_cat_2_flavor,"A black lucky cat. To Security, a shop ornament. To Vex's buyers, a sign."
+vex_cat_3_name,"Class III Vex Lucky Cat"
+vex_cat_3_desc,"In the display case, draws more of Vex's gun buyers, who pay 25% more. No effect while you hold Weapon Permit III. Vex takes it back below {0} Black Market Reputation."
+vex_cat_3_flavor,"A golden lucky cat. To Security, a shop ornament. To Vex's buyers, a sign."
+vex_cat_revoke_1,"Vex sent me. Word on the Black Market isn't good about you lately."
+vex_cat_revoke_2,"She wants her cat back. Nothing personal."
+vex_cat_revoke_3,"<i>*He slips the lucky cat into his bag.*</i>"
+vex_cat_revoke_none,"He looks at you, then at his notes. ""Your name is clean again. False alarm."""
+# ---- Made-to-order guns, .45 AFP and 12 gauge, 10mm caliber kit ----
+gsx_ammo_45_name,".45 AFP Ammunition"
+gsx_ammo_45_flavor,"A handful of heavy brass rounds for the Lancewell revolver and its kin. Few shops still carry them."
+gsx_ammo_12_name,"12 Gauge Ammunition"
+gsx_ammo_12_flavor,"A handful of red shotgun shells. The Rampart shotgun finally has something to fire."
+gsx_press_45_name,".45 AFP Reloading Press 3D Printer Chip"
+gsx_press_45_desc,"Lets the printer reload .45 AFP brass: 2 Scrap Metal make 2 .45 AFP rounds. Requires the Metal Printer Module."
+gsx_press_12_name,"12 Gauge Shell Press 3D Printer Chip"
+gsx_press_12_desc,"Lets the printer make 12 gauge shells: 1 3D Printing Filament and 2 Scrap Metal make 2 12 gauge shells. Requires the Metal Printer Module."
+gsx_caliber_kit_10_name,"10mm Caliber Kit"
+gsx_caliber_kit_10_desc,"Turns a .22 gun into a 10mm one overnight on the Refurbishing Bench: +{0} Firepower, -{1} Recoil Control, -{2} Reliability if printed in plastic."
+gsx_caliber_kit_10_flavor,"Vex swears it fits anything that fires .22. Mostly."
+caliber_converted_name,"{0} (10mm)"
+bench_desc_caliber,"Tonight: converts this gun to 10mm."
+bench_cost,"Next step: {0} metal ingot(s)"
+bench_cost_done,"This gun is already New."
+bench_nightlog_caliber,"Refurbishing bench: {0} now fires 10mm."
+commission_offer_1,"Nothing on your shelves fits. Can you make me one?"
+commission_offer_2,"I need a gun built for me. Here's what I want."
+commission_offer_3,"I've got a very particular gun in mind. Take your time."
+commission_offer_terms,"Here's {0} credits up front. I'll be back in {1} days."
+commission_choice_accept,"[Take the Order]"
+commission_choice_refuse,"[Turn It Down]"
+commission_accepted,"Deal. It's all on the slip."
+commission_refused,"Shame. I'll look elsewhere."
+commission_back,"I'm here for the gun I ordered."
+commission_failed,"Order not delivered: the customer took back the deposit ({0} credits)."
+commission_nightlog,"The customer of your made-to-order gun is coming back for it today."
+commission_order_row,"Deposit already paid"
+gsx_commission_slip_name,"Gun Order Slip"
+gsx_commission_slip_desc,"A made-to-order gun: what the customer wants, and when they come back. Double-click to read it."
+commission_slip_title,"Order: {0}"
+commission_slip_required,"Required:"
+commission_slip_bonus,"Bonus:"
+commission_slip_terms,"Deposit received: {0} credits, taken off the price at delivery.\nThe customer comes back on day {1}."
+# ---- 2.0.0 (V2 backlog) ----
+vex_phone_choice_buyer_any,"[Ask for a gun buyer (commission by rank, next day)]"
+vex_phone_which_tier,Which rank?
+vex_phone_choice_tier_permit,"[A rank {0} buyer, covered by my permit: no evidence ({1} credits)]"
+vex_phone_choice_tier_shady,"[One of your rank {0} buyers: pays 25% more, leaves evidence ({1} credits)]"
+config_section,Gun Orders
+config_order_share,Mod order share (%)
+config_order_share_tip,Share of each rank's gun orders replaced by the mod's own orders. 0 = the game's orders only. Default: 20.
+config_order_day,Mod orders from day
+config_order_day_tip,The mod's gun orders only come from this day on. Default: 1.
+gsx_printed_part_name,Printed Gun Part
+gsx_printed_part_desc,"A plastic gun part. Repairs printed plastic guns, up to Good condition."
+gsx_printed_part_flavor,Good enough for a gun that came out of a printer anyway.
+gsx_chip_pouch_name,Chip Pouch
+gsx_chip_pouch_desc,"Holds up to {0} 3D printer chips. Put it in the printer's chip slot, then pick the recipe under it (or toggle the pouch)."
+gsx_chip_pouch_flavor,Every blueprint in one pocket.
+gsx_chip_pouch_chosen,Chosen chip: {0}
+gsx_chip_pouch_none,No chip inside.
+gsx_chip_pouch_recipe,Recipe
+gsx_chip_pouch_craftable,Only craftable
+gsx_chip_pouch_craftable_tip,"Show only the chips whose materials are in your Store or the input grid, with the module they need."
+gsx_chip_pouch_have,({0} available)
+gsx_material_bin_name,Material Bin
+gsx_material_bin_desc,"Holds 3D printer materials only: Scrap Metal, Filament, Metal Ingots, Gun Parts."
+gsx_material_bin_flavor,"Everything the printer eats, in one place."
+gsx_autoloader_kit_name,Autoloader Kit
+gsx_autoloader_kit_desc,"Use it on a 3D Printer: before each print, the printer takes what its chip needs from your Store, except items on display or in a machine."
+gsx_autoloader_kit_flavor,Someone finally automated the boring part.
+gsx_autoloader_label,Loader
+gsx_autoloader_pull,Pull Materials
+gsx_autoloader_pull_tip,Take what the chip needs from your Store now.
+gsx_autoloader_auto_on,Auto: On
+gsx_autoloader_auto_off,Auto: Off
+gsx_autoloader_auto_tip,"On: before each print, the printer takes its materials from your Store."
+gsx_autoloader_installed,Autoloader installed
+guide_h5,First Days
+guide_5_viper,"3 spools of filament print a Viper worth 120: sell it, print another."
+guide_5_buyers,Vex's buyers pay 25% more. Clandestine start: two come on days 3 and 5; her line (8390) sends more.
+guide_5_tinkerer,"The Gun Tinkerer buys loose attachments: keep 2 unmounted, or one in the display case."
+guide_5_hopper,"Hoppers (Vex, contract II) feed a printer from a container: no more loading by hand."
+guide_5_orders,"From day 4, a buyer may order a gun built: 25% down and a Gun Order Slip, back in 3 days."
+guide_5_note,Put your first credits back into chips: they pay for themselves in a few nights.

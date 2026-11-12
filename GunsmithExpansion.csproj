@@ -1,0 +1,100 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>GunsmithExpansion</AssemblyName>
+    <RootNamespace>GunsmithExpansion</RootNamespace>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+
+    <!-- Keep in step with ModVersion in manifest.xml -->
+    <Version>2.0.1</Version>
+    <Authors>mazz</Authors>
+    <Company>mazz</Company>
+    <Product>Gunsmith Expansion</Product>
+    <AssemblyTitle>Gunsmith Expansion</AssemblyTitle>
+    <Description>Gunsmith Expansion, a mod for Probably Stolen: new guns, attachments, 3D printing and Vex's night armory.</Description>
+    <Copyright>Copyright © 2026 mazz</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=GunsmithExpansion</PathMap>
+
+    <!-- Override with -p:GameDir="..." if the game is installed elsewhere -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen</GameDir>
+    <GameManaged>$(GameDir)\Probably Stolen_Data\Managed</GameManaged>
+    <ModInstallDir Condition="'$(ModInstallDir)' == ''">$(GameDir)\Mods\GunsmithExpansion</ModInstallDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManaged)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameManaged)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameManaged)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameManaged)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(GameManaged)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(GameManaged)\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Localization">
+      <HintPath>$(GameManaged)\Unity.Localization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copy the build and its assets into the game's Mods folder -->
+  <Target Name="InstallMod" AfterTargets="Build">
+    <ItemGroup>
+      <ModTextures Include="Textures\**\*.png" />
+      <ModLocalization Include="Localization\*.csv" />
+      <ModRecipes Include="Recipes\*.txt;Recipes\*.png" />
+      <ModSounds Include="Sounds\*.wav;Sounds\*.ogg;Sounds\*.mp3" />
+    </ItemGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModInstallDir)" />
+    <Copy SourceFiles="manifest.xml" DestinationFolder="$(ModInstallDir)" />
+    <Copy SourceFiles="preview.png" DestinationFolder="$(ModInstallDir)" Condition="Exists('preview.png')" />
+    <!-- Clear first so removed files don't linger in the install -->
+    <RemoveDir Directories="$(ModInstallDir)\Textures;$(ModInstallDir)\Sounds" />
+    <Copy SourceFiles="@(ModTextures)" DestinationFiles="@(ModTextures->'$(ModInstallDir)\Textures\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(ModLocalization)" DestinationFolder="$(ModInstallDir)\Localization" />
+    <Copy SourceFiles="@(ModRecipes)" DestinationFolder="$(ModInstallDir)\Recipes" />
+    <Copy SourceFiles="@(ModSounds)" DestinationFolder="$(ModInstallDir)\Sounds" />
+    <Message Importance="high" Text="Gunsmith Expansion installed into $(ModInstallDir)" />
+  </Target>
+
+</Project>

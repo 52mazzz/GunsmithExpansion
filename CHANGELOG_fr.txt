@@ -1,0 +1,158 @@
+2.0.2 (unreleased)
+- Corrigé : le Coursier de Vex ne vendait que le lot entier. Vous pouvez maintenant acheter à l'unité (ses prix +20 %) ou prendre tout le lot à −15 %.
+
+2.0.1 (2026-11-12)
+- Corrigé : sur la bêta ouverte du jeu, Steam envoyait encore la version 1.0.1, et les objets ajoutés depuis (Casier à armes, Banc de remise à neuf, modules, nouvelles armes) disparaissaient des sauvegardes (icônes « ? »). Toutes les branches du jeu reçoivent maintenant la version actuelle. Une sauvegarde faite en 1.0.1 les retrouve avec cette version, sans ce qu'ils contenaient (armes d'un Casier à armes, accessoires des nouvelles armes) ; un jour précédent, depuis l'écran « Charger une partie », peut encore tout avoir.
+- Corrigé : avec ChipSlotExpansion, charger une sauvegarde pouvait vider toute la boutique, et son kit refusait l'imprimante 3D : le mod faisait passer l'imprimante et les accessoires du jeu pour les siens (« (Gunsmith Expansion) » dans leur infobulle) et modifiait le panneau Puce de l'imprimante. Les boutons de recette de la Pochette à puces ont maintenant leur propre panneau.
+- Corrigé : le Kit de chargeur automatique prend maintenant les matières dans les Casiers de rangement agrandis (onglets) et le Casier Hypertech.
+- Corrigé : un acheteur des strates supérieures ne demande une commande du mod (tireur d'élite, port discret) que si vous avez une arme qui la remplit ; sinon la commande du jeu reste.
+- Corrigé : la Vipère .22, le Frelon et le Gardien-10 sortent de l'imprimante Neufs, comme le pistolet imprimé du jeu (ils sortaient Bons ; la qualité d'impression augmentait déjà leurs stats).
+- Corrigé : sur la Longue-Vue, le Grand chargeur 10 mm (mitraillette), courbe, et le Chargeur amovible 10 mm (mitraillette) du jeu se voient maintenant ; le Chargeur 10 mm (mitraillette) est celui déjà dessiné.
+- Corrigé : une arme sur mesure paie exactement comme une commande normale (l'acompte était retiré avant la marge, le marché et les +25 % de Vex, elle payait donc un peu moins). L'écran de commande montre l'acompte en déduction.
+- Corrigé : avec un comptoir plein, la Fiche de commande d'arme était perdue ; elle va maintenant ailleurs dans la boutique. Recharger la sauvegarde du matin où le client revient ne lui fait plus sauter la journée.
+- Corrigé : le Kit de chargeur automatique ne prend plus de matières dans les machines d'autres mods.
+- Corrigé : les puces de presse d'une sauvegarde 1.1.x s'affichaient en « ? ».
+- Corrigé : avec trop de modules lents, une imprimante pouvait lancer une impression sans fin (matières prises, imprimante bloquée). Elle attend maintenant et le dit dans le journal de nuit ; une imprimante déjà bloquée laisse retirer un module.
+- Corrigé : un acheteur payé par le téléphone de Vex (ou venu de la guerre des gangs ou du début Clandestin) pouvait disparaître quand un acheteur du même genre venait pour la vitrine.
+- Corrigé : la case chargeur du Five-Seven n'acceptait aucun chargeur ; elle prend maintenant les chargeurs .22, et le chargeur allongé se voit sous la poignée.
+- Corrigé : le FR1-ES compte maintenant comme une arme de rang 2 pour les commandes.
+- Corrigé : dans la Pochette à puces, « Seulement faisables » et les quantités de matières ne comptent la boutique qu'avec un Kit de chargeur automatique posé et allumé.
+- Corrigé : l'en-tête des réglages du mod affichait « config_section ».
+- Corrigé : le coursier de Vex disait reprendre un chat porte-bonheur même quand il ne prenait rien.
+- Corrigé : avec Gabrielle's Workshop (kit de cases de puce) ou d'autres mods qui modifient l'imprimante 3D, charger une sauvegarde pouvait encore vider toute la boutique : le mod ne modifie plus le cycle de l'imprimante, et les panneaux « Chargeur » et « Recette » n'apparaissent qu'en ouvrant une imprimante qui a un kit ou une Pochette à puces ; la nuit, l'imprimante tient la puce choisie de la pochette, donc les autres mods voient une vraie puce ; une imprimante faite par un autre mod prend aussi la pochette et le kit.
+- Corrigé : compatibilité avec les autres mods en général : leurs commandes d'armes, les skins posés sur les objets du mod, les accessoires, les contacts du téléphone et les sprites du même nom (affiche, portraits) ne sont plus remplacés, et une erreur du mod n'arrête plus le code du jeu pour eux.
+- Corrigé : un acheteur qui revient chercher son arme sur mesure pouvait disparaître, ou faire disparaître un acheteur du même genre, quand les deux venaient le même jour.
+- Changé : la page Premiers jours du Manuel de l'armurier explique les armes sur mesure.
+- Changé : les dialogues en chinois, japonais, russe et espagnol sont réécrits pour sonner parlés, pas traduits (FR1-ES, Marco, Vex, acheteurs).
+- Changé : FR1-ES prend un nom à lui dans chaque langue, pour que sa blague sur la friture marche aussi : FR1-T3 « Frite » en français, FR1-T0 «Frito» en espagnol, KR-AGE「カラアゲ」 en japonais, ZHA-J1 “炸鸡” en chinois, comme PEKA-R «Пекарь» en russe.
+
+2.0.0 (2026-11-12)
+- Nouveau : Five-Seven, un pistolet .22 à grande vitesse en polymère avec un chargeur de 20 cartouches, d'après le FN Five-seveN (demande d'un joueur). Il vient d'un nouveau fabricant, Vanta Armory (chevrons jaunes). Vex le vend dès le contrat II (455), et on le trouve dans les caisses d'armes scellées. Il prend les chargeurs .22 du jeu. Sa puce CNC (Vex, contrat II, 625) imprime la carcasse avec 1 lingot de métal et 2 bobines de filament en 3 nuits ; une pièce d'arme la termine.
+- Nouveau : FR1-ES « Fries », un pistolet intelligent à l'IA ordurière. Il parle dans sa propre bulle : quand on le prend ou le déplace, le pose, le montre à un client ou en vitrine, le jette à la poubelle (il continue de râler de là-dedans), le vend, quand la Sécurité entre, et de temps en temps tout seul. Il prend les chargeurs 10 mm et la gâchette automatique du jeu.
+- Nouveau : Marco passe à la boutique à partir du jour 6 et le vend pas cher. Il ne vient que si vous avez de quoi le payer. Il a son propre portrait : cheveux décolorés, lunettes noires sur la tête, survêtement violet, chaîne en or. Il est volé : une inspection le trouvera. S'il ne vous en reste aucun (jamais acheté, vendu ou saisi), il revient avec un autre, 12 jours ou plus après sa dernière visite.
+- Nouveau : armes sur mesure. De temps en temps, un acheteur d'un rang que vous vendez commande une arme à fabriquer : une commande du jeu de ce rang, 25 % de son prix de base versés d'avance, une fiche de commande (double-clic pour la lire) et un retour 3 jours plus tard. L'acompte est déduit du prix ; sans arme pour lui, il le reprend.
+- Nouveau : munitions .45 AFP et .12 (valeur 36 et 40) pour le revolver et le fusil à pompe du jeu : l'acheteur qui reste pour des munitions après l'une de ces armes a enfin quoi acheter. Vex les vend dès les contrats II et III avec leurs puces de presse (.45 : 2 ferrailles pour 2 munitions ; .12 : 1 filament et 2 ferrailles pour 2 cartouches ; module d'impression métallique).
+- Nouveau : kit de calibre 10 mm (Vex, contrat II, 105). Posé avec une arme .22 sur le banc de remise à neuf, il la passe en 10 mm en une nuit, pour les commandes 10 mm du jeu. +10 puissance de feu, -15 stabilité du tir (arme imprimée en plastique : -10 fiabilité en plus), 75 de valeur en plus, et contrebande de niveau moyen.
+- Nouveau : traduction russe par betard (Steam : https://steamcommunity.com/id/betard/, Discord : https://discord.com/users/302463886852882432), merci ! Le jeu la prend avec la langue russe.
+- Nouveau : les dialogues de FR1-ES et de Marco sont écrits par FatherPiugoth (Steam : https://steamcommunity.com/id/FatherPiugoth/, Discord : https://discord.com/users/518502364110389255), merci !
+- Nouveau : traductions espagnole et japonaise. Le jeu les prend avec l'espagnol et le japonais ; les termes du jeu suivent sa propre traduction.
+- Nouveau : le Crucible, l'épée à lame d'énergie de DOOM Eternal (easter egg). Arme de mêlée de valeur 1100, contrebande de niveau supérieur ; seule dans 5 % des caisses du collectionneur sans Malorian. Il a ses propres sons, lourds, quand on le prend, le pose ou fait un clic droit dessus.
+- Nouveau : ouvrir une caisse du collectionneur fait défiler ses armes comme une roue, qui ralentit avec un clic à chaque arme et s'arrête sur celle obtenue.
+- Nouveau : la caisse du collectionneur affiche ses chances d'arme rare (infobulle, et au-dessus de la roue) : Malorian (+1 % par caisse sans elle), Aurore et une arme mystère. À l'arrêt de la roue, l'arme ressort avec un éclair, un halo et des étincelles ; les armes rares et légendaires ont en plus des rayons et une secousse. Le son monte avec la rareté : une note pour une arme commune, la caisse enregistreuse et un accord qui monte pour une rare, une fanfare avec un coup sourd pour une légendaire ; les derniers clics montent avant l'arrêt, et la récompense arrive dès que la roue s'arrête. Les chances de l'infobulle sont les vraies (elle annonçait 15 % pour l'Aurore, la vraie chance est de 13,5 %).
+- Nouveau : puce de la carcasse du Bouledogue (Vex, contrat III, 780) : 2 lingots de métal, 4 nuits, puis une pièce d'arme.
+- Nouveau : puce de pièces d'arme imprimées (Vex, contrat I, 250) : 1 bobine de filament donne 3 pièces qui réparent les armes en plastique imprimé, jusqu'à « Bon état ».
+- Nouveau : pochette à puces (Vex, 35) : jusqu'à 8 puces d'imprimante 3D, posée dans la case Puce de l'imprimante ; la recette se choisit avec les boutons sous la case (ou « Altérer » la pochette) ; au survol, ses matières et ce qu'en contient la boutique ; « Seulement faisables » cache les autres.
+- Nouveau : kit de chargeur automatique (Vex, contrat II, 420), à utiliser sur une imprimante 3D. Avant chaque impression, elle prend dans toute votre boutique ce que demande sa puce (sauf ce qui est exposé ou dans une machine). Sa fenêtre gagne « Tirer les matières » et « Auto : oui/non ».
+- Nouveau : réglages dans le menu Mods du jeu : part des commandes d'armes du mod (0 à 40 %, 20 % par défaut) et jour où elles commencent.
+- Nouveau : le Manuel de l'armurier s'ouvre sur une page « Premiers jours » : la Vipère, les clients de Vex, le bricoleur d'armes, les trémies.
+- Nouveau : l'armurier retraité vend aussi la puce du Gardien-10 et, dès le jour 20, parfois celle de la poignée inclinée.
+- Changé : l'Escopette et le Brise-émeute passent en .12, le Marteau-Pilon en .45 AFP (ils étaient en 10 mm), comme le fusil à pompe et le revolver du jeu : l'acheteur de munitions qui les suit veut ces munitions, et ils ne remplissent plus les commandes 10 mm. Les armes que vous avez changent au chargement.
+- Changé : nouveaux sprites du Banc de remise à neuf (ouvert à vide, fermé avec une arme dedans), dessinés par Wild_Pocket_Medic (Steam : https://steamcommunity.com/id/Wild_Pocket_Medic/, Discord : https://discord.com/users/1161589804752965704). Merci !
+- Changé : Vex vend 6 lingots de métal dès le contrat III, une trémie d'entrée et une trémie de sortie (420 chacune) dès le contrat II, et le casier d'armurier du jeu (560) tant que vous n'en avez pas.
+- Changé : les carcasses métal imprimées ne prennent plus que des lingots, sans ferraille : Escopette 1, Sentinelle 10 2, Marteau-Pilon 3, Longue-Vue 3. Les puces possédées se mettent à jour au chargement.
+- Changé : le tableau de Vex est rangé par page : page 1 armes, caisses, accessoires et munitions ; page 2 les matières ; page 3 l'atelier (machines, modules, puces, rangement).
+- Changé : sur la ligne de Vex, dès le contrat II, vous choisissez le rang de l'acheteur. Un rang couvert par votre permis envoie un acheteur légal ; un autre rang, un des siens (+25 %, preuves).
+- Changé : départ Armurier clandestin : les clients de Vex peuvent aussi venir le jour 2.
+- Changé : l'Escopette et le Frelon deviennent des articles rudimentaires, comme les pistolets artisanaux du jeu : l'agent de sécurité privée les achète. La Vipère reste un article improvisé, comme le pistolet imprimé du jeu.
+- Changé : les contrats de Vex disent que le chat porte-bonheur arrive à l'ouverture de la boutique avec assez de réputation auprès du marché noir ; le permis ne compte pas.
+- Changé : le bricoleur d'armes paie une prime selon le rang de l'accessoire chez Vex : +5 % (rang 0 et accessoires du jeu), +10 %, +15 %, +20 % (rang 3), affichée sur le prix comme « Prime du bricoleur ».
+- Corrigé : la culasse polie se montait sur toutes les armes, fusils à pompe compris. Elle ne va plus que sur les armes à culasse : pistolets et Frelon. Une culasse déjà montée ailleurs revient dans la boutique au chargement.
+- Corrigé : le Frelon n'avait aucun canon à monter : il prend maintenant le canon long amovible.
+- Corrigé : après le chargement d'une sauvegarde, la bulle de FR1-ES cassait le glisser-déposer de l'arme (impossible de la jeter à la poubelle, entre autres) et remplissait le journal du jeu d'erreurs.
+- Changé : l'Aurore a un nouveau dessin : canon long à tube d'éjecteur, dans l'or du jeu, avec sa crosse nacrée.
+- Changé : 11 armes du mod redessinées au plus près de celles du jeu : Vipère .22 (un derringer en plastique imprimé), Bouledogue, Marteau-Pilon, FR1-ES, Malorian Arms 3516, Sentinelle 10, Gardien-10, Frelon, Longue-Vue, Escopette, Brise-émeute. Les accessoires suivent les nouveaux dessins. Culasse polie, Détente de compétition, Incrustations dorées et Kit de conversion létale sont redessinés aussi.
+- Changé : la Malorian Arms 3516 ressemble à la vraie : glissière et canon chromés jusqu'à la bouche, gravure MALORIAN, bloc arrière noir rainuré, lampe, et sa crosse rouge sombre brillante avec l'ergot arrière, le creux de paume, le bas ajouré et les crans pour les doigts.
+- Changé : crosses plus longues sur la Vipère .22, le Marteau-Pilon, l'Escopette et le Brise-émeute ; le Marteau-Pilon a aussi un barillet plus long et un pontet en biais.
+- Changé : le banc de remise à neuf prend aussi des lingots de métal (2 pièces d'arme = 1 lingot), et son coût suit la valeur de l'arme : par cran, 1 lingot par tranche de 280 de valeur (entamée), 2 de plus pour l'état neuf. Son infobulle donne le coût pour l'arme posée dessus. Jusqu'à 280 de valeur, le coût en lingots reste celui d'avant (1 par cran, 3 pour neuf) ; la Longue-Vue prend 2 lingots, l'Aurore 4, la Malorian 6 (8 pour neuf). Les lingots passent en premier ; rien de ce qui est déjà sur le banc n'est perdu.
+- Changé : descriptions plus courtes, de la longueur de celles du jeu. Les caisses affichent la ligne « Double-clic pour ouvrir » du jeu. Les contrats Vex II et III ne disent plus qu'ils demandent un permis : le permis ou la réputation ne fait qu'afficher leur stock.
+- Changé : la lampe tactique se voit sur l'arme comme une lampe, avec son faisceau de lumière (on aurait dit un laser).
+- Corrigé : sur le Frelon, les lasers du jeu traversaient sa poignée avant : ils sont maintenant devant.
+- Corrigé : une carcasse imprimée sans place dans le bac de l'imprimante ni dans la boutique était perdue, et le rapport de nuit la disait rangée dans votre boutique. Les carcasses attendent maintenant dans l'imprimante (sans reprendre de matériaux), sortent la première nuit où il y a de la place, et le rapport de nuit le dit.
+- Corrigé : les armes et munitions couvertes par un permis perdaient leur majoration « restreint » vendues dans la boîte à munitions ou le casier à armes (posés sur le comptoir avec l'étui, ou dans un étui déjà posé). Elles la gardent, comme en vrac.
+
+1.1.6 (2026-11-09)
+- Corrigé : sur la Longue-Vue, la poignée avant, la poignée inclinée et le bipied étaient dessinés au-delà du canon ; ils sont maintenant sous son garde-main. Le lance-grenades sous canon ne s'y monte plus (trop long pour son garde-main court) ; celui déjà monté est rendu dans votre boutique au chargement (faute de place, à un chargement suivant).
+
+1.1.5 (2026-11-09)
+- Modifié : Vex vend 6 ferrailles au lieu de 4 : sur son tableau avant le contrat II, et par son coursier dès le contrat I. Même prix.
+- Modifié : les contrats de Vex disent quand elle donne son chat porte-bonheur ; le chat dit que ses clients paient 25 % de plus et qu'il est sans effet avec le permis de vente d'armes de sa catégorie.
+- Modifié : le chat porte-bonheur de Vex est posé sur le comptoir arrière au lieu du comptoir avant.
+- Modifié : Vex vend 6 bobines de filament d'impression 3D au lieu de 4 avant le contrat II : de quoi imprimer 2 Vipère .22 par nuit.
+- Modifié : la puce du frein de bouche prend 4 ferrailles au lieu de 5 (toujours 2 freins).
+- Modifié : chaque arme affiche son fabricant : Tout pour l'espace (Vipère .22, Frelon), Armurerie Frontières (Marteau-Pilon, Bouledogue, Escopette, Aurore), Systèmes tactiques Échelon (Sentinelle 10, Longue-Vue), Munitions Bouclier azur (Gardien-10, Brise-émeute).
+- Modifié : sur la Vipère .22 (deux canons superposés), le silencieux, le silencieux Nocturna et le silencieux lourd sont dessinés sur les deux canons.
+- Modifié : la remise du carnet de commandes de Vex s'affiche « jusqu'à » : elle ne descend jamais sous 1,2 fois la valeur d'un objet (le manuel de l'armurier le dit aussi).
+- Modifié : l'affiche de Vex ne se met plus au mur toute seule et le réglage disparaît. Vex la vend (35, une fois) ; double-cliquez dessus dans votre boutique pour l'échanger avec l'affiche du mur, qui vous revient en objet, et inversement. Ce sont des documents (ils tiennent dans le dossier). Dans une partie où Vex est déjà venue, son affiche est décrochée et elle vous en laisse une.
+- Modifié : le tableau de Vex a des pages. Ce qui ne tient pas passe à la page suivante au lieu d'être retiré ; molette de la souris sur le tableau (ou clic sur l'onglet de page au-dessus ou sur la barre de défilement à côté) pour tourner la page. Les objets retirés au contrat III faute de place reviennent (Gardien-10, Brise-émeute, caisse de munitions, plus de plastique, de ferraille et de lingots).
+- Modifié : les accessoires réservés du jeu vont sur les armes du mod qui s'y prêtent : chargeurs 10 mm (mitraillette), poignée avant, bipied, lance-grenades sous canon et canon long amovible sur la Longue-Vue ; gâchette automatique sur la Sentinelle 10 et la Malorian Arms 3516.
+- Modifié : la boîte à munitions coûte 28 chez Vex au lieu de 4 (valeur 20 au lieu de 3). Les boîtes déjà achetées gardent leur ancienne valeur.
+- Corrigé : le kit de conversion létale restait de la contrebande avec un permis de vente d'armes de catégorie I : une commande de conversion (l'arme non létale d'un client à convertir) laissait des preuves malgré le permis. Le permis couvre maintenant le kit comme les munitions .22 (jusqu'à l'ouverture suivante si le permis est retiré).
+- Corrigé : les puces de presse de rechargement, la caisse de munitions et la caisse d'armes comptaient les munitions en « boîtes » : chacune est une seule munition.
+- Corrigé : dès le contrat II, le tableau plein de Vex laissait de côté ses lingots de métal, nécessaires aux carcasses imprimées. Elle en a maintenant toujours, plus une 2e pièce détachée d'arme dès le contrat II.
+- Corrigé : dès le contrat II, le manuel de l'armurier n'était jamais sur le tableau plein de Vex. Elle l'accroche maintenant tant que vous n'en avez pas.
+- Corrigé : le mod pouvait apparaître deux fois dans le menu Mods du jeu.
+- Corrigé : le Manuel de l'armurier se revendait plus cher que chez Vex (46 pour 40). Sa valeur passe à 30, aussi dans les anciennes parties ; le prix de Vex ne change pas.
+
+
+1.1.3 (2026-11-08)
+- Corrigé : depuis la mise à jour du jeu du 8 novembre, activer le mod demandait la capacité « Keep running code in the background », à cause du minuteur des bulles de Vex. Il utilise maintenant le minuteur du jeu : aucune capacité n'est demandée.
+
+1.1.2 (2026-11-08)
+- Nouveau : les chats porte-bonheur de Vex, les permis du marché noir : blanc (rang I), noir (II) et doré (III). Vex en donne un à l'ouverture du rideau une fois son contrat signé et votre réputation auprès du marché noir à 20 / 40 / 60, et son coursier le reprend en dessous de 0 / 20 / 40. En vitrine, un chat attire les acheteurs de Vex de son rang comme un permis attire ceux du jeu : mêmes chances (50 / 40 / 35 % par jour, plus chaque jour sans visite, moins pendant l'Arrivage d'armes illégales du jeu), affichées dans le panneau Clientèle, à la place d'un client normal. Ceux de sa ligne téléphonique ou d'une guerre des gangs viennent en plus. Une ancienne sauvegarde reçoit ses chats à la prochaine ouverture du rideau (une partie Armurier clandestin reçoit le chat I comme une nouvelle partie de ce départ). Comme les permis, ils sont nommés par catégorie (Chat porte-bonheur de Vex de catégorie I…) et attirent les mêmes clients que le permis du jeu de cette catégorie, marqués comme ceux de Vex : Citoyen des strates inférieures (Vex), Mercenaire (Vex), Citoyen des strates supérieures (Vex).
+- Modifié : la caisse de munitions et la caisse de pièces valent maintenant leur contenu moyen (105 et 180 au lieu de 60 et 90) : les remises de Vex ne les vendent jamais sous ce qu'elles contiennent.
+- Modifié : Vex vend ses armes 1,75 fois leur valeur au lieu de 1,5 (Vipère 210, Sentinelle 10 420, Longue-Vue 910, Aurore 1 575…) : la commande « meilleure de sa catégorie » du jeu paie 1,725 fois la valeur d'une arme, et ses armes s'y revendaient avec un bénéfice.
+- Modifié : les remises durables de Vex (carnet de commandes, Contacts au marché noir) ne descendent jamais sous 1,2 fois la valeur d'un objet, toujours 25 % au plus ; ses soirées de rabais donnent maintenant toujours leurs −15 % / −20 % en entier, en plus. Ses munitions et matières ne se revendent plus avec un bénéfice.
+- Modifié : la caisse de pièces de Vex coûte 250 au lieu de 150 : ses 2 accessoires valent en moyenne 181 environ, et le bricoleur d'armes les achète.
+- Modifié : démonter un accessoire rend environ 40 % de sa valeur au lieu de 55 %, arrondi en dessous ; un accessoire de moins de 25 ne rend rien. Imprimer puis démonter créait de la matière (2 ferrailles → 4 ressorts → 4 ferrailles).
+- Modifié : la caisse de munitions de Vex coûte 135 au lieu de 90. Ses 4 à 6 boîtes valent en moyenne 104 environ et se revendaient au comptoir plus cher que la caisse.
+- Modifié : l'impression 3D rapporte de nouveau comme les puces du jeu (retour d'un joueur : ce qui sortait valait 5 à 11 fois sa matière). La Vipère .22 demande 3 bobines de filament (2 avant) et vaut 120 (150 avant, comme le Nestfire du jeu) ; le Frelon en demande 6 (4 avant) et vaut 250 (330 avant, sous le pistolet-mitrailleur du jeu). La puce de la détente de compétition imprime 1 détente avec 4 ferrailles (2 avec 2 avant), celle de la poignée inclinée 1 poignée avec 2 bobines (2 avant), celle du frein de bouche 2 freins avec 5 ferrailles (3 avant), comme la puce du silencieux du jeu. Vex vend la Vipère 180 et le Frelon 375. Les puces et les armes déjà en votre possession sont mises à jour au chargement de la sauvegarde (une puce en cours d'impression, à un chargement suivant).
+- Modifié : le Manuel de l'armurier dit à quel rythme viennent les acheteurs de Vex, et que les « nettoyeurs » de Wild (réseau) sont la parade aux preuves de la Sécurité sur la route marché noir : un niveau par rang vendu sans permis.
+- Corrigé : le kit d'extension de baie du jeu pouvait servir sur le banc de remise à neuf et changeait son plateau d'arme en baie de modules. Le banc ne le prend plus (il prend toujours le turbo) ; un banc déjà modifié retrouve son plateau au chargement.
+- Corrigé : démonter au tournevis une arme rangée dans le casier à armes ou posée sur le banc de remise à neuf détruisait ses accessoires et ses munitions. Ils vont d'abord dans la boutique.
+- Corrigé : une boîte à munitions contenant une munition pouvait être rangée dans une autre boîte, au-delà de la limite de 10.
+- Corrigé : la description de la caisse d'armes dit maintenant qu'elle peut contenir une boîte de munitions avec l'arme (25 %).
+- Corrigé : chaque impression de carcasse sans module CNC de série laissait derrière elle une copie cachée et inutile de la carcasse.
+- Corrigé : la description de la carte de visite de Vex (et de ses chats porte-bonheur) commençait décalée d'un espace, à la place où le jeu met le prix d'un objet ; elle commence maintenant sur sa propre ligne.
+- Corrigé : à partir du contrat III, le casier à armes et les boîtes à munitions manquaient au tableau de Vex (il était plein). Ils y sont maintenant toujours ; les matières prennent la place qui reste (à partir du contrat III, 2 plastiques, 2 ferrailles et 2 lingots au plus, moins si le tableau est plein), et son coursier apporte toujours le lot complet.
+- Corrigé : les remises de Vex étaient presque perdues quand un changement de prix du jeu s'appliquait aussi. Pendant l'« Arrivage d'armes illégales » du jeu (armes et munitions −35 %), sa soirée « Nouvel arrivage » affichait −20 % mais une arme coûtait presque plein tarif. Ses prix se calculent maintenant comme le jeu les compte.
+- Corrigé : l'affiche de Vex ne recouvre plus celle d'un mod de décoration de la boutique. Elle se désactive aussi dans les paramètres du mod (menu Mods du jeu, bouton Paramètres).
+- Corrigé : le manuel de l'armurier pouvait sembler vide (texte crème sur la page crème du jeu) quand sa page sombre ne pouvait pas être posée sur la fenêtre du livre. Ses pages ont maintenant leur propre fond sombre.
+- Corrigé : dans une sauvegarde antérieure à la 1.0.2, la Sentinelle 10, le Frelon et la Longue-Vue (et les carcasses de la Sentinelle 10 et de la Longue-Vue) gardaient leur ancienne emprise, plus grande, sous leur nouvelle image, et les puces des presses de rechargement leur ancien rendement (2 munitions pour la presse 10mm). Elles prennent maintenant leur taille et leur recette actuelles au chargement de la sauvegarde.
+
+1.1.1 (2026-11-08)
+- Modifié : le Manuel de l'armurier ressemble à sa couverture : page de carnet sombre au grain de papier, titre sur la bande rouge de la couverture, sections plus grandes sur toute la page et tampon de Vex sur la dernière page.
+- Corrigé : le Manuel de l'armurier n'affichait aucun texte en chinois.
+- Corrigé : une caisse ouverte à l'armurerie de Vex envoyait son contenu à la boutique au lieu de vos poches, de votre sac ou du sol.
+- Corrigé : le rapport de nuit de Vex disait que son acheteur d'armes de contrebande viendrait demain ; il vient le jour même.
+- Corrigé : un objet sorti du tableau de Vex (ou du comptoir de son coursier) puis remis perdait sa majoration et se vendait bien en dessous de son prix. Son prix revient maintenant avec lui.
+- Corrigé : les 2 caisses de munitions du trait Stockeur de munitions pouvaient se perdre quand le comptoir arrière était plein (le départ Armurier clandestin le remplit). Elles vont maintenant ailleurs dans la boutique s'il n'y a pas de place.
+- Nouveau : après la visite de Vex, son affiche remplace celle de Nutrifruit au mur de la boutique (VEX, un pistolet et son numéro 8390 en néon). Elle cache toujours la cachette.
+- Modifié : les 6 pièces spéciales (Culasse polie, Détente de compétition, Incrustations dorées, Carcasse renforcée, Kit surpression, Kit de conversion létale) ont chacune leur propre sprite, l'objet lui-même, au lieu d'une carte commune.
+- Corrigé : le Frein de bouche ne ressemble plus à une petite tête au bout du canon (sa bande brune centrale faisait un museau sous les évents en laiton).
+- Modifié : une arme non létale convertie reste de la contrebande après le retrait de son Kit de conversion létale (la conversion laisse des traces). Un permis d'armes de son niveau la couvre comme n'importe quelle arme.
+
+1.1.0 (2026-11-07)
+- Nouveau : deux armes non létales, le pistolet Gardien-10 et le fusil anti-émeute Brise-émeute. Comme le pistolet paralysant du jeu, elles se vendent sans permis.
+- Nouveau : le Kit de conversion létale leur fait tirer de vraies balles, et en fait de la contrebande tant qu'il est posé.
+- Nouveau : le Bouledogue, un revolver à canon court, avec une commande d'arme à port discret.
+- Nouveau : le Casier à armes contient 4 armes, visibles derrière sa vitre.
+- Nouveau : le Module de rechargement en série (Vex, contrat I) ajoute 2 munitions à chaque impression d'une presse de rechargement. En contrepartie : impressions plus lentes et plus d'énergie.
+- Nouveau : le tournevis démonte les accessoires d'arme seuls en pièces d'arme, électronique ou ferraille.
+- Nouveau : intégration complète avec Neon Undertow (0.5.7 ou plus ; chaque mod marche seul). Les équipes d'abordage de Brinewake passent leurs propres commandes d'armes et achètent vos armes et munitions. La baie armurier de Neon accueille le Banc de remise à neuf. Dahlia Vey peut apporter une arme Gunsmith usée. Vex et Brinewake parlent l'une de l'autre.
+
+1.0.2 (2026-11-07)
+- Modifié : le Banc de remise à neuf est redessiné comme les machines du jeu (vu de dessus, comme le four) et montre l'arme couchée dedans pendant qu'il la répare.
+- Modifié : trois armes prennent autant de cases d'inventaire que les armes du jeu de leur catégorie : la Sentinelle 10 en prend 10 comme les pistolets du jeu (12 avant), le Frelon 17 comme sa mitraillette (19 avant) et la Longue-Vue 20 comme son fusil à pompe (30 avant), redessinée en bullpup compacte.
+- Nouveau : Vex suit l'actualité de la station : sa propre livraison pendant une cargaison d'armes illégales, fermée la nuit pendant une répression ou la loi martiale, un acheteur d'armes de plus des strates inférieures pendant une guerre des gangs.
+- Modifié : les presses de rechargement rapportent comme les puces du jeu : presse .22, 1 ferraille -> 3 munitions en un jour ; presse 10 mm, 2 ferrailles -> 4 munitions en deux jours (2 avant).
+- Modifié : le menu Mods du jeu affiche la description du mod dans votre langue (anglais, français ou chinois).
+- Corrigé : une Boîte à munitions pleine compte maintenant comme munitions en vitrine, et un acheteur qui veut un calibre ne la prend que si toutes les munitions dedans sont de ce calibre.
+- Modifié : meilleure cohabitation avec les autres mods. L'impression d'une carcasse est laissée au jeu sauf si le mod a quelque chose à y ajouter (Module CNC de série, ou carcasse trop grande pour le plateau de l'imprimante), et les commandes d'armes du mod ne remplacent jamais une commande posée par un autre mod.
+
+1.0.1 (2026-11-06)
+- Compatible avec la mise à jour de sécurité du modding du jeu (1.0.0.6) : le mod ne refuse plus de se charger avec « AmbiguousMatchException: Ambiguous match found ».
+- La Boîte à munitions suit la nouvelle façon dont le jeu vérifie les objets d'un acheteur.
+- Si une future mise à jour du jeu change une méthode dont le mod dépend, seule cette fonction s'arrête (noté dans Player.log) au lieu du mod entier.
+
+1.0.0 (2026-11-06)
+- Première version : 8 armes, 14 accessoires, 3 munitions, 4 caisses, impression 3D, l'armurerie de nuit de Vex, le départ Armurier clandestin et 6 traits.

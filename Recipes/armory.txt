@@ -1,0 +1,266 @@
+# Gunsmith Expansion - Vex's Armory and Vex's portrait.
+# The mod may not ship the game's sprites (modding code of conduct), even modified: these two
+# sprites are rebuilt in game (src/ArmoryRecipes.cs) from the player's own vanilla sprites.
+#
+# source <id> <sprite name> <width> <height> <fnv1a hash of its RGBA pixels, top row first>
+# table <n> <from>><to> ...   colour mapping (vanilla colour > game palette colour), rrggbbaa
+# own <i> <rrggbbaa>          one of our own colours
+# vex <w> <h> <x> <y>         Vex's portrait size, and where it sits in the background
+# row <tokens>                Vex, one per pixel row, top first:
+#   .N  N empty   hT*N / bT*N  N pixels of the head / body portrait at the same place, through table T
+#   oI  own colour I
+# The background is: source scene, then Recipes/armory_scene.png (our own pixels), then Vex.
+source scene drjackson2 960 540 0d73850a
+source head femaleLower_4 288 211 d21011af
+source body femaleEng_0 288 211 26b0d083
+table 1 292234ff>271e3bff 2f2b3aff>2d2738ff 392e3cff>21232bff 44464cff>373541ff 493341ff>373541ff 4a2f38ff>373541ff 4f464bff>44464cff 5a3d4cff>373541ff 645355ff>373541ff 69484aff>373541ff 6b5269ff>645355ff 777081ff>696969ff 80929bff>777081ff 88948aff>21282bff 8a5c54ff>53585bff 8f6b5aff>5c575bff 955c4bff>373541ff a96847ff>21282bff b68b74ff>373541ff d5d2b8ff>21282bff
+table 2 292234ff>21232bff 392e3cff>322939ff 493341ff>44464cff 4a2f38ff>44464cff 4f464bff>79746eff 5a3d4cff>322939ff 64343bff>453943ff 645355ff>88948aff 69484aff>4f464bff 79746eff>645355ff 853737ff>4f464bff 88948aff>322939ff 8a5c54ff>7d4f4aff 9b4a3dff>645355ff b26b4eff>b68b74ff
+own 0 292234ff
+own 1 322939ff
+own 2 382e3cff
+own 3 6b5269ff
+own 4 2f2b3aff
+own 5 44464cff
+own 6 2d2738ff
+own 7 53585bff
+own 8 2d2f3bff
+own 9 453943ff
+own 10 3d3540ff
+own 11 5c575bff
+own 12 2b2537ff
+own 13 80929bff
+own 14 21232bff
+own 15 a8aea5ff
+own 16 373541ff
+own 17 5f6868ff
+own 18 696969ff
+own 19 4f464bff
+own 20 271e3bff
+own 21 79746eff
+own 22 303a41ff
+own 23 21282bff
+own 24 685f61ff
+own 25 8a5c54ff
+own 26 3b2c38ff
+own 27 4a2f38ff
+own 28 392e3cff
+own 29 88948aff
+own 30 644042ff
+own 31 493341ff
+own 32 78514bff
+own 33 69484aff
+own 34 5a3d4cff
+own 35 543940ff
+own 36 7d4f4aff
+vex 288 211 324 20
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .288
+row .133 h0*8 .7 h0*8 .132
+row .130 h0*16 o0 h0*11 .130
+row .129 h0*15 h1*3 h0*13 .128
+row .128 h0*15 h1*4 h0*14 .127
+row .127 h0*16 h1*3 h0*16 .126
+row .126 h0*17 o1 h1*1 o2 h0*17 .125
+row .125 h0*38 .125
+row .125 h0*39 .124
+row .124 h0*1 o2 h0*13 o3 h0*3 h1*2 o4 h0*18 .124
+row .123 h0*1 h1*1 o1 h0*13 h1*1 h0*3 h1*3 h0*18 .124
+row .122 h0*1 h1*1 o4 o1 h0*17 h1*2 h0*18 h1*1 h0*1 .123
+row .122 h0*1 h1*1 o5 o6 h0*37 o7 o7 h0*1 .122
+row .121 h0*1 o7 o8 o5 o4 h0*16 o9 h0*3 h1*1 h0*15 h1*4 h0*1 .121
+row .120 h0*1 h1*2 o4 o4 o5 h1*1 h0*14 h1*3 h0*2 h1*1 h0*14 o3 h1*1 o4 h1*2 h0*1 .121
+row .120 h0*2 h1*1 o5 h1*3 h0*16 h1*1 h0*1 h1*2 h0*15 o4 o8 h1*3 h0*1 .120
+row .119 h0*1 o5 h1*1 h0*1 h1*2 o4 h1*1 o0 h0*16 h1*2 h0*1 h1*2 o10 h1*1 h0*10 o6 h1*2 o4 h1*1 o11 h0*1 .120
+row .119 h0*2 h1*1 h0*2 h1*1 h0*1 h1*1 o12 o12 o0 h0*6 o0 o0 h0*3 o4 o6 o7 o5 o5 o7 h0*1 h1*1 o0 h0*1 o0 o0 h0*7 o0 o4 o7 h1*1 h0*1 h1*1 h0*2 .120
+row .119 h0*2 h1*1 o4 h0*1 h1*4 o12 o0 o0 h1*2 o0 o12 o12 o12 h0*3 o6 o0 o7 o7 o7 o7 o7 o7 h0*4 h1*1 h0*1 h1*7 o0 h1*1 h0*2 h1*1 h0*2 .120
+row .119 h0*2 o7 o5 o4 o5 h0*1 h1*1 h0*2 h1*8 o12 o12 h0*1 o0 o13 h1*5 o7 o5 h0*4 h1*6 o0 h0*2 o5 h0*1 o5 h1*1 h0*3 .119
+row .119 h0*1 o14 h0*1 o5 o8 h0*2 o0 h1*1 o5 h1*3 h0*4 h1*1 h0*1 o4 o15 h1*9 o15 o4 h1*3 h0*1 h1*1 h0*4 o0 o0 h0*1 h1*1 o5 o4 h1*1 h0*2 .119
+row .119 h0*1 o7 o16 h0*3 o11 h1*2 o5 o5 o5 h1*4 o15 o7 o7 h1*1 o5 h1*4 o7 h1*4 o15 h1*4 o16 h1*4 o11 h1*2 h0*1 h1*2 h0*1 o7 h0*2 .119
+row .119 h0*1 h1*1 o7 o7 h0*1 o6 o5 h1*2 o16 o5 o5 h1*2 o15 o15 h1*1 o7 o7 o7 h1*5 o7 h1*3 o15 h1*2 o7 h1*5 o5 o5 o16 o16 h1*1 o5 h0*2 o7 o7 h0*3 .118
+row .119 h0*2 h1*1 o7 o7 o1 o1 o5 h1*1 o16 h1*1 o5 o5 o15 o5 h1*1 o7 o7 o7 h1*5 o7 o7 h1*3 o17 h1*3 o7 h1*3 o5 o5 h1*1 o16 o16 o5 o1 h0*1 o7 o7 h0*2 o4 h0*1 .118
+row .119 h0*3 h1*1 o5 o1 o1 o5 o6 h1*1 o5 o5 o5 o1 o18 h1*1 o7 o7 o7 h1*4 o7 o7 o7 h1*2 o15 o5 h1*3 o7 h1*1 o5 o5 o5 o5 h1*1 o19 o0 o1 o1 o1 o5 h1*1 h0*2 o4 h0*2 .117
+row .118 h0*1 o0 h0*2 h1*1 o5 o1 o1 o1 o1 o12 o0 o13 o11 o12 o11 o18 o15 o15 o15 o15 o15 o15 o15 o15 o15 o15 o15 o15 o15 o15 o18 o18 o7 o18 h1*1 o11 o11 o5 o16 o1 o0 o12 o1 o1 o1 o5 h1*1 h0*1 o4 o4 o0 h0*1 .117
+row .118 h0*1 o6 o4 h0*1 h1*1 o16 o1 o1 o1 o1 h1*2 o5 o0 o0 h1*1 o12 o1 o1 o1 o1 o1 o1 o13 o0 o0 o0 o13 o6 o6 o12 o1 o1 o12 o12 o12 o1 o1 o16 o16 o16 o11 o1 o1 o1 o1 o5 h1*1 h0*1 o4 h0*1 o6 h0*1 .117
+row .118 h0*1 o4 o4 h0*1 h1*1 o16 o1 o1 o1 o1 h1*3 o12 h1*1 o16 o16 h1*6 o1 o16 h1*6 o1 h1*1 o16 h1*1 o16 o16 h1*4 o1 o11 o1 o1 o1 o5 o20 h0*1 o4 h0*1 o6 h0*1 .117
+row .118 h0*1 o4 o4 h0*1 h1*2 o12 o1 o1 h1*5 o16 o16 h1*7 o5 o5 h1*8 o16 h1*1 o16 h1*6 o5 o1 o1 o1 h1*1 o20 o0 h0*2 o0 h0*1 .117
+row .118 o0 h1*1 o4 h0*1 h1*2 o1 o1 o1 o16 h1*4 o16 h1*7 o16 o16 h1*3 o16 h1*4 o16 h1*4 o16 h1*3 o16 o21 o1 o1 o1 h1*1 o20 o6 h0*2 o0 o4 h0*1 .116
+row .117 h0*1 o4 h1*1 o4 o0 h1*1 o5 o1 o1 o1 o16 h1*2 o1 o1 o1 o1 o12 o12 o12 o12 o0 o12 o1 o1 o1 o1 o1 o0 o1 o12 o0 o1 o0 o12 o12 h1*1 o1 o16 o12 o0 o16 o16 o21 o1 o1 o1 o5 o20 o4 h0*1 o0 o0 o4 h0*1 .116
+row .117 o0 o4 h1*2 o0 h1*1 o5 o1 o1 o1 o16 h1*1 o0 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 o7 h1*1 o7 o7 h1*1 o12 h1*2 o12 o1 o1 o5 o20 o0 h0*2 o4 o4 h1*1 h0*1 .115
+row .116 h0*1 o0 o4 h1*2 o0 h1*1 o5 o1 o1 o1 o16 o16 o0 o22 o7 o22 h1*1 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o12 h1*2 o1 o1 o16 o5 o20 o0 h0*2 o4 o4 o0 h0*1 .115
+row .116 h0*1 o0 h1*1 o4 h1*1 o20 o20 o5 h1*1 o1 o1 o16 h1*1 o20 o5 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o5 o0 h1*2 o1 o1 o16 o5 o20 o20 h0*2 o4 h1*2 h0*1 .115
+row .116 h0*1 h1*3 o20 o0 o20 o5 o16 h1*1 o1 h1*2 o0 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*2 o1 o1 h1*1 o5 o20 o15 h1*1 o4 o0 o0 h1*1 h0*1 .115
+row .116 h0*1 h1*3 o20 o7 o20 o5 o16 h1*1 o1 h1*2 o0 o5 o20 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*2 o1 h1*1 o16 o5 o20 o7 h1*1 o0 h1*1 o0 h1*1 h0*1 .115
+row .116 h0*1 h1*1 o4 h1*1 o20 o24 h1*1 o5 o16 h1*1 o1 h1*2 o20 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*2 o1 h1*2 o5 o20 o11 h1*1 h0*2 o4 h1*1 h0*1 .115
+row .116 h0*1 h1*1 o4 o4 o20 o10 o20 o5 o16 h1*1 o1 h1*2 o20 o5 h0*1 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 h0*1 o5 o0 h1*2 o1 h1*2 o5 o20 o10 o20 h0*1 o4 o4 o0 h0*1 .115
+row .116 h0*1 h1*1 o4 o4 o20 o10 o20 o5 o16 h1*1 o1 h1*2 o20 o5 o20 h1*3 o23 o23 h1*2 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 h1*2 o23 o23 h1*2 o0 o5 o0 h1*2 o1 h1*2 o5 o20 o10 o20 h0*1 o4 o4 o0 h0*1 .115
+row .116 h0*1 h1*2 o4 o6 h1*1 o20 o5 o16 h1*1 o1 h1*2 o20 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*2 o1 h1*2 o5 o20 o20 o25 h0*1 o4 h1*2 h0*1 .115
+row .117 h0*1 h1*2 o4 h0*1 o20 o5 o16 h1*1 o1 o4 h1*1 o0 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*2 o1 h1*2 o5 o20 o26 o25 h0*1 h1*2 h0*1 .116
+row .117 h0*1 h1*3 h0*1 o20 o5 o16 h1*1 o1 o2 h1*1 o20 o5 o20 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*2 o1 h1*2 o5 o20 o25 o25 h0*1 h1*2 h0*1 .116
+row .118 h0*1 h1*2 o0 h1*1 o5 o16 h1*1 o1 o1 h1*1 o0 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*2 o1 h1*2 o5 o20 o25 o27 h1*2 h0*1 .117
+row .119 h0*2 o0 h1*1 o5 o16 h1*1 o1 h1*2 o0 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*1 o4 o1 h1*2 o5 o20 o25 h0*1 o14 h0*1 .118
+row .119 h0*1 o0 o0 h1*1 o5 h1*1 o16 o1 h1*2 o20 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*1 o1 o1 h1*2 o5 o20 o25 o14 o4 h0*1 .118
+row .119 h0*1 o4 o0 o20 o5 h1*1 o16 o1 h1*2 o20 o5 o0 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o23 o0 o5 o0 h1*1 o1 o1 h1*2 o5 o20 o14 o14 o4 h0*1 .118
+row .119 h0*1 o4 o4 o20 o5 h1*2 o1 h1*2 o20 o5 o0 o14 o23 o23 o14 o14 o14 o23 o14 o14 o14 o14 o23 o14 o14 o14 o14 o14 o14 o23 o14 o14 o14 o14 o14 o0 o5 o0 h1*1 o1 o1 h1*2 o5 o20 h0*1 o4 o4 h0*1 .118
+row .119 h0*1 o4 o4 o20 o5 h1*2 o1 o16 h1*1 o20 o5 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 o0 h1*1 o1 o1 h1*2 o5 o20 h0*1 o4 o4 h0*1 .118
+row .119 o0 o4 o4 o20 o5 o16 h1*1 o1 h1*2 o0 o0 o0 o0 o1 o0 o20 o1 h1*1 o0 o0 o0 o0 h1*1 o0 h1*1 o0 h1*2 o0 o0 o0 o0 o20 o0 o4 o0 o0 o0 o0 h1*1 o1 o1 h1*1 o5 o5 h1*1 o4 o4 o1 o0 .118
+row .120 o0 o4 o20 o5 h1*1 o16 o1 h1*2 o1 o20 o20 o20 o20 o20 o0 o20 o20 o20 o20 o20 o20 o20 o0 o20 o20 o20 o20 o20 o20 o20 o0 o20 o20 o20 o20 o0 o0 o1 h1*1 o1 o1 o16 o16 o5 o20 o4 o4 o0 .119
+row .121 h0*1 o20 o5 h1*1 o16 o1 h1*2 o1 o1 o1 o1 o1 o1 o1 h1*1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 h1*2 o1 o1 h1*1 o16 o5 o20 h1*1 h0*1 .120
+row .121 h0*1 o20 o5 h1*2 o1 o16 h1*2 o1 o1 o1 o1 o1 o1 h1*14 o1 o1 o1 o1 o1 o1 o4 h1*3 o1 o1 h1*2 o5 o20 h1*1 h0*1 .120
+row .121 o0 o20 o5 o16 h1*1 o1 o16 h1*4 o1 o1 h1*19 o5 o1 o1 h1*2 o5 o5 o1 o1 o16 o2 o5 o20 o14 o0 .120
+row .120 h0*1 o4 o20 o16 o16 o16 o1 o10 o16 h1*3 o2 o4 h1*3 o5 o5 o5 o5 o5 o5 h1*10 o5 o4 o2 h1*4 o1 o2 o16 o2 o5 o20 o4 o4 h0*1 .119
+row .120 h0*1 o4 o20 h1*1 o16 o16 o1 o1 o16 h1*3 o1 o2 h1*3 o5 h1*2 o5 h1*8 o5 h1*3 o5 o2 o2 h1*2 o4 o1 o1 o1 o16 o1 o5 o20 o4 o4 h0*1 .119
+row .120 o0 o4 o20 h1*2 o16 o1 o1 o16 h1*3 o1 o1 o2 o6 o5 o5 o5 o5 h1*1 o5 h1*7 o5 h1*3 o2 o2 o2 h1*3 o1 o5 o1 o16 o1 o5 o20 o4 h0*1 o0 .119
+row .121 h0*1 o20 o0 o1 o16 o1 o1 o16 o16 h1*2 o1 o1 o0 h1*1 o5 o5 o5 h1*2 o5 h1*1 o5 h1*8 o5 h1*2 o2 h1*3 o16 o1 o1 o16 o1 o20 o20 o4 h0*1 .120
+row .121 o0 h0*1 o20 o1 o16 o1 o1 o16 o16 h1*2 o1 o0 o1 h1*1 o5 o5 o5 h1*6 o4 o4 o18 h1*1 o5 h1*5 o2 h1*3 o16 o1 o1 o10 o2 o20 h1*1 o4 o0 .120
+row .122 h0*1 o20 o5 o1 o1 o1 o16 o16 o16 h1*1 o2 o2 o2 h1*1 o5 o5 o5 h1*2 o5 h1*4 o11 o5 o5 h1*4 o2 o2 o2 h1*2 o16 o16 o1 o1 o1 o5 o20 o14 h0*1 .121
+row .122 h0*1 o20 o5 o4 o1 o1 o16 o16 o5 h1*1 o5 o2 o2 h1*2 o5 o5 h1*2 o5 h1*2 o11 o5 o4 o5 o5 h1*2 o11 h1*1 o2 o2 o2 o5 h1*1 o16 o1 o1 o1 o1 o5 o20 o4 h0*1 .121
+row .122 h0*1 o6 o20 o5 o1 o1 o1 o5 o5 o11 o2 o2 o2 h1*1 o10 o10 h1*2 o5 o5 o5 o11 o5 o2 o24 o5 o5 h1*2 o11 h1*1 o2 o2 o2 h1*2 o16 o1 o1 o1 o5 o20 o4 o4 h0*1 .121
+row .122 h0*1 o6 o20 o5 o1 o1 o1 o1 o5 o5 h1*1 o2 o2 h1*5 o5 o2 o18 o5 o5 o5 o2 o5 h1*5 o2 o2 o2 o10 o5 o16 o1 o1 o1 o5 o20 o4 o4 h0*1 .121
+row .122 o0 o6 o4 o20 o5 o1 o1 o1 o5 o5 h1*1 o2 o2 o2 h1*3 o5 o1 o5 o5 o5 o5 o5 h1*4 o5 h1*1 o2 o2 o2 o5 o5 h1*1 o1 o1 o1 o5 o20 o6 o4 o4 o0 .121
+row .123 h0*1 o4 o1 o20 o5 o1 o1 o16 h1*2 o2 o2 o2 o5 o5 h1*1 o1 o11 o5 o5 o5 o5 o5 o5 o2 o5 o9 o18 o5 o2 o2 o4 h1*3 o1 o1 o5 o20 o6 o6 o1 h0*1 .122
+row .123 h0*1 h1*1 o0 o20 o5 o1 o1 o1 o1 h1*3 o2 o5 o5 o11 o11 o5 o5 o5 o5 o5 o5 o5 o5 o5 h1*1 o5 h1*1 o2 h1*4 o1 o1 o1 o5 o20 h1*3 h0*1 .122
+row .123 o0 o14 h1*2 o20 o5 o1 o1 o1 o1 h1*2 o2 o2 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o5 o10 o2 o2 h1*2 o1 o1 o1 o5 h1*4 o14 o0 .122
+row .122 o0 o0 o0 o0 b2*2 o20 o5 o1 o2 b2*1 o10 o5 o5 o28 o16 o16 b2*10 o11 o16 o5 o2 o2 b2*4 o5 o20 o0 b2*1 o20 o0 o0 o0 o0 .121
+row .126 o0 o0 o18 o20 o20 o5 b2*4 o10 o16 o16 o16 b2*8 o16 o7 o16 o16 b2*3 o16 o16 o10 o20 o19 o18 o20 o0 .125
+row .125 o0 b0*1 o21 b0*3 o20 o20 o5 o5 b2*9 o16 b2*2 o16 o16 o16 b2*3 o5 o20 o20 o20 b2*2 b0*2 o21 b0*1 o0 .124
+row .124 b0*1 o29 o21 b0*5 o20 o20 o0 o5 o5 b2*4 o28 b2*1 o11 o28 b2*6 o5 o5 o16 o20 o20 b0*6 o21 o29 b0*1 .123
+row .124 b0*6 b2*1 b0*2 o30 o20 o20 b2*1 o5 o5 o5 o11 o11 o0 o11 o11 o11 o5 o0 o5 o5 o5 o11 o20 o20 o31 o32 b0*2 b2*3 b0*4 .123
+row .124 b0*2 b2*5 b0*2 b2*1 o33 o34 o20 o20 o20 o20 o20 o20 o20 o20 o20 o20 o20 o20 o20 o20 o20 o20 o34 b0*6 b2*4 b0*2 .123
+row .124 b0*1 b2*1 b0*1 b2*3 b0*3 o25 b0*1 b2*2 o34 o34 o34 b0*9 o34 o34 b2*2 b0*2 o25 b0*3 b2*3 b0*1 b2*1 b0*1 .123
+row .124 b0*1 b2*3 b0*1 b2*1 o34 b0*6 b2*1 o32 o35 o34 o34 b0*5 o34 o34 o34 b2*2 b0*6 o34 b2*1 b0*1 b2*2 o19 b0*1 .123
+row .124 b0*2 b2*4 b0*1 o34 o34 b0*1 o25 b2*5 o33 o33 o34 o34 o34 o34 o34 b2*7 o36 b0*1 o34 o34 b0*1 b2*4 b0*2 .123
+row .124 b0*1 b2*1 b0*2 b2*4 b0*1 o34 o31 b2*19 o31 o31 b0*1 b2*4 b0*2 b2*1 o0 .123
+row .122 b0*1 o0 b0*13 b2*15 b0*13 o0 b0*1 .121
+row .119 b0*3 b2*2 b0*15 b2*11 b0*15 b2*2 b0*3 .118
+row .112 b0*7 b2*5 b0*20 b2*1 b0*20 b2*5 b0*7 .111
+row .109 b0*3 b2*4 b0*2 b2*6 b0*20 b2*1 b0*20 b2*6 b0*2 b2*4 b0*3 .108
+row .104 b0*5 b2*7 b0*2 b2*6 b0*20 b2*1 b0*20 b2*6 b0*2 b2*7 b0*5 .103
+row .102 b0*2 b2*12 b0*2 b2*6 b0*20 b2*1 b0*20 b2*6 b0*2 b2*12 b0*2 .101
+row .100 b0*4 b2*12 b0*2 b2*6 b0*41 b2*6 b0*2 b2*12 b0*4 .99
+row .98 b0*6 b2*12 b0*2 b2*6 b0*41 b2*6 b0*2 b2*12 b0*7 .96
+row .96 b0*8 b2*12 b0*2 b2*6 b0*41 b2*6 b0*2 b2*12 b0*9 .94
+row .94 b0*10 b2*12 b0*2 b2*6 b0*41 b2*6 b0*2 b2*12 b0*10 .93
+row .93 b0*11 b2*12 b0*2 b2*6 b0*41 b2*6 b0*2 b2*12 b0*11 .92
+row .92 b0*12 b2*12 b0*2 b2*6 b0*41 b2*6 b0*2 b2*12 b0*12 .91
+row .91 b0*13 b2*12 b0*1 b2*7 b0*41 b2*7 b0*1 b2*12 b0*13 .90
+row .90 b0*14 b2*12 b0*1 b2*7 b0*41 b2*7 b0*1 b2*12 b0*14 .89
+row .89 b0*16 b2*11 b0*1 b2*7 b0*41 b2*7 b0*1 b2*11 b0*16 .88
+row .88 b0*17 b2*11 b0*1 b2*7 b0*41 b2*7 b0*1 b2*11 b0*17 .87
+row .88 b0*17 b2*5 b0*3 b2*3 b0*1 b2*7 b0*41 b2*7 b0*1 b2*3 b0*3 b2*5 b0*17 .87
+row .87 b0*18 b2*4 b0*5 b2*2 b0*1 b2*7 b0*41 b2*7 b0*1 b2*2 b0*5 b2*4 b0*18 .86
+row .87 b0*18 b2*3 b0*7 b2*1 b0*1 b2*7 b0*41 b2*7 b0*1 b2*1 b0*7 b2*3 b0*18 .86
+row .86 b0*20 b2*2 b0*7 b2*1 b0*1 b2*7 b0*41 b2*7 b0*1 b2*2 b0*6 b2*2 b0*20 .85
+row .86 b0*20 b2*3 b0*8 b2*6 b0*43 b2*6 b0*8 b2*3 b0*20 .85
+row .86 b0*20 b2*3 b0*5 b2*9 b0*43 b2*9 b0*5 b2*3 b0*20 .85
+row .86 b0*20 b2*3 b0*5 b2*9 b0*43 b2*9 b0*5 b2*3 b0*20 .85
+row .86 b0*20 b2*3 b0*5 b2*9 b0*43 b2*9 b0*5 b2*3 b0*20 .85
+row .85 b0*22 b2*2 b0*5 b2*9 b0*43 b2*9 b0*5 b2*2 b0*22 .84
+row .85 b0*22 b2*2 b0*5 b2*9 b0*43 b2*9 b0*5 b2*2 b0*22 .84
+row .85 b0*23 b2*1 b0*5 b2*4 b0*2 b2*1 b0*45 b2*9 b0*5 b2*2 b0*22 .84
+row .85 b0*119 .84
+row .85 b0*30 b2*2 b0*6 b2*51 b0*30 .84
+row .85 b0*30 b2*2 b0*3 b2*1 b0*3 b2*50 b0*7 b2*1 b0*22 .84
+row .85 b0*30 b2*2 b0*3 b2*1 b0*3 b2*50 b0*7 b2*1 b0*22 .84
+row .84 b0*30 b2*3 b0*3 b2*1 b0*3 b2*51 b0*6 b2*1 b0*23 .83
+row .84 b0*22 b2*2 b0*1 b2*1 b0*3 b2*4 b0*3 b2*1 b0*3 b2*52 b0*3 b2*1 b0*1 b2*2 b0*22 .83
+row .84 b0*21 b2*3 b0*1 b2*8 b0*7 b2*56 b0*1 b2*3 b0*21 .83
+row .84 b0*21 b2*3 b0*1 b2*8 b0*7 b2*56 b0*1 b2*3 b0*21 .83
+row .84 b0*21 b2*3 b0*1 b2*8 b0*7 b2*56 b0*1 b2*3 b0*21 .83
+row .84 b0*21 b2*3 b0*1 b2*8 b0*7 b2*56 b0*1 b2*3 b0*21 .83
+row .83 b0*22 b2*3 b0*1 b2*8 b0*7 b2*56 b0*1 b2*3 b0*22 .82
+row .83 b0*22 b2*3 b0*1 b2*8 b0*7 b2*55 b0*1 b2*4 b0*22 .82
+row .83 b0*22 b2*4 b0*11 b2*1 b0*2 b2*1 b0*56 b2*4 b0*22 .82
+row .83 b0*22 b2*13 b0*2 b2*1 b0*2 b2*61 b0*22 .82
+row .83 b0*22 b2*79 b0*22 .82
+row .83 b0*22 b2*79 b0*22 .82
+row .83 b0*22 b2*3 b0*2 b2*69 b0*2 b2*3 b0*22 .82
+row .83 b0*22 b2*3 b0*3 b2*67 b0*4 b2*2 b0*22 .82
+row .82 b0*23 b2*2 b0*4 b2*67 b0*4 b2*2 b0*23 .81
+row .81 b0*24 b2*3 b0*2 b2*2 b0*8 b2*49 b0*8 b2*2 b0*2 b2*3 b0*24 .80
+row .80 b0*25 b2*7 b0*8 b2*49 b0*8 b2*7 b0*25 .79
+row .80 b0*25 b2*7 b0*6 b2*1 b0*19 b2*11 b0*1 b2*1 b0*19 b2*1 b0*6 b2*7 b0*25 .79
+row .80 b0*25 b2*7 b0*5 b2*2 b0*1 b2*16 b0*2 b2*11 b0*1 b2*1 b0*2 b2*19 b0*5 b2*7 b0*25 .79
+row .80 b0*25 b2*7 b0*4 b2*23 b0*1 b2*9 b0*1 b2*23 b0*4 b2*7 b0*25 .79
+row .80 b0*25 b2*7 b0*3 b2*24 b0*1 b2*9 b0*1 b2*24 b0*3 b2*7 b0*25 .79
+row .80 b0*25 b2*7 b0*1 b2*26 b0*1 b2*9 b0*1 b2*26 b0*1 b2*7 b0*25 .79
+row .80 b0*25 b2*34 b0*1 b2*9 b0*1 b2*34 b0*25 .79
+row .80 b0*25 b2*34 b0*1 b2*9 b0*1 b2*34 b0*25 .79
+row .80 b0*26 b2*33 b0*1 b2*9 b0*1 b2*33 b0*26 .79
+row .81 b0*25 b2*33 b0*1 b2*9 b0*1 b2*33 b0*25 .80
+row .82 b0*24 b2*33 b0*1 b2*9 b0*1 b2*33 b0*24 .81
+row .84 b0*22 b2*33 b0*1 b2*9 b0*1 b2*33 b0*22 .83
+row .85 b0*21 b2*33 b0*1 b2*9 b0*1 b2*33 b0*21 .84
+row .84 b0*22 b2*33 b0*1 b2*9 b0*1 b2*33 b0*22 .83
+row .84 b0*22 b2*33 b0*1 b2*9 b0*1 b2*33 b0*22 .83
+row .84 b0*22 b2*33 b0*1 b2*9 b0*1 b2*33 b0*22 .83
+row .82 b0*25 b2*6 b0*1 b2*25 b0*1 b2*9 b0*1 b2*32 b0*25 .81
+row .81 b0*26 b2*4 b0*4 b2*24 b0*1 b2*9 b0*1 b2*32 b0*26 .80
+row .80 b0*27 b2*3 b0*6 b2*23 b0*1 b2*9 b0*1 b2*22 b0*2 b2*8 b0*27 .79
+row .80 b0*37 b2*22 b0*1 b2*9 b0*1 b2*21 b0*4 b2*1 b0*2 b2*1 b0*30 .79
+row .80 b0*28 b2*2 b0*12 b2*17 b0*1 b2*9 b0*1 b2*17 b0*12 b2*2 b0*28 .79
+row .80 b0*30 b2*3 b0*3 b2*6 b0*45 b2*4 b0*4 b2*1 b0*3 b2*2 b0*28 .79
+row .80 b0*30 b2*3 b0*3 b2*55 b0*4 b2*1 b0*3 b2*2 b0*28 .79
+row .81 b0*30 b2*2 b0*3 b2*52 b0*7 b2*1 b0*3 b2*1 b0*29 .79
+row .81 b0*31 b2*1 b0*3 b2*1 b0*5 b2*47 b0*1 b2*1 b0*4 b2*1 b0*32 .80
+row .81 b0*42 b2*48 b0*4 b2*1 b0*32 .80
+row .81 b0*39 b2*48 b0*40 .80
+row .81 b0*127 .80
+row .81 b0*24 .2 b0*75 .2 b0*24 .80

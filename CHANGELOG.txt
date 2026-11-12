@@ -1,0 +1,158 @@
+2.0.2 (unreleased)
+- Fixed: Vex's Courier only sold the whole lot. You can now buy items one by one (her prices +20%) or take the whole lot at 15% off.
+
+2.0.1 (2026-11-12)
+- Fixed: on the game's open beta, Steam still sent version 1.0.1, so the items added since (Gun Locker, Refurbishing Bench, modules, new guns) vanished from saves ("?" icons). Every game branch now gets the current version. A save made on 1.0.1 gets them back with this version, without what was inside them (guns in a Gun Locker, attachments on the new guns); an earlier day, from the Load Game screen, may still have everything.
+- Fixed: with ChipSlotExpansion, loading a save could empty the whole Store, and its kit refused the 3D printer: the mod made the game's printer and attachments look like its own ("(Gunsmith Expansion)" in their tooltip) and changed the printer's chip panel. The Chip Pouch's recipe buttons now have their own panel.
+- Fixed: the Autoloader Kit now takes materials from expanded Storage Bays (tabs) and the Hypertech Storage Bay.
+- Fixed: an Upper Level buyer only asks for one of the mod's orders (marksman, concealed carry) when you own a gun that meets it; otherwise the game's order stays.
+- Fixed: the Viper .22, the Hornet and the Warden-10 come out of the printer New, like the game's printed pistol (they came out Good; print quality already raised their stats).
+- Fixed: on the Longsight, the game's 10mm High Capacity SMG Magazine (curved) and 10mm SMG Box Magazine now show; the 10mm SMG Magazine is the one already drawn.
+- Fixed: a made-to-order gun pays exactly like a normal order (the deposit came off before the markup, the market and Vex's +25%, so it paid a little less). The order screen shows the deposit as a deduction.
+- Fixed: with a full counter, the Gun Order Slip was lost; it now goes elsewhere in your Store. Reloading the save of the morning the customer comes back no longer makes them skip the day.
+- Fixed: the Autoloader Kit no longer takes materials out of other mods' machines.
+- Fixed: press chips from a 1.1.x save showed as "?".
+- Fixed: with too many slow modules, a printer could start a print that never ended (materials taken, printer locked). It now waits and says so in the night log; a printer already stuck lets you take a module out.
+- Fixed: a buyer paid for through Vex's phone (or sent by the gang war or the Clandestine start) could vanish when a display case buyer of the same kind came.
+- Fixed: the Five-Seven's magazine slot took no magazine; it now takes the .22 magazines, and the extended one shows under the grip.
+- Fixed: the FR1-ES now counts as a rank 2 gun for gun orders.
+- Fixed: in the Chip Pouch, "Only craftable" and the material counts include the Store only when an Autoloader Kit is fitted and on.
+- Fixed: the mod's settings header showed "config_section".
+- Fixed: Vex's courier said he took a lucky cat back even when he took nothing.
+- Fixed: with Gabrielle's Workshop (chip slot kit) or other mods that change the 3D printer, loading a save could still empty the whole Store: the mod no longer changes the printer's own cycle, and the Autoloader and Recipe panels only appear when you open a printer that has a kit or a Chip Pouch; at night the printer holds the pouch's chosen chip, so other mods see a real chip; a printer made by another mod also takes the pouch and the kit.
+- Fixed: compatibility with other mods in general: their gun orders, skins on the mod's items, attachments, phone contacts and sprites of the same name (poster, portraits) are no longer replaced, and an error in the mod no longer stops the game's code for them.
+- Fixed: a buyer coming back for a made-to-order gun could vanish, or make a buyer of the same kind vanish, when both came the same day.
+- Changed: the First Days page of the Gunsmith's Manual explains made-to-order guns.
+- Changed: the dialogue in Chinese, Japanese, Russian and Spanish is rewritten to sound spoken, not translated (FR1-ES, Marco, Vex, buyers).
+- Changed: FR1-ES gets its own name in each language, so its frying joke works there too: FR1-T3 « Frite » (French), FR1-T0 «Frito» (Spanish), KR-AGE「カラアゲ」 (Japanese), ZHA-J1 “炸鸡” (Chinese), like PEKA-R «Пекарь» in Russian.
+
+2.0.0 (2026-11-12)
+- New: Five-Seven, a high-velocity .22 polymer pistol with a 20-round magazine, after the FN Five-seveN (a player's request). It comes from a new maker, Vanta Armory (yellow chevrons). Vex sells it from contract II (455), and it turns up in Sealed Weapon Crates. It takes the game's .22 magazines. Its CNC chip (Vex, contract II, 625) prints the frame from 1 metal ingot and 2 filament spools in 3 nights; a gun part finishes it.
+- New: FR1-ES "Fries", a smart pistol with a foul-mouthed AI. It talks in its own bubble: when you pick it up or move it, put it down, show it to a customer or in the display case, throw it in the trash (it keeps complaining from in there), sell it, when Security walks in, and now and then on its own. It takes the game's 10mm Magazines and Pistol Auto Sear.
+- New: Marco comes to the Store from day 6 and sells it cheap. He only comes when you have the money for it. He has his own portrait: bleached hair, sunglasses on his head, purple tracksuit, gold chain. It is stolen: an inspection will find it. If you have none left (never bought, sold or seized), he comes back with another one, 12 days or more after his last visit.
+- New: made-to-order guns. Now and then a buyer of a tier you sell asks for a gun to be built: one of the game's orders of that tier, 25% of its base price paid up front, a Gun Order Slip (double-click to read) and a visit 3 days later. The deposit comes off the price; with no gun for them, they take it back.
+- New: .45 AFP and 12 gauge ammunition (worth 36 and 40) for the game's revolver and shotgun, so the buyer who stays for ammo after one of them has something to buy. Vex sells them from contract II and III with their press chips (.45: 2 scrap metal into 2 rounds; 12 gauge: 1 filament and 2 scrap metal into 2 shells; Metal Printer Module).
+- New: 10mm Caliber Kit (Vex, contract II, 105). Put it with a .22 gun on the Refurbishing Bench: overnight the gun becomes 10mm, for the game's 10mm orders. +10 firepower, -15 recoil control (printed plastic guns -10 reliability too), worth 75 more, and Mid-Level Contraband.
+- New: Russian translation by betard (Steam: https://steamcommunity.com/id/betard/, Discord: https://discord.com/users/302463886852882432), thank you! The game picks it up with the Russian language.
+- New: the dialogues of FR1-ES and Marco are written by FatherPiugoth (Steam: https://steamcommunity.com/id/FatherPiugoth/, Discord: https://discord.com/users/518502364110389255), thank you!
+- New: Spanish and Japanese translations. The game picks them up with the Spanish and Japanese languages; game terms follow the game's own translation.
+- New: the Crucible, the energy sword of DOOM Eternal (an easter egg). Melee weapon worth 1100, high level contraband; found alone in 5% of the collector's crates without a Malorian. It has its own heavy sounds when you pick it up, put it down or right-click it.
+- New: opening a collector's crate spins a reel of its weapons that slows down, clicking at each one, and stops on the one inside.
+- New: the collector's crate shows its odds of rare weapons (tooltip, and above the reel): Malorian (climbs 1% per crate without one), Aurora, and a mystery one. When the reel stops, the weapon pops out with a flash, a glow and sparks; rare and legendary weapons add rays and a shake. The sound grows with the rarity: a note for a common weapon, the cash register and a rising chord for a rare one, a fanfare with a low boom for a legendary one; the last clicks climb before the stop, and the reward comes as soon as the reel stops. The odds now in the tooltip are the real ones (it said 15% for the Aurora, the real chance is 13.5%).
+- New: Bulldog frame chip (Vex, contract III, 780): 2 metal ingots, 4 nights, then a gun part.
+- New: Printed Gun Part chip (Vex, contract I, 250): 1 spool of filament makes 3 parts that repair printed plastic guns, up to Good.
+- New: Chip Pouch (Vex, 35): holds up to 8 3D printer chips and goes into the printer's chip slot; pick the recipe with the buttons under the slot (or Toggle the pouch); hovering a recipe shows its materials and how many your Store holds; "Only craftable" hides the rest.
+- New: Autoloader Kit (Vex, contract II, 420): use it on a 3D Printer. Before each print, the printer takes what its chip needs from anywhere in your Store (not what is on display or in a machine). Its window gets "Pull Materials" and "Auto: On/Off".
+- New: settings in the game's Mods menu: share of the mod's gun orders (0 to 40%, default 20%) and the first day they come.
+- New: the Gunsmith's Manual opens on a "First Days" page: the Viper, Vex's buyers, the Gun Tinkerer, the hoppers.
+- New: the Retired Gunsmith also sells the Warden-10 chip, and from day 20 sometimes the Angled Grip chip.
+- Changed: the Blunderpipe and the Riotbreaker take 12 gauge, the Pile Driver .45 AFP (they were 10mm), like the game's shotgun and revolver: the ammo buyer after them wants those rounds, and they no longer fill 10mm orders. Guns you own change at load.
+- Changed: new Refurbishing Bench sprites (open when empty, closed with a gun inside), drawn by Wild_Pocket_Medic (Steam: https://steamcommunity.com/id/Wild_Pocket_Medic/, Discord: https://discord.com/users/1161589804752965704). Thank you!
+- Changed: Vex sells 6 metal ingots from contract III, a pair of hoppers (intake and outlet, 420 each) from contract II, and the game's Gunsmith Storage Bay (560) while you own none.
+- Changed: printed metal frames take metal ingots only, no scrap: Blunderpipe 1, Sentinel 10 2, Pile Driver 3, Longsight 3. Chips you own update at load.
+- Changed: Vex's board is sorted by page: page 1 guns, crates, attachments and ammo; page 2 materials; page 3 the workshop (machines, modules, chips, storage).
+- Changed: on Vex's line, from contract II you pick the buyer's rank. A rank your permit covers sends a legal buyer; another rank sends one of hers (+25%, evidence).
+- Changed: Clandestine Gunsmith start: Vex's buyers can also come on day 2.
+- Changed: the Blunderpipe and the Hornet are Low-Tech, like the game's handmade pistols: the Private Security Contractor now buys them. The Viper stays Makeshift, like the game's printed gun.
+- Changed: Vex's contracts say the lucky cat comes when you open your Store with enough Black Market Reputation; a permit does not count.
+- Changed: the Gun Tinkerer pays a premium by the Vex rank of the attachment: +5% (rank 0 and the game's attachments), +10%, +15%, +20% (rank 3), shown on the price as "Tinkerer Premium".
+- Fixed: the Polished Slide fitted any gun, shotguns included. It now fits guns with a slide only: pistols and the Hornet. One already on another gun comes off into your Store at load.
+- Fixed: the Hornet had no barrel to fit: it now takes the Attachable Extended Barrel.
+- Fixed: after loading a save, FR1-ES's speech bubble broke the drag and drop of the gun (it could not be put in the trash, among others) and filled the game log with errors.
+- Changed: the Aurora has a new drawing: long barrel with an ejector rod housing, in the game's gold, with a pearl grip.
+- Changed: 11 mod guns redrawn closer to the game's own: Viper .22 (a printed-plastic derringer), Bulldog, Pile Driver, FR1-ES, Malorian Arms 3516, Sentinel 10, Warden-10, Hornet, Longsight, Blunderpipe, Riotbreaker. Attachments follow the new drawings. The Polished Slide, Match Trigger, Gold Inlay and Lethal Conversion Kit are redrawn too.
+- Changed: the Malorian Arms 3516 looks like the real one: chrome slide and barrel up to the muzzle, MALORIAN engraving, ribbed black rear block, flashlight, and its glossy dark red grip with the rear spur, palm hollow, open lower frame and finger grooves.
+- Changed: longer grips on the Viper .22, Pile Driver, Blunderpipe and Riotbreaker; the Pile Driver also gets a longer cylinder and a slanted trigger guard.
+- Changed: the Refurbishing Bench also takes metal ingots (2 gun parts = 1 ingot), and its cost follows the gun's value: per step, 1 ingot for every 280 of value (rounded up), 2 more for New. Its tooltip shows the cost for the gun in its tray. A gun worth up to 280 costs as before in ingots (1 per step, 3 for New); the Longsight takes 2, the Aurora 4, the Malorian 6 (8 for New). Ingots are used first; nothing already on the bench is lost.
+- Changed: shorter descriptions, as long as the game's. Crates show the game's "Double-Click To Open" line. Vex's contracts II and III no longer say they require a permit: the permit or the reputation only shows their stock.
+- Changed: the Tactical Light now looks like a lamp on the gun, with its light beam (it looked like a laser).
+- Fixed: on the Hornet, the game's lasers crossed its front grip: they now sit in front of it.
+- Fixed: a printed gun frame with no room in the printer tray or the store was lost, and the night report said it was put in your store. The frames now wait in the printer (no new materials), come out the first night there is room, and the night report says so.
+- Fixed: guns and ammo a permit covers lost their restricted markup when sold inside the Ammo Case or the Gun Locker (put on the counter with the case, or into a case already there). They now keep it, like loose ones.
+
+1.1.6 (2026-11-09)
+- Fixed: on the Longsight, the Foregrip, the Angled Grip and the Bipod were drawn past the muzzle; they now hang under its handguard. The Underbarrel 25mm Grenade Launcher no longer fits it (too long for its short handguard); one already mounted comes off into your Store when you load (with no room, at a later load).
+
+1.1.5 (2026-11-09)
+- Changed: Vex sells 6 scrap metal instead of 4: on her board before contract II, and through her courier from contract I. Same price.
+- Changed: Vex's contracts say when she gives her lucky cat; the cat says her customers pay 25% more and that it does nothing while you hold the Weapon Permit of its tier.
+- Changed: Vex's lucky cat is given on the back counter instead of the front counter.
+- Changed: Vex sells 6 spools of 3D Printing Filament instead of 4 before contract II: enough for 2 Viper .22s a night.
+- Changed: the Muzzle Brake chip takes 4 Scrap Metal instead of 5 (still 2 brakes).
+- Changed: each gun shows its maker: Spacer (Viper .22, Hornet), Frontier Arms (Pile Driver, Bulldog, Blunderpipe, Aurora), Echelon Tactical Systems (Sentinel 10, Longsight), Blue Shield Munitions (Warden-10, Riotbreaker).
+- Changed: on the Viper .22 (two stacked barrels), the Suppressor, the Night Owl Suppressor and the Heavy Suppressor are drawn on both barrels.
+- Changed: Vex's order book discount reads "up to": it never takes an item under 1.2 times its value (the Gunsmith's Manual says so too).
+- Changed: Vex's poster no longer goes up on its own and the setting is gone. Vex sells it (35, once); double-click it in your Store to swap it with the poster on the wall, which comes to you as an item, and back the same way. Both are documents (they fit in the dossier). In a save where Vex has come, her poster comes down and she leaves you one.
+- Changed: Vex's board has pages. What does not fit goes on the next page instead of being left out; scroll the mouse wheel over the board (or click the page tab above it or the scroll bar beside it) to turn the page. The items taken off at contract III for lack of room are back (Warden-10, Riotbreaker, Ammo Crate, more plastic, scrap metal and ingots).
+- Changed: the game's reserved attachments now fit the mod's guns they suit: 10mm SMG Magazines, Foregrip, Bipod, Underbarrel 25mm Grenade Launcher and Attachable Extended Barrel on the Longsight; Pistol Auto Sear on the Sentinel 10 and Malorian Arms 3516.
+- Changed: the Ammo Case costs 28 at Vex's instead of 4 (value 20 instead of 3). Cases already bought keep their old value.
+- Fixed: the Lethal Conversion Kit stayed contraband with a Class I Weapon Permit: a conversion order (a customer's non-lethal gun to convert) left evidence even with the permit. The permit now covers the kit like .22 rounds (from the next shutter opening if the permit is taken back).
+- Fixed: the reloading press chips, the Ammo Crate and the Weapon Crate counted ammo in "boxes": each one is a single round.
+- Fixed: from contract II, Vex's full board left out her Metal Ingots, needed for the printed frames. She now always has them, and a 2nd Gun Parts from contract II.
+- Fixed: from contract II, the Gunsmith's Manual was never on Vex's full board. She now hangs it while you have none.
+- Fixed: the mod could be listed twice in the game's Mods menu.
+- Fixed: the Gunsmith's Manual resold for more than Vex's price (46 for 40). Its value is now 30, also in older saves; Vex's price is the same.
+
+
+1.1.3 (2026-11-08)
+- Fixed: since the game's update of November 8, enabling the mod asked for the "Keep running code in the background" capability, because of the timer of Vex's speech bubbles. It now uses the game's own timer: no capability is asked.
+
+1.1.2 (2026-11-08)
+- New: Vex's lucky cats, the black market's gun permits: white (tier I), black (II) and gold (III). Vex gives one at the shutter's opening once its contract is signed and your Black Market Reputation reaches 20 / 40 / 60, and her courier takes it back under 0 / 20 / 40. In the display case, a cat draws Vex's buyers of its tier like a permit draws the game's: same chances (50 / 40 / 35% a day, higher each day without one, lower during the game's Illegal Weapon Shipment), shown in the Clientele panel, in place of a normal customer. Her buyers from the phone line or a gang war come on top. An older save gets its cats at the next shutter opening (a Clandestine Gunsmith save gets cat I like a new game of that start). Like the permits, they are named by class (Class I Vex Lucky Cat...) and draw the same customers as the game's permit of that class, marked as Vex's: Lower Level Citizen (Vex), Mercenary (Vex), Upper Level Citizen (Vex).
+- Changed: the Ammo Crate and the Parts Crate are now worth their average contents (105 and 180 instead of 60 and 90), so Vex's discounts never sell them below what is inside.
+- Changed: Vex sells her guns at 1.75 times their value instead of 1.5 (Viper 210, Sentinel 10 420, Longsight 910, Aurora 1,575...): the game's "best of its kind" order pays 1.725 times a gun's value, so her guns resold there at a profit.
+- Changed: Vex's lasting discounts (order book, Black Market Contacts) never take an item under 1.2 times its value, still 25% at most; her discount nights now always give their full -15% / -20%, on top. Her ammo and materials no longer resell at a profit.
+- Changed: Vex's Parts Crate costs 250 instead of 150: its 2 attachments are worth about 181 on average, and the Gun Tinkerer buys them.
+- Changed: taking an attachment apart gives back about 40% of its value instead of 55%, rounded down; an attachment worth less than 25 gives nothing. Printing then taking apart made material (2 scrap metal into 4 springs into 4 scrap metal).
+- Changed: Vex's Ammo Crate costs 135 instead of 90. Its 4 to 6 boxes are worth about 104 on average and sold for more than the crate at the counter.
+- Changed: 3D printing pays like the game's own chips again (player report: the output was worth 5 to 11 times its material). The Viper .22 takes 3 filament spools (was 2) and is worth 120 (was 150, like the game's Nestfire); the Hornet takes 6 (was 4) and is worth 250 (was 330, under the game's SMG). The Match Trigger chip prints 1 trigger from 4 scrap metal (was 2 from 2), the Angled Grip chip 1 grip from 2 spools (was 2), the Muzzle Brake chip 2 brakes from 5 scrap metal (was 3), like the game's silencer chip. Vex sells the Viper for 180 and the Hornet for 375. Chips and guns you already own are updated when you load your save (a chip in the middle of a print, at a later load).
+- Changed: the Gunsmith's Manual says how often Vex's buyers come, and that Wild's Fixers (network) are the way to keep Security's evidence down on the black market route: one level per tier you sell without a permit.
+- Fixed: the game's Module Bay Expansion Kit could be used on the Refurbishing Bench and turned its gun tray into a module bay. The bench no longer takes it (it still takes the turbo booster); a bench already changed gets its tray back on load.
+- Fixed: taking apart with the screwdriver a gun kept in the Gun Locker or on the Refurbishing Bench destroyed its attachments and rounds. They now go to the store first.
+- Fixed: an Ammo Case holding a round could be put inside another Ammo Case, past the 10-round limit.
+- Fixed: the Weapon Crate's description now says it can hold a box of ammo with the gun (25%).
+- Fixed: each frame print without a Serial CNC Module left an unused hidden copy of the frame behind.
+- Fixed: the description of Vex's Business Card (and of her lucky cats) started one space too far right, in the spot where the game puts an item's price; it now starts on its own line.
+- Fixed: from contract III, the Gun Locker and the Ammo Cases were missing from Vex's board (it was full). They now always hang there; the materials take the room left (from contract III at most 2 plastic, 2 scrap metal and 2 ingots, fewer on a full board), and her courier still brings the full lot.
+- Fixed: Vex's discounts were almost lost when the game's own price changes applied too. During the game's Illegal Weapon Shipment (weapons and ammo -35%), her "Fresh Dump" night showed -20% but a gun cost nearly full price. Her prices now add up the way the game counts them.
+- Fixed: Vex's poster no longer covers the poster of a shop decoration mod. It can also be turned off in the mod's settings (the game's Mods menu, Settings button).
+- Fixed: the Gunsmith's Manual could look blank (cream text on the game's cream page) when its dark page could not be put on the book window. Its pages now bring their own dark background.
+- Fixed: in a save from before 1.0.2, the Sentinel 10, the Hornet and the Longsight (and the Sentinel 10 and Longsight frames) kept their old, bigger footprint under their new picture, and the reloading press chips kept their old output (2 rounds for the 10mm press). They now take their current size and recipe when the save is loaded.
+
+1.1.1 (2026-11-08)
+- Changed: the Gunsmith's Manual looks like its cover: a dark notebook page with a paper grain, the title on the cover's red band, bigger sections over the whole page, and Vex's stamp on the last page.
+- Fixed: the Gunsmith's Manual showed no text in Chinese.
+- Fixed: a crate opened at Vex's armory sent its contents to the Store instead of your pockets, bag or the ground.
+- Fixed: Vex's night report said her contraband gun buyer would come tomorrow; he comes that same day.
+- Fixed: an item taken off Vex's board (or her courier's counter) and put back kept no markup, so it sold far below her price. Her price now comes back with it.
+- Fixed: the Ammo Hoarder perk's 2 Ammo Crates could be lost when the back counter was full (the Clandestine Gunsmith start fills it). They now go elsewhere in the Store when there is no room.
+- New: after Vex's visit, her poster replaces the Nutrifruit one on the store wall (VEX, a pistol and her number 8390 in neon). It still hides the stash.
+- Changed: the 6 special gun parts (Polished Slide, Match Trigger, Gold Inlay, Reinforced Frame, Overpressure Kit, Lethal Conversion Kit) each have their own sprite, the object itself, instead of one shared card.
+- Fixed: the Muzzle Brake no longer looks like a little face at the end of the barrel (its brown middle band read as a snout under the brass ports).
+- Changed: a converted non-lethal gun stays contraband after its Lethal Conversion Kit is taken out (the conversion leaves traces). A gun permit of its level covers it like any other gun.
+
+1.1.0 (2026-11-07)
+- New: two non-lethal guns, the Warden-10 pistol and the Riotbreaker riot gun. Like the game's stun gun, they sell without a permit.
+- New: the Lethal Conversion Kit makes them fire live rounds, and makes them contraband while fitted.
+- New: the Bulldog, a snub-nosed revolver, with a concealed-carry gun order.
+- New: the Gun Locker holds 4 guns, shown behind its glass.
+- New: the Serial Reloading Module (Vex, contract I) adds 2 rounds to every reloading press print. The trade-off: slower prints and more power.
+- New: the screwdriver takes apart loose gun attachments into gun parts, electronics or scrap.
+- New: full integration with Neon Undertow (0.5.7 or later; each mod still works alone). Brinewake's boarding crews place their own gun orders and buy your guns and ammo. Neon's gunsmith bay holds the Refurbishing Bench. Dahlia Vey can bring a worn Gunsmith gun. Vex and Brinewake mention each other.
+
+1.0.2 (2026-11-07)
+- Changed: the Refurbishing Bench is redrawn like the game's machines (seen from above, like the furnace) and shows the gun lying inside while it works on one.
+- Changed: three guns now take as many inventory cells as the game's guns of their class: the Sentinel 10 takes 10 like the game's pistols (12 before), the Hornet 17 like its SMG (19 before), and the Longsight 20 like its shotgun (30 before), redrawn as a compact bullpup.
+- New: Vex follows the station's news: her own shipment during an illegal weapon shipment, closed nights during a crackdown or martial law, one more Lower Levels gun buyer during a gang war.
+- Changed: the reloading presses now pay like the game's own chips: .22 press 1 scrap -> 3 rounds in one day, 10mm press 2 scrap -> 4 rounds in two days (2 rounds before).
+- Changed: the game's Mods menu shows the mod's description in your language (English, French or Chinese).
+- Fixed: a filled Ammo Case now counts as ammunition in the display case, and a buyer who wants one caliber takes it only if every round inside is of that caliber.
+- Changed: works better alongside other mods. A gun frame print is left to the game unless the mod has something to add (Serial CNC Module, or a frame too big for the printer tray), and the mod's gun orders never replace an order set by another mod.
+
+1.0.1 (2026-11-06)
+- Works with the game's Modding Security Update (1.0.0.6): the mod no longer fails to load with "AmbiguousMatchException: Ambiguous match found".
+- The Ammo Case follows the game's new way of checking a buyer's items.
+- If a future game update changes a method the mod relies on, only that feature turns off (noted in Player.log) instead of the whole mod.
+
+1.0.0 (2026-11-06)
+- First release: 8 guns, 14 attachments, 3 ammo types, 4 crates, 3D printing, Vex's Night Armory, the Clandestine Gunsmith start and 6 perks.

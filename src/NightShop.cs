@@ -1,0 +1,581 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+namespace GunsmithExpansion
+{
+    /// <summary>
+    /// "Vex's Armory": an afterhour location that works like Dr. Jackson's shop. Her stock hangs on the store's front
+    /// counter grid (the wall board) and the player buys through the game's negotiation screen. What she hangs depends
+    /// on Progression.Tier; her prices drop with the order book.
+    /// </summary>
+    internal static class NightShop
+    {
+        public const string LOCATION_ID = Gsx.MOD_ID + ".vex_armory";
+
+        /// <summary>Lowest price multiplier once the lasting discounts stack (perk + order book).</summary>
+        private const float MIN_PRICE_MULT = 0.75f;
+        /// <summary>Price floor of 1.2 x the item's value (unless her base price is lower): the counter pays 1.15 x plus the
+        /// haggle, so 0.75 x on her 1.3 x ammo and materials would resell at a profit. Per item, so Contacts keeps -20% on guns.</summary>
+        private const double MIN_VALUE_MULT = 1.2;
+        private const float CONTACTS_DISCOUNT = 0.20f;   // Black Market Contacts perk
+        private const float FLAGGED_MARKUP = 0.25f;      // Flagged perk
+
+        private sealed class Offer
+        {
+            public string id;
+            public int tier;        // Progression.Tier needed: 0 = basic stock, N = contract N + gun permit N
+            public int basePrice;   // before perk and order book modifiers
+            public int maxTier = 3; // gone from the board above this tier (early-game items, board space)
+        }
+
+        // Guns about 1.75x item value (the "best of its kind" order pays 1.725x, GunOrderData.GetBestPremium), mods 1.4x,
+        // ammo 1.3x: buying here and reselling at the counter is not free money. A gun's tier is its contraband level.
+        // Board pages: each NextPage() starts a page (VexBoard.Hang); big items first within a section. Page 1: what
+        // sells nightly, page 2: materials, page 3: the workshop, bought once.
+        private static readonly List<Offer> Stock = new List<Offer>
+        {
+            // ---- page 1: guns, crates, attachments, ammo ----
+            Sell(Guns.CARBINE, 3, 910),
+            Sell(Guns.HAND_CANNON, 3, 700),
+            Sell(Guns.COMPACT_SMG, 3, 440),
+            Sell(Guns.SLUG_GUN, 2, 370),
+            Sell(Guns.FIVE_SEVEN, 2, 455),   // value 260 x 1.75
+            Sell(Guns.SERVICE_10, 2, 420),
+            Sell(Guns.SNUB_REVOLVER, 3, 630),
+            Sell(Guns.POCKET_PISTOL, 1, 210),
+            // Less-lethal (LessLethal.cs): legal guns for the first contracts, 1.75x value.
+            SellUntil(Guns.RIOT_GUN, 0, 2, 280),
+            SellUntil(Guns.LL_PISTOL, 0, 2, 175),
+
+            // 1.3 x the expected contents (5 boxes at 20.8, Crates.AmmoTable), like her ammo.
+            SellUntil(Crates.AMMO, 0, 2, 135),
+            Sell(Crates.PARTS, 0, 250),   // 1.4 x the expected 2 attachments (181): the tinkerer buys them loose
+            Sell(Crates.WEAPON, 2, 450),
+            Sell(Crates.COLLECTOR, 3, 1800),
+            // The Gunsmith's Manual (Guide.cs), sold nowhere else outside the Clandestine start; hung while none is owned.
+            Sell(Guide.ITEM_ID, 0, 40),
+
+            Sell(GunMods.HOLO_SIGHT, 0, 125),
+            Sell(GunMods.MUZZLE_BRAKE, 0, 100),
+            Sell(GunMods.ANGLED_GRIP, 0, 85),
+            Sell(GunMods.TACTICAL_LIGHT, 0, 105),
+            Sell(GunMods.POLISHED_SLIDE, 0, 110),
+            Sell(GunMods.MAG_10_EXT, 0, 120),
+            Sell(GunMods.SCOPE_2X, 1, 195),
+            Sell(GunMods.HEAVY_SUPPRESSOR, 1, 225),
+            Sell(GunMods.FOLDING_STOCK, 1, 135),
+            Sell(GunMods.MATCH_TRIGGER, 1, 155),
+            Sell(GunMods.REINFORCED_FRAME, 1, 170),
+            Sell(GunMods.BAYONET, 2, 155),   // value 110 x 1.4
+            Sell(GunMods.GOLD_INLAY, 3, 350),
+            Sell(GunMods.OVERPRESSURE_KIT, 3, 210),
+            // Conversion orders come at every rank, so the kit stays (LessLethal.cs).
+            Sell(LessLethal.KIT, 0, 125),
+            Sell(Caliber.KIT, 2, 105),   // 10mm caliber kit (Caliber.cs, fitted by the bench): value 75 x 1.4, tier of the 10mm guns
+
+            Sell(Ammo.AMMO_22_RELOAD, 0, 16),
+            Sell(Ammo.AMMO_10_RELOAD, 0, 26),
+            Sell(Ammo.AMMO_10_STEEL, 2, 44),
+            Sell(Ammo.AMMO_45, 2, 47),   // the revolver's caliber (tier 2), x1.3
+            Sell(Ammo.AMMO_12, 3, 52),   // the shotgun's (tier 3)
+
+            // ---- page 2: materials, about 1.3x their value ----
+            // The vanilla seller brings about 0.6 plastic and 2 scrap a day. Several offers of one item = several units.
+            NextPage(),
+            // What a carcass needs (Printing.cs: 2-3 ingots, then 1 gun part). Vex's courier (VexPhone) brings the full lot.
+            Sell("metal_ingot", 1, 65),
+            Sell("metal_ingot", 1, 65),
+            SellUntil("metal_ingot", 2, 2, 65),
+            // 5 ingots from contract III (carcasses are ingots only, Printing.Metal: a Longsight takes 3).
+            Sell("metal_ingot", 3, 65),
+            Sell("metal_ingot", 3, 65),
+            Sell("metal_ingot", 3, 65),
+            Sell("scrap_metal", 0, 13),
+            Sell("scrap_metal", 0, 13),
+            SellUntil("scrap_metal", 0, 2, 13),
+            SellUntil("scrap_metal", 0, 2, 13),
+            SellUntil("scrap_metal", 0, 1, 13),
+            SellUntil("scrap_metal", 0, 1, 13),
+            Sell("gun_part", 0, 40),
+            Sell("gun_part", 2, 40),
+            Sell("printer_plastic", 0, 16),
+            Sell("printer_plastic", 0, 16),
+            SellUntil("printer_plastic", 0, 2, 16),
+            SellUntil("printer_plastic", 0, 2, 16),
+            // 6 plastic before contract II: enough for 2 Vipers a night (3 filament each).
+            SellUntil("printer_plastic", 0, 1, 16),
+            SellUntil("printer_plastic", 0, 1, 16),
+            // Power for the printer and the bench (CreatePrinter gives no battery); Dr. Jackson stays the main source.
+            // energy_credit is full: value 100 + base 10 = 110 (PowerHelper.GetPowerSourceItemValue), x1.3 like materials.
+            Sell("energy_credit", 1, 145),
+            Sell("energy_credit", 1, 145),
+
+            // ---- page 3: the workshop, bought once ----
+            NextPage(),
+            // The vanilla printer (only the weekly Retired Gunsmith sells it), built by PreBuiltItemHelper.CreatePrinter.
+            Sell(PRINTER, 1, 490),
+            Sell(Bench.ID, 1, 420),   // refurbishing bench (Bench.cs), 1.4 x value like the printer
+            Sell(GunRack.ID, 0, GunRack.PRICE),   // the gun locker (4x4), sold nowhere else
+            // The game's Gunsmith Storage Bay (17x10, value 400 x 1.4): vanilla gunsmith start only, while none is owned.
+            Sell(STORAGE_BAY, 1, 560),
+            // The ammo cases (AmmoCase.cs), sold nowhere else: sell rounds by the case. Value 20 x 1.4.
+            Sell(AmmoCase.ID, 0, 28),
+            Sell(AmmoCase.ID, 0, 28),
+            Sell(AmmoCase.ID, 0, 28),
+            // The game's module extractor (6 uses, value 100, x1.4): frees the stuck modules of the Clandestine start's old
+            // printer. In vanilla it only drops at random from toolboxes.
+            SellUntil("module_extractor", 0, 1, 140),
+
+            // 3D printing: the two printer modules the carcasses need (vanilla: weekly Retired Gunsmith only), presses, chips.
+            Sell("printer_module_metal", 2, 450),
+            Sell("printer_module_cnc", 2, 600),
+            // The game's hoppers (value 300 x 1.4), a Dr. Jackson item from day 21: one pair from contract II, so a printer
+            // loads from a container. Autoloader Kit (Autoloader.cs): the printer draws from the whole store.
+            Sell(HopperHelper.INTAKE_ID, 2, 420),
+            Sell(HopperHelper.OUTLET_ID, 2, 420),
+            Sell(Autoloader.KIT_ID, 2, 420),
+            Sell(ChipPouch.ID, 0, 35),                        // chip pouch, value 25 x 1.4
+            // Production (Production.cs): Precision Nozzle, Serial Reloading Module (value 300 x 1.4), Serial CNC Module.
+            Sell(Production.NOZZLE, 1, 490),
+            Sell(Production.AMMO_BATCH, 1, 420),
+            Sell(Production.SERIAL_CNC, 3, 840),
+            Sell(Workshop.PRESS_22, 0, 330),
+            Sell(Workshop.PRESS_10, 2, 480),
+            Sell(Workshop.PRESS_45, 2, 510),
+            Sell(Workshop.PRESS_12, 3, 510),
+            Sell(Printing.ChipId(Guns.POCKET_PISTOL), 1, 360),
+            Sell(Printing.ChipId(Guns.SLUG_GUN), 2, 480),
+            Sell(Printing.ChipId(Guns.SERVICE_10), 2, 600),
+            Sell(Printing.ChipId(Guns.FIVE_SEVEN), 2, 625),   // value 520 x 1.2, like the other chips
+            Sell(Printing.ChipId(Guns.COMPACT_SMG), 3, 720),
+            Sell(Printing.ChipId(Guns.HAND_CANNON), 3, 900),
+            Sell(Printing.ChipId(Guns.CARBINE), 3, 1150),
+            Sell(Printing.ChipId(Guns.SNUB_REVOLVER), 3, 780),   // value 650 x 1.2, like the other chips
+            Sell(Printing.ChipId(PrintedParts.ID), 1, 250),      // printed gun parts, value 210 x 1.2
+            SellUntil(Printing.ChipId(Guns.LL_PISTOL), 0, 2, 300),
+            Sell(Production.AttachmentChipId(GunMods.MATCH_TRIGGER), 1, 300),
+            Sell(Production.AttachmentChipId(GunMods.ANGLED_GRIP), 1, 265),
+            Sell(Production.AttachmentChipId(GunMods.MUZZLE_BRAKE), 1, 310),
+            Sell(Production.AttachmentChipId(GunMods.FOLDING_STOCK), 2, 360),
+            Sell(Production.AttachmentChipId(GunMods.MAG_10_EXT), 2, 420),
+            Sell(Production.AttachmentChipId(GunMods.REINFORCED_FRAME), 2, 420),
+            Sell(Production.AttachmentChipId(GunMods.HEAVY_SUPPRESSOR), 2, 480),
+            Sell(VexPoster.ITEM_VEX, 0, VexPoster.PRICE),
+        };
+
+        private const string PRINTER = "printer";
+        private const string STORAGE_BAY = "storage_bay_gun";
+
+        private static Offer Sell(string id, int tier, int price) =>
+            new Offer { id = id, tier = tier, basePrice = price };
+
+        private static Offer SellUntil(string id, int tier, int maxTier, int price) =>
+            new Offer { id = id, tier = tier, maxTier = maxTier, basePrice = price };
+
+        /// <summary>Page break of the board: the next offers start a new page (VexBoard.Hang).</summary>
+        private static Offer NextPage() => new Offer { id = null };
+
+        // ---- registration --------------------------------------------------------
+
+        public static void Register()
+        {
+            DelegateAfterhourLocation loc = ModHelper.AddAfterhourLocation(Gsx.MOD_ID, LOCATION_ID,
+                title: Gsx.Localized("shop_title"),
+                buildPanel: BuildPanel,
+                imageKey: Gsx.Sprite("gsx_shop_card"),
+                backgroundKey: Gsx.Sprite("gsx_shop_scene"),
+                isDiscovered: () => VexIntro.Introduced,   // after her visit to the store
+                onArrive: Arrive,
+                onLeave: Leave);
+            location = loc;
+            if (loc != null)
+            {
+                // No leave warning: what the player owns (counters and floor) goes home on the way out (Leave). The front counter
+                // is Vex's wall board, the back one her counter; placement matches Dr. Jackson's scene (gsx_shop_scene.png).
+                loc.showsStoreCounters = true;
+                loc.maxConcurrentEvents = 1;   // VexEvents: one event at a time
+                loc.frontCounterPosition = (w, h) => VexBoard.Position(w, h);
+                loc.backCounterPosition = (w, h) => new Vector2((float)(w / 2) - (float)(w / 100) * 18f, 0f - (float)(h / 100) * 55f);
+            }
+        }
+
+        // ---- prices ----------------------------------------------------------
+
+        /// <summary>Vex's price for a base price: order book and perks (floors 0.75 and 1.2 x value), then her discount
+        /// nights (VexEvents), which give what they announce. Also used by her courier (VexPhone).</summary>
+        internal static int PriceFor(int basePrice, GameItem item)
+        {
+            float mult = 1f - Progression.Discount / 100f;
+            if (ModHelper.IsStartingPerkActive(Perks.CONTACTS)) mult -= CONTACTS_DISCOUNT;
+            if (ModHelper.IsStartingPerkActive(Perks.FLAGGED)) mult += FLAGGED_MARKUP;
+            mult = Math.Max(MIN_PRICE_MULT, mult);
+            double price = basePrice * mult;
+            // Printer chips keep the order book and perk discounts: they have no item type (ItemDirectory.CreateEmptyItem),
+            // so no client buys them and no floor is needed.
+            if (item != null && !item.IsTag("PRINTER_CHIP_TAG"))
+            {
+                long value = item.GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: false, forceMarkup: false, 0L);
+                price = Math.Max(price, Math.Min(basePrice, value * MIN_VALUE_MULT));
+            }
+            price *= 1f + VexEvents.PriceModifier / 100f;   // discount nights, after the floors
+            int result = Math.Max(1, (int)Math.Round(price));
+            if (VexEvents.PriceModifier != 0f)   // log discount-night prices
+                Gsx.Log.Log("Vex price " + (item != null ? item.identifier : "?") + ": base " + basePrice + ", event " + VexEvents.PriceModifier + "% -> " + result);
+            return result;
+        }
+
+        /// <summary>
+        /// Makes the game's price of a board item match Vex's, with a temporary client feature like Dr. Jackson's markup.
+        /// The game ADDS the percentages of an item's market features (GameItem.ComposeStagedValue), so the markup is
+        /// measured, not divided out: the price is linear in our percentage, read once at +100%. A plain target / price - 1
+        /// is wrong when another market feature applies (e.g. the illegal weapon shipment, -35%).
+        /// </summary>
+        internal static void ApplyPrice(GameItem item, int target)
+        {
+            long natural = item.GetNegociatedValue();
+            if (natural <= 0) return;
+            AddMarkup(item, 100);
+            long raised = item.GetNegociatedValue();
+            item.RemoveFeatureByCategory("gsxVexPrice");
+            double perPercent = (raised - natural) / 100.0;
+            if (perPercent <= 0) return;
+            int percent = (int)Math.Round((target - natural) / perPercent);
+            if (percent == 0) return;
+            Markups.Remove(item);
+            Markups.Add(item, new StrongBox<int>(percent));
+            AddMarkup(item, percent);
+        }
+
+        /// <summary>Vex's markup of each item she hung (her board, her courier's), kept to put it back.</summary>
+        private static readonly ConditionalWeakTable<GameItem, StrongBox<int>> Markups = new ConditionalWeakTable<GameItem, StrongBox<int>>();
+
+        /// <summary>
+        /// Keeps Vex's prices on a client's counters. The game strips ClientTemporary features from an item put in any grid
+        /// but the back counter (GameItem's onSlotAddItemFunc); Dr. Jackson's client re-adds his in onItemAddedToWeighted
+        /// (StoreClientList.PlaceInventorInventory), so we do the same for hers.
+        /// </summary>
+        internal static void KeepPrices(StoreClient client)
+        {
+            client.onItemAddedToClient = (Action<GameItem>)Delegate.Combine(client.onItemAddedToClient, (Action<GameItem>)RestorePrice);
+            client.onItemAddedToWeighted = (Action<GameItem>)Delegate.Combine(client.onItemAddedToWeighted, (Action<GameItem>)RestorePrice);
+        }
+
+        private static void RestorePrice(GameItem item)
+        {
+            if (item == null || GeneralHelper.IsItemOwned(item)) return;   // bought: the player's price
+            if (!Markups.TryGetValue(item, out StrongBox<int> percent)) return;
+            if (item.itemFeatures.Exists(f => f.identifier == "gsxVexPrice")) return;
+            AddMarkup(item, percent.Value);
+            AddEventNote(item);
+        }
+
+        /// <summary>Display only (0%, no price effect): names the discount night in the tooltip, in Vex's one markup line.</summary>
+        internal static void AddEventNote(GameItem item)
+        {
+            float night = VexEvents.PriceModifier;
+            item.RemoveFeatureByCategory("gsxVexNight");
+            if (night >= 0f) return;
+            ItemFeature note = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
+            note.identifier = "gsxVexNight";
+            note.category = "gsxVexNight";
+            note.valueStage = ItemFeature.ValueStage.Market;
+            string label = Gsx.L("shop_vex_event_price_note", Math.Round(-night));
+            note.SetPublicDisplay(label);
+            note.SetActualDisplay(label);
+            note.isFeatureMatch = true;
+            note.SetPreExposedValueMod(0);
+            item.AddItemFeature(note);
+        }
+
+        private static void AddMarkup(GameItem item, int percent)
+        {
+            ItemFeature markup = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
+            markup.identifier = "gsxVexPrice";
+            markup.category = "gsxVexPrice";
+            markup.valueStage = ItemFeature.ValueStage.Market;
+            string label = LocHelper.GetLocalizedMechanic(percent > 0 ? "item_feature_supplier_markup" : "item_feature_discount");
+            markup.SetPublicDisplay(label);
+            markup.SetActualDisplay(label);
+            markup.isFeatureMatch = true;
+            markup.SetPreExposedValueMod(percent);
+            item.AddItemFeature(markup);
+        }
+
+        // ---- visit -------------------------------------------------------------
+
+        private static GameObject priceSheet;
+
+        private static void Arrive()
+        {
+            EmporiumEntry shop = EmporiumEntry.Instance;
+            MapUIManager map = MapUIManager.Instance;
+            if (shop == null || map == null || PlayerStore.Instance == null) return;
+
+            PlayerStore.Instance.playerLocation = PlayerStore.PlayerLocation.INVENTOR;
+            shop.frontInvWindow.Show();
+            shop.backInvWindow.Show();
+            map.TransferBackInvToCounter();
+            shop.ExpandFrontCounterGrid();
+
+            PlayerStore.Instance.currentClientInstance = StoreClientInstance.CreateClientInstance(VexClient());
+            if (StoreUIManager.Instance != null) StoreUIManager.Instance.HideClient();   // she is painted in the scene
+            PlayerStore.Instance.isClientArrived = true;
+
+            HangStock();
+            EnsurePriceSheet();
+            UseMerchantPanel();   // the panel opens right after onArrive
+
+            if (StoreUIManager.Instance != null && StoreUIManager.Instance.storeCreditDisplay != null)
+            {
+                StoreUIManager.Instance.storeCreditDisplay.creditDisplayText.gameObject.SetActive(true);
+                map.SetCreditDisplayPositionToDrJackson();   // on the price sheet, like his
+            }
+            // Two short lines in turn, each fading on its own: one long bubble covered the board.
+            SayInTurn(StatusLines());
+        }
+
+        private static StoreClient VexClient()
+        {
+            StoreClient client = new StoreClient();
+            client.identifier = Gsx.MOD_ID + ".vex";
+            client.displayName = Gsx.L("shop_vex_name");
+            client.spriteName = SpriteDict.GetInventorSpriteName();   // never shown: Vex is in the scene
+            client.clientFaction = "FACTION_BLACK_MARKET";
+            client.isBargainAvailable = false;
+            client.nonShootable = true;
+            client.SetBudget(0);
+            client.budgetConversionRate = 100;
+            client.clientIntent = StoreClient.ClientIntent.SELL;   // she sells, she does not buy
+            KeepPrices(client);
+            return client;
+        }
+
+        private static bool PlayerOwns(string id)
+        {
+            if (EmporiumEntry.Instance == null) return false;
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
+                if (item != null && item.identifier == id) return true;
+            return false;
+        }
+
+        private static void HangStock()
+        {
+            int tier = Progression.Tier;
+            var stock = new List<Offer>(Stock);
+            var sections = new List<List<(GameItem item, int basePrice)>> { new List<(GameItem, int)>() };
+            if (VexEvents.IsActive(VexEvents.SPECIAL) && tier >= 2)
+            {
+                // Special stock night: an Aurora, hung first on page 1.
+                stock.Insert(0, Sell(Guns.GILDED_PISTOL, 2, VexEvents.AURORA_PRICE));
+            }
+            foreach (Offer offer in stock)
+            {
+                if (offer.id == null)   // NextPage()
+                {
+                    sections.Add(new List<(GameItem, int)>());
+                    continue;
+                }
+                var queue = sections[sections.Count - 1];
+                // maxTier is not applied here: the board has pages (VexBoard), so nothing is dropped for lack of room.
+                if (offer.tier > tier) continue;
+                if (offer.id == VexPoster.ITEM_VEX && !VexPoster.ForSale()) continue;
+                if (offer.id == Guide.ITEM_ID && PlayerOwns(Guide.ITEM_ID)) continue;   // one is enough
+                if (offer.id == STORAGE_BAY && PlayerOwns(STORAGE_BAY)) continue;
+                // The printer comes with its instruction note, like the vanilla ones.
+                GameItem item = offer.id == PRINTER ? PreBuiltItemHelper.CreatePrinter() : Gsx.Make(offer.id);
+                if (item == null)
+                {
+                    Gsx.Log.Error("Unknown item in Vex's stock: " + offer.id);
+                    continue;
+                }
+                queue.Add((item, offer.basePrice));
+            }
+            // each section starts a page of the board (VexBoard); nothing is left out.
+            VexBoard.Hang(sections,(item, basePrice) => { ApplyPrice(item, PriceFor(basePrice, item)); AddEventNote(item); });
+        }
+
+        /// <summary>The price sheet on the left wall opens the negotiation screen (Dr. Jackson's tablet).</summary>
+        private static void EnsurePriceSheet()
+        {
+            if (priceSheet != null) return;
+            priceSheet = new GameObject("GsxVexPriceSheet");
+            // Same spot as his sheet: the scene is 960x540 at 100 px per unit, centered on 0,0.
+            priceSheet.transform.position = new Vector3(-2.6f, 1.35f, 0f);
+            priceSheet.AddComponent<BoxCollider2D>().size = new Vector2(0.9f, 1f);
+            Interactable interactable = priceSheet.AddComponent<Interactable>();
+            interactable.isControlable = false;
+            interactable.doNotOutline = true;
+            priceSheet.AddComponent<StoreTablet>();
+            priceSheet.AddComponent<TooltipContainer>();
+        }
+
+        private static void Leave()
+        {
+            EmporiumEntry shop = EmporiumEntry.Instance;
+            MapUIManager map = MapUIManager.Instance;
+            if (shop == null || map == null) return;
+
+            StopTalking();
+            if (NegociationUIManager.Instance != null) NegociationUIManager.Instance.CloseUI();
+
+            List<GameItem> owned = new List<GameItem>();
+            foreach (GameGridInventory counter in new[] { shop.frontInvinvElement, shop.backInvinvElement })
+            {
+                foreach (GameItem item in new List<GameItem>(counter.childItems))
+                {
+                    if (GeneralHelper.IsItemOwned(item))
+                    {
+                        item.CloseContentWindow(includeChildren: true);
+                        counter.Expel(item);
+                        owned.Add(item);
+                    }
+                }
+            }
+            owned.AddRange(VexBoard.Close());   // the other pages of her board: her stock goes, the player's comes home
+            shop.ResetFrontCounterGrid();
+            shop.ClearFrontInv();   // Vex's unsold stock
+            shop.ClearBackInv();
+            map.TransferCounterToBackInv();
+            foreach (GameItem item in owned)
+            {
+                GraphUtils.EmporiumTryAdd(shop.backInvWindow, item);
+            }
+            foreach (GameItem item in new List<GameItem>(shop.afterhourInventory.childItems))
+            {
+                GraphUtils.EmporiumTryAdd(shop.backInvWindow, item);
+            }
+
+            map.ResetCreditDisplayPosition();
+            map.DeactivateClientOutsideStore();
+            if (priceSheet != null)
+            {
+                UnityEngine.Object.Destroy(priceSheet);
+                priceSheet = null;
+            }
+        }
+
+        // ---- panel ------------------------------------------------------------
+
+        // No panel of our own: Dr. Jackson's panel is reused (only a Return button; the game opens a location's
+        // panelObject right after onArrive). BuildPanel is the fallback if it cannot be found: an empty window.
+        private static DelegateAfterhourLocation location;
+
+        private static void UseMerchantPanel()
+        {
+            if (location != null && MapUIManager.Instance != null)
+            {
+                location.panelObject = MapUIManager.Instance.UIUpgradeMerchantPanel;
+            }
+        }
+
+        private static void BuildPanel(CustomUIBuilder ui)
+        {
+            ui.SetSize(220f, 90f);
+        }
+
+        // ---- Vex's speech bubble -------------------------------------------------
+        // DialogUIManager.PlayClientSingleText shows the client bubble but nothing in the game ever hides it, so each
+        // line is hidden after a reading time. The token cancels the pending steps of an older series.
+        private static int talkToken;
+
+        /// <summary>Seconds a line stays up: 3 s + about 4 s per 100 characters, at most 9 s.</summary>
+        private static float ReadingTime(string text) => Math.Min(9f, 3f + text.Length * 0.04f);
+
+        private static void SayInTurn(List<string> lines)
+        {
+            int token = ++talkToken;
+            SayNext(lines, 0, token);
+        }
+
+        private static void SayNext(List<string> lines, int index, int token)
+        {
+            DialogUIManager ui = DialogUIManager.Instance;
+            if (token != talkToken || ui == null) return;
+            if (index >= lines.Count)
+            {
+                ui.HideBubbles();
+                return;
+            }
+            try
+            {
+                if (PlayerStore.Instance?.currentClientInstance == null) return;
+                ui.SetClientBubbleColor();   // Vex's neon colors (VexBubble)
+                ui.PlayClientSingleText(lines[index]);
+                QueueNext(ReadingTime(lines[index]), () => SayNext(lines, index + 1, token));
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Vex's speech bubble failed: " + e);
+            }
+        }
+
+        // ModHelper.Delay: the coroutine belongs to the mod, so the game stops it when the mod is switched off (one on
+        // DialogUIManager needs the "threads" capability). Own method: without Delay the exception lands in SayNext's catch.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static void QueueNext(float seconds, Action next)
+        {
+            ModHelper.Delay(Gsx.MOD_ID, seconds, next);
+        }
+
+        private static void StopTalking()
+        {
+            talkToken++;
+            DialogUIManager.Instance?.HideBubbles();
+        }
+
+        /// <summary>Her lines on arrival: the next step of the ladder (with the black market
+        /// warning if she sends her buyers), then the order book.</summary>
+        private static List<string> StatusLines()
+        {
+            int tier = Progression.Tier;
+            string step;
+            if (tier >= 3)
+            {
+                step = Gsx.L("shop_vex_status_max");
+            }
+            else
+            {
+                int next = tier + 1;
+                step = Progression.IsSigned(next)
+                    // signed, but no cover: neither gun permit N nor enough Black Market reputation
+                    ? Gsx.L("shop_vex_status_cover_missing", next, Progression.BLACK_MARKET_REP[next], Progression.BlackMarketRep)
+                    : Gsx.L("shop_vex_status_contract_missing", next);
+            }
+            var lines = new List<string>();
+            if (!VexPhone.CardGiven)
+            {
+                // A game where she never came to the store (contract signed first): her card is handed over here, once.
+                VexPhone.GiveCard(atStore: false);   // on her counter (the back counter), like at the store
+                lines.Add(Gsx.L("shop_vex_card", VexPhone.NUMBER));
+            }
+            if (VexEvents.IsActive(VexEvents.SPECIAL) && tier >= 2) lines.Add(Gsx.L("shop_vex_event_special"));
+            else if (VexEvents.IsActive(VexEvents.DISCOUNT)) lines.Add(Gsx.L("shop_vex_event_discount", VexEvents.DISCOUNT_PERCENT));
+            else if (VexEvents.IsActive(StationNews.SHIPMENT)) lines.Add(Gsx.L("shop_vex_event_shipment", StationNews.SHIPMENT_DISCOUNT));
+            // Neon Undertow enabled: now and then she points at its Brinewake boarding crews (they buy guns at the Store).
+            if (NeonLink.Enabled && (NeonLink.ForceVexLine || RNG.Roll(NeonLink.VEX_LINE_CHANCE)))
+            {
+                NeonLink.ForceVexLine = false;
+                lines.Add(Gsx.L("shop_vex_brinewake"));
+            }
+            // The first night at her board (VexBoard): what is on which page and how to turn it, once per game.
+            if (VexBoard.PageCount > 1 && !ModHelper.GetModDataBool(Gsx.MOD_ID, "vex_board_sorted_told", false))
+            {
+                ModHelper.SetModDataBool(Gsx.MOD_ID, "vex_board_sorted_told", true);
+                lines.Add(Gsx.L("shop_vex_board_pages"));
+            }
+            lines.Add(step);
+            if (Progression.ShadyTier > 0)
+            {
+                lines.Add(Gsx.L("shop_vex_status_shady"));   // black market route: her buyers, the risk
+            }
+            lines.Add(Progression.Discount >= Progression.MAX_DISCOUNT
+                ? Gsx.L("shop_vex_book_max", Progression.OrderPoints, Progression.Discount)
+                : Progression.Discount <= 0   // no "up to 0% off" before the first step
+                ? Gsx.L("shop_vex_book_none", Progression.OrderPoints, Progression.PointsToNextStep)
+                : Gsx.L("shop_vex_book", Progression.OrderPoints, Progression.Discount, Progression.PointsToNextStep));
+            return lines;
+        }
+    }
+}
