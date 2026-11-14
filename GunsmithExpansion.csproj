@@ -10,7 +10,7 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 
     <!-- Keep in step with ModVersion in manifest.xml -->
-    <Version>2.0.1</Version>
+    <Version>2.1.0</Version>
     <Authors>mazz</Authors>
     <Company>mazz</Company>
     <Product>Gunsmith Expansion</Product>
@@ -69,6 +69,10 @@
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
       <HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameManaged)\UnityEngine.InputLegacyModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Unity.Localization">

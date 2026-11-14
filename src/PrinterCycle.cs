@@ -196,13 +196,12 @@ namespace GunsmithExpansion
                 try
                 {
                     if (c.batteryChanged) ChipPouch.SetSlot(c.parts.battery, c.battery);
-                    if (!c.slotChanged) continue;
-                    ChipPouch.SetSlot(c.parts.chip, c.slotItem);
-                    if (ChipPouch.Is(c.slotItem))
+                    if (c.slotChanged)
                     {
-                        ChipPouch.AfterCycle(c.machine, c.slotItem);
-                        ChipPouch.RefreshPicker(c.parts.chip);
+                        ChipPouch.SetSlot(c.parts.chip, c.slotItem);
+                        if (ChipPouch.Is(c.slotItem)) ChipPouch.AfterCycle(c.machine, c.slotItem);
                     }
+                    ChipPouch.RefreshPicker(c.parts.chip);   // buttons greyed while a print runs, also for a plain chip
                 }
                 catch (Exception e)
                 {
@@ -260,6 +259,7 @@ namespace GunsmithExpansion
                 }
                 parts.pouchOn = ChipPouch.Fit(parts.chip);
                 if (parts.pouchOn) ChipPouch.AddPicker(printer, parts);
+                if (parts.pouchOn) LetRackTakePouch(row);
                 parts.loaderOn = parts.left != null && parts.battery != null && parts.modules != null && Autoloader.Fit(printer, parts);
                 if (!parts.loaderOn && parts.left == null) Warn("the printer's input grid was not found (game update?); the Autoloader stays off.");
                 // set even with both off: the speed guard protects every printer. The cycle function itself is not touched.
@@ -283,12 +283,37 @@ namespace GunsmithExpansion
             warned = true;
         }
 
-        /// <summary>The inventory of a window panel (roles "power", "module", "input", "chip", "output"; MachineHelper.WrapInIntake).</summary>
+        /// <summary>
+        /// Vanilla Gun Expansion's chip rack (in the "chip" panel) takes printer chips only, and its arrows move the slot's item
+        /// into it: a pouch it refused went wherever the store had room (GraphUtils.EmporiumTryAdd: showcase, front counter).
+        /// Its filter is wrapped, not replaced, so it also takes an owned pouch, like a chip.
+        /// </summary>
+        private static void LetRackTakePouch(MachineryPanelRow row)
+        {
+            foreach (GraphNodeStorage s in MachineryContainerUtils.Collect(row?.GetPanel("chip")?.content))
+            {
+                if (!(s is GameGridInventory rack) || rack.identifier != VGE_RACK) continue;
+                Func<GameItem, GameInventory, bool> before = rack.mayInventoryAddItemFunc;
+                rack.mayInventoryAddItemFunc = (GameItem item, GameInventory inv) =>
+                    (ChipPouch.Is(item) && GeneralHelper.IsItemOwned(item)) || before == null || before(item, inv);
+            }
+        }
+
+        private const string VGE_RACK = "vge_chip_rack";
+
+        /// <summary>The inventory of a window panel (roles "power", "module", "input", "chip", "output"; MachineHelper.WrapInIntake).
+        /// A mod may stack its own parts with the game's inventory in the panel (Vanilla Gun Expansion's chip rack): then the first
+        /// inventory of that type inside it, as the game collects a panel's storage.</summary>
         private static T Inv<T>(MachineryPanelRow row, string role) where T : GameInventory
         {
             PixelElement content = row?.GetPanel(role)?.content;
-            if (content is MachineryIntake intake) content = intake.content;
-            return content as T;
+            if (content is MachineryIntake intake && intake.content is T inner) return inner;
+            if (content is T direct) return direct;
+            foreach (GraphNodeStorage s in MachineryContainerUtils.Collect(content))
+            {
+                if (s is T found) return found;
+            }
+            return null;
         }
 
         /// <summary>

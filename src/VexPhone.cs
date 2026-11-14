@@ -257,7 +257,7 @@ namespace GunsmithExpansion
                     GameItem item = Gsx.Make(id);
                     if (item == null) continue;
                     if (!PlayerStore.Instance.TryAddDirectSellingItemToTable(item, isOwend: false, isStolen: false, ignorePerk: true)) continue;
-                    NightShop.ApplyPrice(item, (int)Math.Round(NightShop.PriceFor(price, item) * DELIVERY_MULT));
+                    NightShop.ApplyPrice(item, price, DELIVERY_MULT);
                 }
             });
             s.allDoneDialogue = new Dialogue().SetText(s.displayName, Gsx.L("vex_courier_done")).SetEndAction(delegate

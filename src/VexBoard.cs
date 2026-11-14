@@ -22,13 +22,31 @@ namespace GunsmithExpansion
 
         private static readonly List<Page> pages = new List<Page>();
         private static int current;
+        private static int hung;   // items hung by the last Hang
 
         internal static int PageCount => pages.Count;
+
+        /// <summary>True while a page other than the one on the board still holds an item of hers (not the player's).</summary>
+        internal static bool HasHiddenStock()
+        {
+            for (int i = 0; i < pages.Count; i++)
+            {
+                if (i == current || pages[i].grid?.childItems == null) continue;
+                foreach (GameItem item in pages[i].grid.childItems)
+                {
+                    if (item != null && !GeneralHelper.IsItemOwned(item)) return true;
+                }
+            }
+            return false;
+        }
 
         /// <summary>Hangs the sections in order, each from a new page; within a section, first fit, so big items find room. Shows page 1.</summary>
         internal static void Hang(List<List<(GameItem item, int basePrice)>> sections, Action<GameItem, int> price)
         {
             Reset();
+            hung = 0;
+            int offers = 0;
+            foreach (var section in sections) offers += section.Count;
             EmporiumEntry shop = EmporiumEntry.Instance;
             GameGridInventory board = shop.frontInvinvElement;
             Narrow(board);
@@ -54,9 +72,11 @@ namespace GunsmithExpansion
             {
                 Show(0);
                 EnsureWheel();
-                Gsx.Log.Log("Vex's board: " + pages.Count + " pages.");
             }
             UpdateLabel();
+            // Always logged, so the game log tells whether her board was filled.
+            if (hung > 0) Gsx.Log.Log("Vex's board: " + hung + " items on " + pages.Count + " page(s).");
+            else Gsx.Log.Error("Vex's board is empty (" + offers + " offers, counter " + board.inventoryShape.width + "x" + board.inventoryShape.height + ").");
         }
 
         /// <summary>Hangs every queued item that fits and returns the rest; items that fit nowhere on an empty page are destroyed.</summary>
@@ -67,18 +87,28 @@ namespace GunsmithExpansion
             int placed = 0;
             foreach (var e in queue)
             {
-                if (!GraphUtils.CanAccept(board, e.item))
+                // One item that fails is left out, not the rest of the board.
+                try
                 {
-                    next.Add(e);
-                    continue;
+                    if (!GraphUtils.CanAccept(board, e.item))
+                    {
+                        next.Add(e);
+                        continue;
+                    }
+                    if (!PlayerStore.Instance.TryAddDirectSellingItemToTable(e.item, isOwend: false, isStolen: false, ignorePerk: true))
+                    {
+                        Gsx.Log.Warning("Vex's board refused " + e.item.identifier + ".");
+                        continue;
+                    }
+                    price(e.item, e.basePrice);
+                    placed++;
+                    hung++;
                 }
-                if (!PlayerStore.Instance.TryAddDirectSellingItemToTable(e.item, isOwend: false, isStolen: false, ignorePerk: true))
+                catch (Exception ex)
                 {
-                    Gsx.Log.Warning("Vex's board refused " + e.item.identifier + ".");
-                    continue;
+                    Gsx.Log.Error("Vex's board: " + e.item?.identifier + " left out: " + ex);
+                    e.item?.Destroy();   // never on sale without her price
                 }
-                price(e.item, e.basePrice);
-                placed++;
             }
             used = placed > 0;
             if (placed == 0 && next.Count > 0)   // bigger than an empty page (cannot happen with her stock)

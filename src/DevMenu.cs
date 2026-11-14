@@ -30,7 +30,7 @@ namespace GunsmithExpansion
             ModHelper.AddDebugFunction(Gsx.MOD_ID, "Spawn", P + "all guns", () => Spawn("guns", GUNS));
             ModHelper.AddDebugFunction(Gsx.MOD_ID, "Spawn", P + "worn guns (repair)", SpawnWornGuns);
             ModHelper.AddDebugFunction(Gsx.MOD_ID, "Spawn", P + "all attachments", () => Spawn("attachments", MODS));
-            ModHelper.AddDebugFunction(Gsx.MOD_ID, "Spawn", P + "ammo", () => Spawn("ammo", AMMO, AMMO, AMMO, new[] { AmmoCase.ID }));
+            ModHelper.AddDebugFunction(Gsx.MOD_ID, "Spawn", P + "ammo", () => Spawn("ammo", AMMO, AMMO, AMMO, new[] { AmmoCase.ID, AmmoCase.LARGE_ID }));
             ModHelper.AddDebugFunction(Gsx.MOD_ID, "Spawn", P + "all crates", () => Spawn("crates", CRATES));
             ModHelper.AddDebugFunction(Gsx.MOD_ID, "Spawn", P + "less-lethal + kit + gun rack", () =>
                 Spawn("less-lethal", LessLethal.GUNS, new[] { LessLethal.KIT, GunRack.ID }));
@@ -79,8 +79,8 @@ namespace GunsmithExpansion
 
             // station news Vex follows (StationNews): the game operation plus Vex event now instead of the next morning.
             // No crackdown: the game keeps the store door shut then; martial law triggers Vex's "Closed" instead.
-            ModHelper.AddDebugFunction(Gsx.MOD_ID, "Store", P + "weapon shipment + Vex's arrival", () =>
-                StartNews(OperationListBM.IllegalWeaponShipment(), StationNews.SHIPMENT));
+            ModHelper.AddDebugFunction(Gsx.MOD_ID, "Store", P + "weapon shipment (game: -35% weapons and ammo)", () =>
+                StartNews(OperationListBM.IllegalWeaponShipment(), null));
             ModHelper.AddDebugFunction(Gsx.MOD_ID, "Store", P + "martial law + Vex closed", () =>
                 StartNews(OperationListSec.MartialLaw(), StationNews.LOCKDOWN));
             ModHelper.AddDebugFunction(Gsx.MOD_ID, "Store", P + "gang war (buyer next morning, 50%)", () =>
@@ -335,6 +335,7 @@ namespace GunsmithExpansion
             foreach (string gun in Guns.PLASTIC_PRINTED) ids.Add(Printing.ChipId(gun));
             ids.Add(Bench.ID);
             ids.Add(AmmoCase.ID);
+            ids.Add(AmmoCase.LARGE_ID);
             ids.Add(Workshop.PRESS_22);
             ids.Add(Workshop.PRESS_10);
             ids.Add(Workshop.PRESS_45);

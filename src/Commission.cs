@@ -143,7 +143,9 @@ namespace GunsmithExpansion
             else if (tier == 3) StoreClientFactionSetup.InitUpperLevelCitizen(client);
             else StoreClientFactionSetup.InitLowerLevelCitizen(client);   // the mercenary buyer too
             client.isBargainAvailable = false;
-            client.dismissable = false;   // waits for an answer
+            // Dismissable like the game's gun buyers: sending him away is a refusal. If his lines never start
+            // (DialogUIManager.StartDialogue refuses while another line runs), he must not block the day (PlayerStore.CanEndDay).
+            client.dismissable = true;
             client.clientIntent = StoreClient.ClientIntent.DIALOGUE;
 
             string name = client.displayName;
@@ -166,7 +168,6 @@ namespace GunsmithExpansion
 
         private static void Leave(StoreClient client)
         {
-            client.dismissable = true;
             DialogUIManager.Instance.CurrentClientLeave();
         }
 

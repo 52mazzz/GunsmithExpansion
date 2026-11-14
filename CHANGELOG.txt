@@ -1,5 +1,36 @@
-2.0.2 (unreleased)
+2.1.0 (2026-11-14)
+- Changed: Vex's prices are readable. "Supplier Markup" is now her fixed markup over an item's value, and the game's market events (Illegal Weapon Shipment -35% on weapons and ammo, materials...) apply to her items like to any other. Each discount is its own line at its exact percent: Black Market Contacts -20%, Order Book -5% per step (up to -20%), discount night -15%; Flagged +25%. Her base prices do not change.
+- Changed: Vex's discounts (order book, Black Market Contacts) now apply to her guns and chips only. Ammo, materials and attachments keep their price: the old 1.2x-value floor cut their discount short, so the line did not match the percent. Their texts say so.
+- Removed: Vex's own "Fresh Dump" discount (-20%) during the Illegal Weapon Shipment: the game's -35% already applies to her items.
+- New: a line on Vex's price sheet and in the Gunsmith's Manual: she sells dear, she supplies what nobody else sells, not stock to resell.
+- New: the Autoloader Kit is now the Supply Kit: the 3D printer's Recipe panel also lists the chips in your Store. Click one and it goes into the chip slot; the previous chip takes its place.
+- Changed: the Chip Pouch holds 16 chips (was 8) and costs 70 at Vex's. With a Supply Kit fitted it no longer has its own list: its chips come first in the kit's list, and clicking a Store chip puts that chip in the chip slot and the pouch in its place.
+- New: in the 3D printer's Recipe panel, a chip's tooltip shows the game's "Required Work" line, like the chip's own tooltip.
+- New: the Gunsmith's Manual now explains what was missing: how order book points are earned (rank 1-3, +1 if every bonus is met), Vex's phone, courier, closed nights and discounts, plus three new pages on the Refurbishing Bench, Gun Locker, Ammo Case, non-lethal guns, crates, press chips, Serial Reloading Module, Chip Pouch and Supply Kit.
 - Fixed: Vex's Courier only sold the whole lot. You can now buy items one by one (her prices +20%) or take the whole lot at 15% off.
+- Fixed: on Vex's discount nights, her items showed the discount as "0%". The night's discount now has its own line on each item (Discount -15%); the prices themselves were already lower.
+- Fixed: buying everything on the page of Vex's board on display sent her away, and the items on her other pages could no longer be bought. She now stays while a page still holds stock.
+- Fixed: a crate opened in the Store could put its contents on the front counter, which the game empties every night (a big item like the Crucible was lost). With no room elsewhere, the crate now stays closed.
+- Changed: Marco, the FR1-ES seller, can no longer be shot, like the game's other named sellers: he is not an Aug.
+- New: Vex sells the game's Gun Part 3D Printer Chip from contract II (360): 1 metal ingot makes 3 Gun Parts, with the Metal Printing and CNC modules. Before, only the Retired Gunsmith sold it.
+- Changed: the Printed Gun Part is now the Plastic Gun Part, so it is not mistaken for the game's Gun Parts. It still only repairs printed plastic guns.
+- Changed: Gunsmith's Manual, First Days: chips pay for themselves in 1 to 5 weeks (it said "a few nights"); new line on gun sellers and their used guns at 20% off.
+- Fixed: at Vex's Armory, an error while setting up her board could leave an empty window with only a Return button and nothing to buy. Her panel and price sheet now always open, and the error goes to Player.log.
+- Fixed: the made-to-order gun buyer could not be sent away; if his lines did not start, he stood silent and the day could not end. He can now be dismissed, which turns the order down.
+- Fixed: back from Vex's Armory after a big buy, your backpack or what was in your pockets could vanish if the Store had no room left (the game kept it in the bag, which is not saved). It now goes to the front counter, with a notice.
+- Fixed: with an Intake Hopper in its gun tray, the Refurbishing Bench refused any new gun. A hopper no longer counts as a gun there, nor as material in the Material Bin.
+- Fixed: one item of Vex's stock that failed to load could leave her whole board empty. Only that item is left out now, and Player.log names it.
+- Fixed: Chinese and Spanish descriptions of Reloaded .22 Ammunition.
+- Fixed: lasers and the Tactical Light no longer go under the FR1-ES, the Malorian Arms 3516 or the Hornet, which already have a part drawn there. One already fitted goes back to your Store when the save loads (it stays on the gun if the Store is full).
+- Fixed: the game's Pistol Auto Sear now fits the Five-Seven. The Folding Stock and Extended 10mm Magazine descriptions now say which guns they fit.
+- New: an attachment's tooltip shows its slot and the guns it fits.
+- Fixed: the Toy Laser Pointer hung below the Blunderpipe and the Riotbreaker. Its ties now sit on the forend, like on the game's shotgun.
+- Fixed: with Vanilla Gun Expansion, the Supply Kit could not be fitted on the 3D printer and the Chip Pouch did nothing in it: that mod's chip rack changes the printer's chip panel. Both now find the chip slot inside it. The rack's arrows now also take the Chip Pouch, like a chip, instead of sending it to the showcase or the front counter.
+- Changed: the Malorian Arms 3516's grip is redrawn: slimmer and shaped for a hand, with angular skeleton cut-outs instead of round holes, and a larger trigger guard.
+- New: the Large Ammo Case holds 32 rounds (the Ammo Case holds 10). Vex sells it from the start (84).
+- Changed: the Ammo Case is redrawn seen from above, like the game's containers.
+- Fixed: when a save loaded, an attachment taken off a gun that cannot take it could vanish instead of going to your Store.
+- Fixed: when the 3D printer's input grid was short on room, the Supply Kit loaded only part of a recipe's materials and the print never started. It now loads all of them or none.
 
 2.0.1 (2026-11-12)
 - Fixed: on the game's open beta, Steam still sent version 1.0.1, so the items added since (Gun Locker, Refurbishing Bench, modules, new guns) vanished from saves ("?" icons). Every game branch now gets the current version. A save made on 1.0.1 gets them back with this version, without what was inside them (guns in a Gun Locker, attachments on the new guns); an earlier day, from the Load Game screen, may still have everything.

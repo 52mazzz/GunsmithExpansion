@@ -43,8 +43,8 @@ namespace GunsmithExpansion
         private static void AddCostLine(RichTextBuilder builder, GameItem item)
         {
             if (builder == null || item == null || item.identifier != ID) return;
-            if (!(MachineHelper.GetBodyStorage(item, 1) is GameGridInventory gunGrid) || gunGrid.childItems.Count == 0) return;
-            GameItem gun = gunGrid.childItems[0];
+            if (!(MachineHelper.GetBodyStorage(item, 1) is GameGridInventory gunGrid)) return;
+            GameItem gun = GunIn(gunGrid);
             if (gun == null || !gun.IsTag("ADV_GUN_TAG")) return;
             string line;
             if (MachineHelper.GetBodyStorage(item, 2) is GameGridInventory partsGrid
@@ -76,6 +76,10 @@ namespace GunsmithExpansion
             dir.Add(ID, CreateBench);
         }
 
+        /// <summary>The gun in the tray. The game's hoppers can sit in it too (HopperHelper.MayBypassGridRules): they are skipped.</summary>
+        private static GameItem GunIn(GameInventory gunGrid) =>
+            gunGrid?.childItems?.Find(i => i != null && !HopperHelper.IsHopper(i));
+
         /// <summary>A bench from an older save: drops STANDARD_MACHINE_TAG and gives back the 12x6 gun tray if an expansion kit
         /// already reshaped it (MachineHelper.LoadUpgrade replays the kit's shape at each load). Called by Rebalance on load.</summary>
         internal static bool Migrate(GameItem bench)
@@ -106,7 +110,7 @@ namespace GunsmithExpansion
                 MachineHelper.Panel(Gsx.L("bench_label_parts"), partsGrid, "input"));
 
             gunGrid.mayInventoryAddItemFunc = (GameItem item, GameInventory _) =>
-                gunGrid.childItems.Count == 0
+                GunIn(gunGrid) == null
                 && item.IsTag("ADV_GUN_TAG")
                 && GeneralHelper.IsItemOwned(item)
                 && !GunHelper.IsServiceGun(item);
@@ -116,9 +120,10 @@ namespace GunsmithExpansion
 
             GameItem bench = ItemDirectory.CreateEmptyItem(ID).SetContentWindow(window).SetSpriteAndShapeFromMod(Gsx.MOD_ID, ID);
             // A gun inside shows lying in the work tray, like the game's blender (MachineBlender). Also run on save load.
-            gunGrid.onSlotAddItemEndFunc += (_, _, _) => bench.SetSpriteAndShapeFromMod(Gsx.MOD_ID, ID + "_b");
+            gunGrid.onSlotAddItemEndFunc += (_, inv, _) =>
+                bench.SetSpriteAndShapeFromMod(Gsx.MOD_ID, GunIn(inv) != null ? ID + "_b" : ID);
             gunGrid.onSlotRemoveItemEndFunc += (_, inv, _) =>
-                bench.SetSpriteAndShapeFromMod(Gsx.MOD_ID, inv.childItems.Count > 0 ? ID + "_b" : ID);
+                bench.SetSpriteAndShapeFromMod(Gsx.MOD_ID, GunIn(inv) != null ? ID + "_b" : ID);
             bench.name = Gsx.L(ID + "_name");
             bench.shortDescription = Gsx.L(ID + "_desc2", PARTS_PER_INGOT);   // the cost itself: AddCostLine
             bench.unitValue = 300L;
@@ -147,8 +152,8 @@ namespace GunsmithExpansion
 
         private static void Work(GameItem bench, GameSlotInventory battery, GameGridInventory gunGrid, GameGridInventory partsGrid)
         {
-            if (gunGrid.childItems.Count == 0 || battery.childItem == null) return;
-            GameItem gun = gunGrid.childItems[0];
+            if (battery.childItem == null) return;
+            GameItem gun = GunIn(gunGrid);
             if (gun == null || !gun.IsTag("ADV_GUN_TAG")) return;
 
             GameItem kit = GraphUtils.FindAllChildrenType(partsGrid, (GameItem i) => i.identifier == Caliber.KIT).Find(i => i != null);

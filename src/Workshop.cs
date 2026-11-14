@@ -316,6 +316,7 @@ namespace GunsmithExpansion
                     };
                 case 2:   // compact 10mm sidearm: 10mm, at most 13 cells, real firepower
                     if (NeonLink.Enabled && RNG.Roll(BOARDING_CHANCE)) return BoardingOrder();
+                    if (ProbablyNuclear.Enabled && RNG.Roll(SYNDICATE_CHANCE)) return SyndicateOrder();
                     return new GunOrderData
                     {
                         tier = 2,
@@ -355,6 +356,31 @@ namespace GunsmithExpansion
                     };
             }
         }
+
+        /// <summary>With ProbablyNuclear enabled, a share of the rest of the rank 2 orders ask for its caseless caliber (220,
+        /// the Cobra): nothing left behind. Good condition meets 2 of 4 bonuses, Excellent all of them (same cap as the
+        /// compact 10mm). ModOrderPatch keeps the game's order until the player owns such a gun.</summary>
+        internal const int SYNDICATE_CHANCE = 35;
+        private const int CASELESS_CALIBER = 220;
+
+        internal static GunOrderData SyndicateOrder() => new GunOrderData
+        {
+            tier = 2,
+            baseReward = 200 + RNG.GetRandomInt(0, 10),
+            dialogText = Gsx.L("order_syndicate"),
+            mandatoryRequirements =
+            {
+                new GunOrderRequirement { id = "GUN_CALIBER_TAG", value = CASELESS_CALIBER, isCaliber = true },
+                Req("GUN_CURRENT_FIREPOWER_TAG", 22),
+            },
+            bonusRequirements =
+            {
+                Req("GUN_CURRENT_ACCURACY_TAG", 70, 35),
+                Req("GUN_CURRENT_RECOIL_TAG", 75, 30),
+                Req("GUN_CURRENT_ERGONOMICS_TAG", 60, 35),
+                Req("GUN_CURRENT_RELIABILITY_TAG", 45, 35),
+            },
+        };
 
         /// <summary>Half of the mod's rank 3 orders are concealed carry, half marksman.</summary>
         private const int CONCEALED_CHANCE = 50;

@@ -48,7 +48,7 @@ namespace GunsmithExpansion
 
         private static void Refresh(GameItem bin, GameInventory inv)
         {
-            if (inv.childItems.Count > 0) bin.SetGameItemType(MATERIAL);
+            if (inv.childItems.Exists(i => i != null && !HopperHelper.IsHopper(i))) bin.SetGameItemType(MATERIAL);   // a hopper alone is no material
             else bin.RemoveGameItemType(MATERIAL);
         }
     }

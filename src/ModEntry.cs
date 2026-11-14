@@ -41,6 +41,11 @@ namespace GunsmithExpansion
             PrinterCycle.Register();   // the printer's cycle: Chip Pouch and Autoloader
             Autoloader.Register();
             Bench.Register();   // cost line of the refurbishing bench
+#if GSX_RANGE
+            Range.Register();   // Vex's shooting range
+#endif
+            AttachmentInfo.Register();   // slot and guns in an attachment's tooltip
+            ProbablyNuclear.Register();   // ProbablyNuclear's Cybersun pen: our salvage line
             DevMenu.Register();
             Gsx.Log.Log("Enabled.");
         }
@@ -74,6 +79,12 @@ namespace GunsmithExpansion
             PrinterCycle.Unregister();
             Autoloader.Unregister();
             Bench.Unregister();
+#if GSX_RANGE
+            Range.Unregister();
+#endif
+            AttachmentInfo.Unregister();
+            ProbablyNuclear.Unregister();
+            NightShop.Unregister();
             ModHelper.RemoveAfterhourLocations(Gsx.MOD_ID);
         }
 

@@ -13,29 +13,38 @@ namespace GunsmithExpansion
         public const int ROWS = 2;
         public const long VALUE = 20;
 
+        /// <summary>Large Ammo Case: 32 rounds in a 5x4-cell sprite, the ratio of the game's beer case (8x4 in 80x64).</summary>
+        public const string LARGE_ID = "gsx_ammo_case_large";
+        public const int LARGE_COLS = 8;
+        public const int LARGE_ROWS = 4;
+        public const long LARGE_VALUE = 60;
+
         private const string AMMUNITION = "AMMUNITION";
         private const string CONTENT_CALIBER_TAG = "AMMO_BOX_CONTENT_CALIBER_TAG";
 
         public static void RegisterItems(ModItemDirectory dir)
         {
-            dir.Add(ID, Create);
+            dir.Add(ID, () => Create(ID, COLS, ROWS, VALUE));
+            dir.Add(LARGE_ID, () => Create(LARGE_ID, LARGE_COLS, LARGE_ROWS, LARGE_VALUE));
         }
 
-        private static GameItem Create()
+        public static bool IsCase(GameItem item) => item.identifier == ID || item.identifier == LARGE_ID;
+
+        private static GameItem Create(string id, int cols, int rows, long value)
         {
-            (PixelWindow window, GameInventory inv) = DirectoryUtils.CreateInventoryWindow(COLS, ROWS);
-            GameItem box = ItemDirectory.CreateEmptyItem(ID).SetContentWindow(window).SetSpriteAndShapeFromMod(Gsx.MOD_ID, ID);
-            box.name = Gsx.L(ID + "_name");
-            box.shortDescription = Gsx.L(ID + "_desc", COLS * ROWS);
-            box.flavorText = Gsx.L(ID + "_flavor");
+            (PixelWindow window, GameInventory inv) = DirectoryUtils.CreateInventoryWindow(cols, rows);
+            GameItem box = ItemDirectory.CreateEmptyItem(id).SetContentWindow(window).SetSpriteAndShapeFromMod(Gsx.MOD_ID, id);
+            box.name = Gsx.L(id + "_name");
+            box.shortDescription = Gsx.L(id + "_desc", cols * rows);
+            box.flavorText = Gsx.L(id + "_flavor");
             box.EnableManufacturer("spacer");
-            box.unitValue = VALUE;
+            box.unitValue = value;
             // Rounds only, the player's own, never another container: like ContainerHelper.AllowOnlyTaggedItem(excludeContainer)
             // plus no other case, since a case holding a round is typed AMMUNITION without CONTAINER_TAG (Refresh) and would nest.
             inv.mayInventoryAddItemFunc = (GameItem item, GameInventory _) =>
                 GeneralHelper.IsItemOwned(item)
                 && !item.IsTag("CONTAINER_TAG")
-                && item.identifier != ID
+                && !IsCase(item)
                 && item.IsTag(AMMUNITION);
             // Like the beer case's sprite: refreshed after every add and removal, also when a save loads the rounds back.
             inv.onSlotAddItemEndFunc += (_, parent, _) => Refresh(box, parent);

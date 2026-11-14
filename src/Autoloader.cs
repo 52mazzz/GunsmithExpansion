@@ -78,6 +78,7 @@ namespace GunsmithExpansion
             kit.Destroy();
             EmporiumAudioPlayer.Instance?.ratchet.Play();
             Refresh(printer);
+            if (uis.TryGetValue(printer, out Ui ui)) ChipPouch.RefreshPicker(ui.parts.chip);   // the store's chips appear in the Recipe panel
         }
 
         /// <summary>Called by PrinterCycle per printer. The panel is added only once the kit is fitted.</summary>
@@ -189,7 +190,8 @@ namespace GunsmithExpansion
             }
         }
 
-        /// <summary>Moves what the chip still needs into the input grid: nothing if the store lacks any, only what fits if full.</summary>
+        /// <summary>Moves what the chip still needs into the input grid, all or nothing: nothing if the store lacks any, and
+        /// what was moved goes back to its place if the grid cannot take the rest (a half-loaded printer never starts).</summary>
         private static int Pull(PrinterCycle.Parts parts, GameItem chip)
         {
             Dictionary<string, int> need = Missing(chip, parts.left.childItems);
@@ -205,19 +207,36 @@ namespace GunsmithExpansion
             {
                 if (!found.TryGetValue(n.Key, out List<GameItem> list) || list.Count < n.Value) return 0;
             }
-            int moved = 0;
+            var moved = new List<(GameItem item, GameInventory from)>();
             foreach (KeyValuePair<string, int> n in need)
             {
                 int left = n.Value;
                 foreach (GameItem item in found[n.Key])
                 {
-                    if (left <= 0 || !GraphUtils.CanAccept(parts.left, item)) break;
-                    if (GraphUtils.TryAcceptAll(parts.left, item) > 0) break;
-                    moved++;
+                    if (left <= 0) break;
+                    GameInventory from = item.parentInventory;
+                    // TryAcceptAll returns what it could not place: 0 = placed.
+                    if (!GraphUtils.CanAccept(parts.left, item) || GraphUtils.TryAcceptAll(parts.left, item) > 0 || item.parentInventory != parts.left)
+                    {
+                        Unpull(parts, moved);
+                        return 0;
+                    }
+                    moved.Add((item, from));
                     left--;
                 }
             }
-            return moved;
+            return moved.Count;
+        }
+
+        /// <summary>Puts back what Pull moved; what cannot go back stays in the printer's grid, still the player's.</summary>
+        private static void Unpull(PrinterCycle.Parts parts, List<(GameItem item, GameInventory from)> moved)
+        {
+            foreach (var (item, from) in moved)
+            {
+                if (item.parentInventory != parts.left) continue;
+                if (from == null || GraphUtils.TryAcceptAll(from, item) > 0)
+                    Gsx.Log.Warning("Autoloader: " + item.identifier + " stays in the printer (its place is taken).");
+            }
         }
 
         /// <summary>Everything in the store's grids (PlayerStore.FindAllItem windows) and the containers there, but not inside

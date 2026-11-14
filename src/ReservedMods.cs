@@ -8,7 +8,7 @@ namespace GunsmithExpansion
     /// GunModDirectory.factoryDictionary entries are wrapped to accept our guns too: no Harmony patch, no new slot.</summary>
     internal static class ReservedMods
     {
-        private static readonly string[] PISTOLS = { Guns.SERVICE_10, Guns.MALORIAN, Guns.FRIES };   // semi-auto pistols
+        private static readonly string[] PISTOLS = { Guns.SERVICE_10, Guns.MALORIAN, Guns.FRIES, Guns.FIVE_SEVEN };   // semi-auto pistols
         private static readonly string[] FRIES = { Guns.FRIES };                                      // magazine well like the game's 10mm pistols
         private static readonly string[] CARBINE = { Guns.CARBINE };                                  // 10mm, SMG-like
         private static readonly string[] FIVE_SEVEN = { Guns.FIVE_SEVEN };                            // .22
@@ -52,6 +52,16 @@ namespace GunsmithExpansion
         /// <summary>Attachments an older version allowed on guns they do not fit (see also UnfitSlide).</summary>
         private static readonly (string mod, string gun)[] UNFIT = { ("gl", Guns.CARBINE) };
 
+        /// <summary>Mod guns a game attachment fits on top of the game's list (null if none).</summary>
+        internal static string[] ExtraGuns(string mod) => mod != null && EXTRA.TryGetValue(mod, out string[] guns) ? guns : null;
+
+        /// <summary>True when a game attachment is taken off this gun at load (an older version let it in).</summary>
+        internal static bool IsUnfit(string mod, string gun) => Array.Exists(UNFIT, u => u.mod == mod && u.gun == gun) || UnfitSlide(mod, gun);
+
+        /// <summary>Anything under a gun whose drawing already has an underbarrel part (Guns.BUILT_IN_UNDERBARREL).</summary>
+        private static bool UnfitUnderbarrel(GameItem item, string gun) =>
+            gun != null && item.IsTag(GunModHelper.MOD_UNDER_RAIL_TAG) && Array.IndexOf(Guns.BUILT_IN_UNDERBARREL, gun) >= 0;
+
         /// <summary>Polished slide on non-slide guns, the game's and ours only (other mods' guns keep theirs).</summary>
         private static bool UnfitSlide(string mod, string gun)
         {
@@ -73,18 +83,28 @@ namespace GunsmithExpansion
                 {
                     if (item?.identifier == null || !(item.parentInventory is GameSlotInventory slot)) continue;
                     string gun = slot.GetParentItem()?.identifier;
-                    if (Array.Exists(UNFIT, u => u.mod == item.identifier && u.gun == gun) || UnfitSlide(item.identifier, gun)) found.Add((item, slot));
+                    if (IsUnfit(item.identifier, gun) || UnfitUnderbarrel(item, gun)) found.Add((item, slot));
                 }
                 foreach (var (item, slot) in found)
                 {
                     if (!slot.Expel(item)) continue;
-                    if (GraphUtils.TryAcceptAll(store.backInvinvElement, item) > 0 || GraphUtils.TryAcceptAll(store.invElement, item) > 0)
+                    try
                     {
-                        Gsx.Log.Log("Unfit attachment " + item.identifier + " taken off the " + slot.GetParentItem()?.identifier + " into the store.");
-                        continue;
+                        // TryAcceptAll returns what it could not place: 0 = placed.
+                        if ((GraphUtils.TryAcceptAll(store.backInvinvElement, item) == 0 || GraphUtils.TryAcceptAll(store.invElement, item) == 0)
+                            && item.parentInventory != null)
+                        {
+                            Gsx.Log.Log("Unfit attachment " + item.identifier + " taken off the " + slot.GetParentItem()?.identifier + " into the store.");
+                            continue;
+                        }
+                        slot.UncheckedAccept(item);   // no room: back on the gun, as it was
+                        Gsx.Log.Log("Unfit attachment " + item.identifier + " kept on its gun: no room in the store.");
                     }
-                    slot.UncheckedAccept(item);   // no room: back on the gun, as it was
-                    Gsx.Log.Log("Unfit attachment " + item.identifier + " kept on its gun: no room in the store.");
+                    catch (Exception e)
+                    {
+                        if (item.parentInventory == null) slot.UncheckedAccept(item);   // never left without a place (lost at the next save)
+                        Gsx.Log.Error("Unfit attachment " + item.identifier + ": " + e);
+                    }
                 }
             }
             catch (Exception e)

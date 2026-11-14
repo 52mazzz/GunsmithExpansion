@@ -52,6 +52,11 @@ namespace GunsmithExpansion
         /// SaveManager re-attaches children with UncheckedAccept. The vanilla revolver takes no attachment.</summary>
         public static readonly string[] REVOLVERS = { HAND_CANNON, GILDED_PISTOL, SNUB_REVOLVER };
 
+        /// <summary>Guns whose drawing already fills the underbarrel spot (FR1-ES and Malorian: a light module, Hornet: a
+        /// vertical foregrip). The slot stays (saves keep slot order) but takes nothing; ReservedMods.ReturnUnfit takes
+        /// off what older versions let in.</summary>
+        public static readonly string[] BUILT_IN_UNDERBARREL = { FRIES, MALORIAN, COMPACT_SMG };
+
         public static readonly string[] METAL_PRINTED = { SLUG_GUN, HAND_CANNON, SERVICE_10, CARBINE, SNUB_REVOLVER, FIVE_SEVEN };
 
         public static readonly string[] PLASTIC_PRINTED = { POCKET_PISTOL, COMPACT_SMG };
@@ -136,6 +141,12 @@ namespace GunsmithExpansion
             barrel.mayInventoryAddItemFunc = (mod, inv) => !mod.IsTag(GunModHelper.MOD_SUPPRESSOR_TAG) && accepts(mod, inv);
         }
 
+        /// <summary>Takes nothing; EnableUnderbarrelSlot stays for its remove callbacks (stats refresh when ReturnUnfit expels).</summary>
+        private static void NoUnderbarrel(GameSlotInventory underbarrel)
+        {
+            underbarrel.mayInventoryAddItemFunc = (mod, inv) => false;
+        }
+
         private static GameItem Gun(string id, string tier, long value, int contraband, Sound sound, string reloadSound,
             int firepower, int style, int reliability, int recoil, int ergonomics, int accuracy, int caliber, int repair)
         {
@@ -193,6 +204,7 @@ namespace GunsmithExpansion
             GunModHelper.EnableBarrelSlot(barrel);
             if (Array.IndexOf(REVOLVERS, id) >= 0) NoSuppressor(barrel);
             GunModHelper.EnableUnderbarrelSlot(underbarrel);
+            if (Array.IndexOf(BUILT_IN_UNDERBARREL, id) >= 0) NoUnderbarrel(underbarrel);
             GunModHelper.EnableSpecialSlot(special1);
             GunModHelper.EnableSpecialSlot(special2);
             GunModHelper.EnableSpecialSlot(special3);

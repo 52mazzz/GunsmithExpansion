@@ -23,7 +23,7 @@ namespace GunsmithExpansion
         public static bool IsVex(StoreClient client)
         {
             string id = client?.identifier;
-            return id == Gsx.MOD_ID + ".vex" || id == Gsx.MOD_ID + ".vex_intro";
+            return id == Gsx.MOD_ID + ".vex" || id == Gsx.MOD_ID + ".vex_intro" || id == Gsx.MOD_ID + ".vex_range";
         }
 
         public static void Apply(DialogUIManager ui)

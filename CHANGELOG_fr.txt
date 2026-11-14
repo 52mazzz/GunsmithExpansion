@@ -1,5 +1,36 @@
-2.0.2 (unreleased)
+2.1.0 (2026-11-14)
+- Modifié : les prix de Vex sont lisibles. « Majoration du fournisseur » est maintenant sa majoration fixe sur la valeur de l'objet, et les événements de marché du jeu (arrivage d'armes illégal −35 % sur armes et munitions, matériaux…) s'appliquent à ses objets comme aux autres. Chaque remise a sa ligne au pourcentage exact : Contacts au marché noir −20 %, carnet de commandes −5 % par palier (jusqu'à −20 %), soirée de rabais −15 % ; Fiché +25 %. Ses prix de base ne changent pas.
+- Modifié : les remises de Vex (carnet de commandes, Contacts au marché noir) ne valent plus que pour ses armes et ses puces. Munitions, matériaux et accessoires gardent leur prix : l'ancien plancher à 1,2 × la valeur raccourcissait leur remise, et la ligne ne correspondait plus au pourcentage. Les textes le disent.
+- Retiré : le rabais propre de Vex « Nouvel arrivage » (−20 %) pendant l'arrivage d'armes illégal : le −35 % du jeu s'applique déjà à ses objets.
+- Nouveau : une phrase sur la fiche de prix de Vex et dans le Manuel de l'armurier : elle vend cher, elle fournit ce que personne ne vend, pas du stock à revendre.
+- Nouveau : le kit de chargeur automatique devient le kit d'approvisionnement : le panneau Recette de l'imprimante 3D liste aussi les puces de votre boutique. Cliquez sur une puce : elle va dans la case Puce, la précédente prend sa place.
+- Modifié : la pochette à puces contient 16 puces (au lieu de 8) et coûte 70 chez Vex. Avec le kit d'approvisionnement posé, elle n'a plus sa propre liste : ses puces passent en tête de celle du kit, et cliquer sur une puce de la boutique la met dans la case Puce, la pochette prend sa place.
+- Nouveau : dans le panneau Recette de l'imprimante 3D, l'infobulle d'une puce montre la ligne « Progression requise » du jeu, comme celle de la puce.
+- Nouveau : le Manuel de l'armurier explique ce qui manquait : comment on gagne les points du carnet de commandes (rang 1 à 3, +1 si tous les bonus sont remplis), le téléphone, le coursier, les nuits fermées et les rabais de Vex, plus trois pages sur le banc de remise à neuf, le casier à armes, la boîte à munitions, les armes non létales, les caisses, les puces de presse, le module de rechargement en série, la pochette à puces et le kit d'approvisionnement.
 - Corrigé : le Coursier de Vex ne vendait que le lot entier. Vous pouvez maintenant acheter à l'unité (ses prix +20 %) ou prendre tout le lot à −15 %.
+- Corrigé : les soirs de rabais, les objets de Vex affichaient le rabais à « 0 % ». Le rabais du soir a maintenant sa ligne sur chaque objet (Rabais −15 %) ; les prix, eux, baissaient déjà.
+- Corrigé : acheter tout ce qu'il y avait sur la page affichée du tableau de Vex la faisait partir, et les objets de ses autres pages ne s'achetaient plus. Elle reste tant qu'une page a encore du stock.
+- Corrigé : une caisse ouverte dans la boutique pouvait poser son contenu sur le comptoir avant, que le jeu vide chaque nuit (un gros objet comme le Crucible était perdu). Faute de place ailleurs, la caisse reste fermée.
+- Modifié : Marco, le vendeur du FR1-ES, ne peut plus être abattu, comme les autres vendeurs nommés du jeu : ce n'est pas un Aug.
+- Nouveau : Vex vend la Puce 3D (pièce détachée d'arme) du jeu dès le contrat II (360) : 1 lingot donne 3 pièces détachées, avec les modules d'impression métallique et de commande numérique. Avant, seul l'armurier retraité la vendait.
+- Modifié : la pièce d'arme imprimée devient la pièce d'arme en plastique, pour ne plus la confondre avec les pièces détachées du jeu. Elle ne répare toujours que les armes en plastique imprimé.
+- Modifié : Manuel de l'armurier, Premiers jours : une puce se rembourse en 1 à 5 semaines (il disait « quelques nuits ») ; nouvelle ligne sur les vendeurs d'armes et leurs armes usagées à −20 %.
+- Corrigé : à l'Armurerie de Vex, une erreur pendant la mise en place de son tableau pouvait laisser une fenêtre vide avec un seul bouton Retour et rien à acheter. Son panneau et sa feuille de prix s'ouvrent toujours, et l'erreur est écrite dans Player.log.
+- Corrigé : l'acheteur d'une arme sur mesure ne pouvait pas être renvoyé ; si ses répliques ne démarraient pas, il restait muet et la journée ne pouvait plus finir. Il peut maintenant être renvoyé, ce qui refuse la commande.
+- Corrigé : au retour de l'Armurerie de Vex après un gros achat, votre sac à dos ou le contenu de vos poches pouvait disparaître si la boutique n'avait plus de place (le jeu le laissait dans le sac, qui n'est pas sauvegardé). Il va maintenant sur le comptoir avant, avec un message.
+- Corrigé : avec une trémie d'entrée dans son plateau, le banc de remise à neuf refusait toute nouvelle arme. Une trémie n'y compte plus comme une arme, ni comme une matière dans le bac à matières.
+- Corrigé : un seul objet du stock de Vex qui ne se chargeait pas pouvait laisser tout son tableau vide. Seul cet objet manque maintenant, et Player.log le nomme.
+- Corrigé : descriptions chinoise et espagnole des munitions .22 rechargées.
+- Corrigé : les viseurs laser et la lampe tactique ne vont plus sous le FR1-T3, la Malorian Arms 3516 ni le Frelon, qui ont déjà une pièce dessinée à cet endroit. Celui déjà monté revient dans votre boutique au chargement de la partie (il reste sur l'arme si la boutique est pleine).
+- Corrigé : la gâchette automatique du jeu va maintenant sur le Five-Seven. Les descriptions de la crosse pliante et du chargeur 10 mm allongé disent sur quelles armes ils vont.
+- Nouveau : l'infobulle d'un accessoire indique son emplacement et les armes sur lesquelles il va.
+- Corrigé : le pointeur laser pendait sous l'Escopette et le Brise-émeute. Ses attaches sont maintenant sur le garde-main, comme sur le fusil à pompe du jeu.
+- Corrigé : avec Vanilla Gun Expansion, le Kit d'approvisionnement ne se posait pas sur l'imprimante 3D et la Pochette à puces n'y faisait rien : le présentoir à puces de ce mod change le panneau de puce de l'imprimante. Les deux y trouvent maintenant la case de puce. Les flèches du présentoir prennent aussi la pochette à puces, comme une puce, au lieu de l'envoyer en vitrine ou sur le comptoir avant.
+- Modifié : la crosse de la Malorian Arms 3516 est redessinée : plus fine et faite pour la main, avec des découpes squelette anguleuses au lieu de trous ronds, et un pontet plus grand.
+- Nouveau : la Grande boîte à munitions contient 32 munitions (la Boîte à munitions en contient 10). Vex la vend dès le début (84).
+- Modifié : la Boîte à munitions est redessinée vue de dessus, comme les conteneurs du jeu.
+- Corrigé : au chargement d'une partie, un accessoire retiré d'une arme qui ne le prend pas pouvait disparaître au lieu d'aller dans votre boutique.
+- Corrigé : quand la grille d'entrée de l'imprimante 3D manquait de place, le kit d'approvisionnement n'y chargeait qu'une partie des matériaux et l'impression ne démarrait jamais. Il charge maintenant tout ou rien.
 
 2.0.1 (2026-11-12)
 - Corrigé : sur la bêta ouverte du jeu, Steam envoyait encore la version 1.0.1, et les objets ajoutés depuis (Casier à armes, Banc de remise à neuf, modules, nouvelles armes) disparaissaient des sauvegardes (icônes « ? »). Toutes les branches du jeu reçoivent maintenant la version actuelle. Une sauvegarde faite en 1.0.1 les retrouve avec cette version, sans ce qu'ils contenaient (armes d'un Casier à armes, accessoires des nouvelles armes) ; un jour précédent, depuis l'écran « Charger une partie », peut encore tout avoir.

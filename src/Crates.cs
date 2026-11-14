@@ -141,14 +141,14 @@ namespace GunsmithExpansion
                 return false;
             }
             // Away from the store (Vex's included) the loot goes where the player is: pockets, bag, ground (afterhourWindow).
-            // The game's order starts with the main storage, which is off screen there; the front counter is the merchant's stock.
+            // The game's order starts with the main storage, which is off screen there. Never the front counter: the game
+            // empties it every night, the player's items included (PlayerStore.EndNight -> EmporiumEntry.ClearFrontInv).
             bool outside = MapUIManager.Instance != null && MapUIManager.Instance.isOutside;
             var nodes = new List<GraphNodeStorage>();
             if (outside) nodes.Add(e.afterhourWindow);
             nodes.Add(e.invElement);
             nodes.Add(e.backInvinvElement);
             nodes.Add(e.showcaseElement);
-            if (!outside) nodes.Add(e.frontInvinvElement);
 
             var counts = new Dictionary<GameItem, int>();
             foreach (GameInventory inv in new GameInventory[] { e.invElement, e.afterhourInventory, e.backInvinvElement, e.showcaseElement, e.frontInvinvElement })
@@ -247,7 +247,7 @@ namespace GunsmithExpansion
             {
                 return new List<GameItem> { Guns.Make(Guns.GILDED_PISTOL, Gsx.Pick(WeaponCondition)) };
             }
-            var loot = new List<GameItem> { Guns.Make(Gsx.Pick(WeaponTable), Gsx.Pick(WeaponCondition)) };
+            var loot = new List<GameItem> { Guns.Make(Gsx.Pick(ProbablyNuclear.WithSyndicateGuns(WeaponTable)), Gsx.Pick(WeaponCondition)) };
             if (RNG.Roll(25))
             {
                 loot.Add(Gsx.Make(Gsx.Pick(AmmoTable)));

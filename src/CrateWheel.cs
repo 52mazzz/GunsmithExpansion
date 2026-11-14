@@ -457,7 +457,7 @@ namespace GunsmithExpansion
 
         private static Color Alpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
 
-        private static AudioClip Clip(string id)
+        internal static AudioClip Clip(string id)
         {
             if (id == REGISTER)
             {

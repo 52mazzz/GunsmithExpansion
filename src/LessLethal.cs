@@ -116,6 +116,7 @@ namespace GunsmithExpansion
             GunModHelper.InitGunMod(item, firepower: KIT_FIREPOWER_PERCENT, reliability: KIT_RELIABILITY_PERCENT);
             GunModHelper.InitGunModBaseStats(item, firepower: KIT_FIREPOWER_FLAT, reliability: KIT_RELIABILITY_FLAT);
             GunModHelper.AllowOnlyWeapon(GUNS, item);
+            AttachmentInfo.Restrict(KIT, GUNS);
             // Parts that turn a legal gun into a lethal one: low level contraband, like .22 rounds.
             ContrabandHelper.InitContrabandItem(item, 1);
             if (inGame) ApplyPermit(item, KitCovered());   // never before a game: PlayerStore.Instance would build a store

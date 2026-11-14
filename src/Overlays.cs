@@ -82,6 +82,7 @@ namespace GunsmithExpansion
             pos = default;
             if (mod?.identifier == null || gun?.identifier == null) return null;
             if (!ModViews.TryGetValue(mod.identifier, out View[] views)) return null;
+            if (gun.identifier == ProbablyNuclear.C20R && !ProbablyNuclear.IsC20r(gun)) return null;   // another mod's "c20r"
             foreach (View v in views)
             {
                 if (OverlayData.Anchors.TryGetValue(v.anchor, out var perGun) && perGun.TryGetValue(gun.identifier, out pos))

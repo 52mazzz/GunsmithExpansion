@@ -1,5 +1,36 @@
-2.0.2 (unreleased)
+2.1.0 (2026-11-14)
+- Cambiado: los precios de Vex son legibles. «Recargo del proveedor» es ahora su recargo fijo sobre el valor del objeto, y los eventos de mercado del juego (envío ilegal de armas −35 % en armas y munición, materiales…) se aplican a sus artículos como a cualquier otro. Cada descuento tiene su propia línea con su porcentaje exacto: Contactos del mercado negro −20 %, libro de pedidos −5 % por tramo (hasta −20 %), noche de descuento −15 %; Fichado +25 %. Sus precios base no cambian.
+- Cambiado: los descuentos de Vex (libro de pedidos, Contactos del mercado negro) solo valen para sus armas y chips. La munición, los materiales y los accesorios mantienen su precio: el antiguo suelo de 1,2 × el valor recortaba su descuento y la línea no coincidía con el porcentaje. Los textos lo dicen.
+- Retirado: el descuento propio de Vex «Nuevo envío» (−20 %) durante el envío ilegal de armas: el −35 % del juego ya se aplica a sus artículos.
+- Nuevo: una frase en la hoja de precios de Vex y en el Manual del Armero: Vex vende caro, suministra lo que nadie más vende, no mercancía para revender.
+- Nuevo: el Kit de carga automática pasa a ser el Kit de suministros: el panel Receta de la impresora 3D también muestra los chips de tu tienda. Haz clic en uno y va a la ranura del chip; el anterior ocupa su lugar.
+- Cambiado: la Bolsa de chips guarda 16 chips (antes 8) y cuesta 70 con Vex. Con un Kit de suministros instalado ya no tiene su propia lista: sus chips van primero en la del kit, y al hacer clic en un chip de la tienda ese chip va a la ranura y la bolsa ocupa su lugar.
+- Nuevo: en el panel Receta de la impresora 3D, la descripción de un chip muestra la línea «Progreso restante» del juego, como la del propio chip.
+- Nuevo: el Manual del Armero explica ahora lo que faltaba: cómo se ganan los puntos de la libreta de pedidos (rango 1-3, +1 si se cumplen todos los extras), el teléfono, el mensajero, las noches cerradas y los descuentos de Vex, y tres páginas nuevas sobre el banco de renovación, el armero de pared, el estuche de munición, las armas no letales, las cajas, los chips de prensa, el módulo de recarga en serie, la bolsa de chips y el kit de suministros.
 - Corregido: el Mensajero de Vex solo vendía el lote entero. Ahora puedes comprar artículo por artículo (sus precios +20 %) o llevarte todo el lote con un 15 % de descuento.
+- Corregido: en las noches de descuento, los artículos de Vex mostraban el descuento como «0 %». El descuento de la noche tiene ahora su propia línea en cada artículo (Descuento −15 %); los precios ya bajaban.
+- Corregido: comprar todo lo de la página visible del tablón de Vex hacía que se fuera, y los artículos de sus otras páginas ya no se podían comprar. Ahora se queda mientras una página tenga existencias.
+- Corregido: una caja abierta en la tienda podía dejar su contenido en el mostrador delantero, que el juego vacía cada noche (un objeto grande como el Crucible se perdía). Si no hay sitio en otro lugar, la caja queda cerrada.
+- Cambiado: Marco, el vendedor del FR1-ES, ya no se puede disparar, como los demás vendedores con nombre del juego: no es un cíber.
+- Nuevo: Vex vende el Microchip de impresión 3D (pieza de pistola) del juego desde el contrato II (360): 1 lingote da 3 componentes de armas, con los módulos de impresión de metales y de control numérico. Antes solo lo vendía el armero retirado.
+- Cambiado: la Pieza de arma impresa pasa a ser la Pieza de arma de plástico, para no confundirla con los componentes de armas del juego. Sigue reparando solo armas de plástico impreso.
+- Cambiado: Manual del armero, Primeros días: un chip se amortiza en 1 a 5 semanas (decía «pocas noches»); nueva línea sobre los vendedores de armas y sus armas usadas un 20 % más baratas.
+- Corregido: en la Armería de Vex, un error al preparar su tablón podía dejar una ventana vacía con solo un botón Volver y nada que comprar. Su panel y su lista de precios se abren siempre, y el error queda en Player.log.
+- Corregido: el comprador de un arma por encargo no se podía despedir; si sus frases no empezaban, se quedaba callado y el día no podía terminar. Ahora se puede despedir, y eso rechaza el encargo.
+- Corregido: al volver de la Armería de Vex tras una compra grande, tu mochila o lo que llevabas en los bolsillos podía desaparecer si la tienda no tenía sitio (el juego lo dejaba en la bolsa, que no se guarda). Ahora va al mostrador delantero, con un aviso.
+- Corregido: con una tolva de entrada en su bandeja, el banco de renovación rechazaba cualquier arma nueva. Una tolva ya no cuenta ahí como arma, ni como material en el cubo de materiales.
+- Corregido: un solo artículo del stock de Vex que no se cargaba podía dejar todo su tablón vacío. Ahora solo falta ese artículo, y Player.log lo nombra.
+- Corregido: descripciones en chino y en español de la munición .22 recargada.
+- Corregido: las miras láser y la linterna táctica ya no se montan bajo el FR1-T0, la Malorian Arms 3516 ni el Hornet, que ya tienen una pieza dibujada ahí. La que ya estaba montada vuelve a tu tienda al cargar la partida (se queda en el arma si la tienda está llena).
+- Corregido: el interruptor automático del juego ahora se monta en la Five-Seven. Las descripciones de la culata plegable y del cargador extendido del calibre 10 dicen en qué armas van.
+- Nuevo: la descripción emergente de un accesorio muestra su espacio y las armas en las que se monta.
+- Corregido: el puntero láser de juguete colgaba bajo la Blunderpipe y la Riotbreaker. Sus bridas van ahora sobre el guardamanos, como en la escopeta del juego.
+- Corregido: con Vanilla Gun Expansion, el Kit de suministros no se podía colocar en la impresora 3D y la Bolsa de chips no hacía nada en ella: el estante de chips de ese mod cambia el panel de chip de la impresora. Ahora los dos encuentran la ranura de chip dentro. Las flechas del expositor también aceptan la Bolsa de chips, como un chip, en lugar de mandarla al escaparate o al mostrador delantero.
+- Cambiado: la empuñadura de la Malorian Arms 3516 está redibujada: más delgada y hecha para la mano, con huecos de esqueleto angulosos en lugar de agujeros redondos, y un guardamonte más grande.
+- Nuevo: el Estuche de munición grande guarda 32 cartuchos (el Estuche de munición, 10). Vex lo vende desde el principio (84).
+- Cambiado: el Estuche de munición está redibujado visto desde arriba, como los contenedores del juego.
+- Corregido: al cargar una partida, un accesorio quitado de un arma que no lo admite podía desaparecer en lugar de ir a tu tienda.
+- Corregido: cuando a la rejilla de entrada de la impresora 3D le faltaba sitio, el Kit de suministros cargaba solo parte de los materiales y la impresión nunca empezaba. Ahora lo carga todo o nada.
 
 2.0.1 (2026-11-12)
 - Corregido: en la beta abierta del juego, Steam seguía enviando la versión 1.0.1, y los objetos añadidos después (Armero de pared, Banco de renovación, módulos, armas nuevas) desaparecían de las partidas (iconos «?»). Todas las ramas del juego reciben ahora la versión actual. Una partida guardada en 1.0.1 los recupera con esta versión, sin lo que llevaban dentro (armas de un Armero de pared, accesorios de las armas nuevas); un día anterior, desde la pantalla «Cargar partida», puede tenerlo todo aún.

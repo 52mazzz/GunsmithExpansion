@@ -2,8 +2,9 @@ namespace GunsmithExpansion
 {
     /// <summary>Vex follows the station's news: faction operations (StoreOperationManager, read with
     /// StoreEventManager.IsEventActive) change her armory and the store's gun buyers.
-    ///  - Illegal weapon shipment (bm_illegal_weapon_shipment; the game cuts weapon and ammo prices by 35%): Vex runs
-    ///    "Fresh Shipment" (-20% for two nights). Reselling earns nothing more, the market is down too.
+    ///  - Illegal weapon shipment (bm_illegal_weapon_shipment; the game cuts weapon and ammo prices by 35%): Vex's items
+    ///    take that line like any other (NightShop.ApplyPrice), so she has no price reaction of her own. Her old
+    ///    "Fresh Shipment" event stays registered, never starting, so a save made while it ran still loads.
     ///  - Security crackdown or martial law (thieves bring no guns): Vex is "Closed" for the night, like her Raid.
     ///  - Lower Levels gang war (bm_gang_war): one more gun buyer every other day, the game's own with gun permit I,
     ///    else one of Vex's (black market route, contract I).
@@ -12,13 +13,10 @@ namespace GunsmithExpansion
     {
         public const string SHIPMENT = Gsx.MOD_ID + ".vex_shipment";
         public const string LOCKDOWN = Gsx.MOD_ID + ".vex_lockdown";
-        public const int SHIPMENT_DISCOUNT = 20;
 
-        private const string OP_SHIPMENT = "bm_illegal_weapon_shipment";
         private const string OP_GANG_WAR = "bm_gang_war";
         private static readonly string[] OP_LOCKDOWN = { "crackdown", "sec_martial_law" };
 
-        private const float SHIPMENT_CHANCE = 60f;
         private const float LOCKDOWN_CHANCE = 50f;
         private const int GANG_WAR_BUYER_CHANCE = 50;
         private const string KEY_GANG_WAR_DAY = "gang_war_buyer_day";
@@ -52,13 +50,7 @@ namespace GunsmithExpansion
                 title: () => LocHelper.GetLocalizedMechanic("mech_afterhour_event_fresh_dump_title"),
                 durationDays: 2,
                 description: Gsx.Localized("event_vex_shipment_desc"),
-                effects: new[]
-                {
-                    ModHelper.AfterhourEffect(() => LocHelper.GetLocalizedMechanic("mech_afterhour_effect_prices_lower", (float)SHIPMENT_DISCOUNT),
-                        VexEvents.PRICE_KEY, -SHIPMENT_DISCOUNT, AfterhourEffectPolarity.Good),
-                },
-                dailyChancePercent: SHIPMENT_CHANCE,
-                canStart: () => IsOperationActive(OP_SHIPMENT));
+                canStart: () => false);
         }
 
         public static void Register() => ModHook.OnGenerateCustomerNormal += AddGangWarBuyer;

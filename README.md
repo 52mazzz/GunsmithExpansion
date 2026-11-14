@@ -11,7 +11,7 @@ Source code of Gunsmith Expansion, a mod for [Probably Stolen](https://store.ste
 Players: get it from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3834619049).
 This repository is for modders who want to read the code or make their mod work alongside it.
 
-Current version: **2.0.1** (game 0.46 / 0.46D). `main` follows development, so it can be a little
+Current version: **2.1.0** (game 0.46 / 0.46D). `main` follows development, so it can be a little
 ahead of the Workshop release; see `CHANGELOG.txt`.
 
 ## Building

@@ -78,6 +78,7 @@ namespace GunsmithExpansion
             {
                 GunModHelper.AllowOnlyWeapon(onlyFor, item);
             }
+            AttachmentInfo.Restrict(id, onlyFor);
             Overlays.InitAttachment(item);
             return item;
         }

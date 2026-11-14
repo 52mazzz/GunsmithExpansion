@@ -350,6 +350,8 @@ namespace GunsmithExpansion
             s.spriteName = MarcoPortrait.Prepare() ? MarcoPortrait.KEY : SpriteDict.GetRandomScavMaleSpriteName();
             s.clientIntent = StoreClient.ClientIntent.SELL;
             s.isBargainAvailable = false;
+            // A named seller, like the game's Retired Gunsmith: not a target (his face can pass for a disguised Aug's).
+            s.nonShootable = true;
             s.buyPriceModifier = SELLER_DISCOUNT;
             s.mainDialogue.SetText(s.displayName, Gsx.L(returning ? "fries_seller_again" : "fries_seller_1"))
                 .NextDialogue().SetText(s.displayName, Gsx.L("fries_seller_2"))

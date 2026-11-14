@@ -12,12 +12,16 @@ namespace GunsmithExpansion
     /// reads (MachinePrinter.Printer: its cycle reads a local), so PrinterCycle (shared with the Autoloader) lets the slot
     /// take the pouch and hold the chosen chip for one call, without Harmony. It relies on the slot's private
     /// "currentItem"; if a game update renames it, the pouch stays a plain pouch (logged).
+    /// With an Autoloader Kit fitted and no pouch in the slot, the same panel lists the chips found in the store: picking one
+    /// moves it into the slot and the previous chip to where it was (a normal item move, nothing extra saved).
+    /// With the kit fitted, a pouch in the slot no longer has a list of its own: its chips head the kit's list, and
+    /// picking a store chip swaps it with the pouch the same way.
     /// </summary>
     internal static class ChipPouch
     {
         public const string ID = "gsx_chip_pouch";
-        public const int COLS = 4, ROWS = 2;
-        public const long VALUE = 25;
+        public const int COLS = 4, ROWS = 4;   // grown from 4x2: saved positions still fit
+        public const long VALUE = 50;
         private const string ACTIVE_TAG = "GSX_POUCH_ACTIVE_TAG";   // on the chosen chip (saved with it)
 
         private static readonly ConditionalWeakTable<GameItem, GameInventory> contents = new ConditionalWeakTable<GameItem, GameInventory>();
@@ -25,7 +29,7 @@ namespace GunsmithExpansion
         private static bool warned, pickerWarned;
 
         // ---- the recipe picker: radio buttons in their own printer panel, while a pouch is in it ----
-        private const int PER_COLUMN = 4, CAPTION = 16;
+        private const int PER_COLUMN = 4, CAPTION = 16, PAGE = 2 * PER_COLUMN;
         private const string PICKER_ROLE = "gsx_chip_pouch_recipe";
         private const string CRAFTABLE_TAG = "GSX_POUCH_CRAFTABLE_BOOL";   // on the printer: "only craftable" (saved with it)
 
@@ -37,6 +41,9 @@ namespace GunsmithExpansion
             public MachineryStack area, list;
             public MachineryStack[] columns;
             public MachineryRadioButton filter;
+            public MachineryButton prev, next;        // pages of PAGE buttons (store chips can be many)
+            public int page;
+            public GameItem lastChosen;               // a new chosen chip turns to its page
             public readonly MachineryRadioGroup group = new MachineryRadioGroup();
             public readonly List<RecipeButton> buttons = new List<RecipeButton>();
             public readonly List<GameItem> shown = new List<GameItem>();   // the chip of each visible button
@@ -207,8 +214,10 @@ namespace GunsmithExpansion
                 var p = new Picker { printer = printer, parts = parts, row = row };
                 p.filter = new MachineryRadioButton(Gsx.L(ID + "_craftable"), false, (bool on) => SetFilter(p, on));
                 p.filter.SetDescription(Gsx.L(ID + "_craftable_tip"));
+                p.prev = new MachineryButton("<", () => Turn(p, -1));
+                p.next = new MachineryButton(">", () => Turn(p, 1));
                 p.columns = new[] { Column(), Column() };
-                for (int i = 0; i < COLS * ROWS; i++)
+                for (int i = 0; i < PAGE; i++)
                 {
                     var button = new RecipeButton { picker = p };
                     p.group.Add(button);
@@ -218,7 +227,7 @@ namespace GunsmithExpansion
                 p.group.onChanged = (int i) => Pick(p, i);
                 p.list = MachineryStack.Horizontal(p.columns[0], p.columns[1]).SetAlign(MachineryStack.Align.Start);
                 p.area = new MachineryStack(vertical: true, gap: 4).SetAlign(MachineryStack.Align.Start);
-                p.area.Add(p.filter);
+                p.area.Add(MachineryStack.Horizontal(p.filter, p.prev, p.next).SetAlign(MachineryStack.Align.Start));
                 p.area.Add(p.list);
                 // no inventory in it: the save's numbering of the printer's grids (SaveManager, by CollectStorage) is unchanged
                 p.panel = MachineHelper.Panel(Gsx.L(ID + "_recipe"), p.area, PICKER_ROLE);
@@ -255,8 +264,20 @@ namespace GunsmithExpansion
 
         private static void RefreshIfFiltered(Picker p)
         {
-            if (p.printer.IsTag(CRAFTABLE_TAG) && Is(p.parts.chip.childItem)) Refresh(p);
+            // At night the Autoloader adds items one by one: PrinterCycle.Restore refreshes each panel once after the cycles.
+            if (CurrentConverterHelper.isNightCycle) return;
+            if (p.printer.IsTag(CRAFTABLE_TAG) && (Is(p.parts.chip.childItem) || StoreMode(p))) Refresh(p);
         }
+
+        /// <summary>No pouch in the slot and an Autoloader Kit fitted: the panel lists the store's chips.</summary>
+        private static bool StoreMode(Picker p)
+        {
+            GameItem item = p.parts.chip.childItem;
+            // a pouch's chip held in the slot for its cycle (SwapIn) still has the pouch as parent: not store mode
+            return !Is(item) && (item == null || item.parentInventory == p.parts.chip) && KitOn(p);
+        }
+
+        private static bool KitOn(Picker p) => Autoloader.Has(p.printer) && GeneralHelper.IsItemOwned(p.printer);
 
         /// <summary>Also after each printer cycle: locks the buttons while a print runs; shows them for a pouch put back by a load.</summary>
         internal static void RefreshPicker(GameSlotInventory chipInv)
@@ -270,19 +291,27 @@ namespace GunsmithExpansion
             {
                 GameItem pouch = p.parts.chip.childItem;
                 bool on = Is(pouch);
+                bool store = !on && p.opened && StoreMode(p);   // no store search while a save loads
+                bool kit = on && p.opened && KitOn(p);          // the kit's list, the pouch's chips first
                 if (on) pickerOf.AddOrUpdate(pouch, p);
-                List<GameItem> chips = on ? Chips(pouch) : new List<GameItem>();
-                GameItem chosen = on ? Chosen(pouch, false) : null;
-                bool busy = on && Busy(pouch);
+                List<GameItem> chips = on ? (kit ? PouchAndStore(pouch) : Chips(pouch)) : store ? StoreChips(pouch) : new List<GameItem>();
+                GameItem chosen = on ? Chosen(pouch, false) : store && pouch != null && pouch.IsTag("PRINTER_CHIP_TAG") ? pouch : null;
+                bool busy = on ? Busy(pouch) : store && SlotBusy(p);
                 bool only = p.printer.IsTag(CRAFTABLE_TAG);
                 Dictionary<string, int> stock = only && chips.Count > 0 ? Stock(p) : null;
-                var list = new List<GameItem>();
+                var all = new List<GameItem>();
                 foreach (GameItem chip in chips)
                 {
                     // "Only craftable": what can be printed now; the chip being printed stays (its materials are already in).
-                    if (!only || (busy && chip == chosen) || Craftable(p, chip, stock)) list.Add(chip);
+                    if (!only || (busy && chip == chosen) || Craftable(p, chip, stock)) all.Add(chip);
                 }
-                var key = new System.Text.StringBuilder().Append(on).Append(busy).Append(only).Append(list.IndexOf(chosen)).Append(chips.Count).Append(Gsx.L(ID + "_recipe"));
+                int pages = Math.Max(1, (all.Count + PAGE - 1) / PAGE);
+                if (chosen != p.lastChosen && all.IndexOf(chosen) >= 0) p.page = all.IndexOf(chosen) / PAGE;
+                p.lastChosen = chosen;
+                p.page = Math.Max(0, Math.Min(p.page, pages - 1));
+                List<GameItem> list = all.GetRange(p.page * PAGE, Math.Min(PAGE, all.Count - p.page * PAGE));
+                var key = new System.Text.StringBuilder().Append(on).Append(store).Append(kit).Append(busy).Append(only).Append(list.IndexOf(chosen))
+                    .Append(chips.Count).Append(p.page).Append(pages).Append(Gsx.L(ID + "_recipe"));
                 foreach (GameItem chip in list) key.Append('|').Append(RuntimeHelpers.GetHashCode(chip));
                 if (!force && key.ToString() == p.state) return;
                 p.state = key.ToString();
@@ -312,10 +341,14 @@ namespace GunsmithExpansion
                 p.filter.SetDescription(Gsx.L(ID + "_craftable_tip"));
                 p.filter.SetOn(only);
                 p.filter.SetHidden(chips.Count < 2);
+                p.prev.SetHidden(pages < 2);
+                p.next.SetHidden(pages < 2);
+                p.prev.SetDisabled(p.page == 0);
+                p.next.SetDisabled(p.page >= pages - 1);
                 p.columns[1].handler.gameObject.SetActive(list.Count > PER_COLUMN);
                 p.list.handler.gameObject.SetActive(list.Count > 0);
                 p.area.handler.gameObject.SetActive(chips.Count > 0);
-                p.panel.SetLabel(Gsx.L(ID + "_recipe"));
+                p.panel.SetLabel(Gsx.L(ID + "_recipe") + (pages > 1 ? " " + (p.page + 1) + "/" + pages : ""));
                 p.panel.SetHidden(chips.Count == 0);
                 if (p.row == null) Relayout(p);   // join our panel only now; until then the game's window stays untouched (a save may be loading)
             }
@@ -395,11 +428,137 @@ namespace GunsmithExpansion
         private static void Pick(Picker p, int i)
         {
             GameItem pouch = p.parts.chip.childItem;
-            if (!Is(pouch)) return;
             GameItem pick = i >= 0 && i < p.shown.Count ? p.shown[i] : null;
-            List<GameItem> chips = Chips(pouch);
-            if (pick != null && chips.Contains(pick) && !Busy(pouch) && GeneralHelper.IsItemOwned(pouch) && !pick.IsTag(ACTIVE_TAG)) Choose(chips, pick);
+            if (Is(pouch))
+            {
+                List<GameItem> chips = Chips(pouch);
+                if (pick == null || Busy(pouch) || !GeneralHelper.IsItemOwned(pouch)) { }
+                else if (chips.Contains(pick)) { if (!pick.IsTag(ACTIVE_TAG)) Choose(chips, pick); }
+                else if (KitOn(p) && !SlotBusy(p))   // a store chip: it takes the slot, the pouch goes to its place
+                {
+                    try { Swap(p, pick); }
+                    catch (Exception e) { Gsx.Log.Error("Chip pouch (store chip): " + e); }
+                }
+            }
+            else if (pick != null && pick != pouch && StoreMode(p) && !SlotBusy(p))
+            {
+                try { Swap(p, pick); }
+                catch (Exception e) { Gsx.Log.Error("Chip pouch (store chip): " + e); }
+            }
             Refresh(p, force: true);   // a refused pick goes back to the chosen chip
+        }
+
+        private static void Turn(Picker p, int step)
+        {
+            p.page += step;
+            Refresh(p, force: true);
+        }
+
+        /// <summary>The chip in the slot (if any), then one chip of each other kind found in the store, by name.</summary>
+        private static List<GameItem> StoreChips(GameItem inSlot)
+        {
+            var list = new List<GameItem>();
+            var seen = new HashSet<string>();
+            if (inSlot != null && inSlot.IsTag("PRINTER_CHIP_TAG")) seen.Add(inSlot.identifier ?? "");
+            foreach (GameItem item in Autoloader.StoreItems())
+            {
+                if (Movable(item) && seen.Add(item.identifier)) list.Add(item);
+            }
+            list.Sort((a, b) => string.Compare(Label(a), Label(b), StringComparison.OrdinalIgnoreCase));
+            if (inSlot != null && inSlot.IsTag("PRINTER_CHIP_TAG")) list.Insert(0, inSlot);
+            return list;
+        }
+
+        /// <summary>The pouch's chips, then one chip of each other kind found in the store, by name.</summary>
+        private static List<GameItem> PouchAndStore(GameItem pouch)
+        {
+            List<GameItem> list = Chips(pouch);
+            var seen = new HashSet<string>();
+            foreach (GameItem chip in list) seen.Add(chip.identifier ?? "");
+            var store = new List<GameItem>();
+            foreach (GameItem item in Autoloader.StoreItems())
+            {
+                if (Movable(item) && seen.Add(item.identifier)) store.Add(item);
+            }
+            store.Sort((a, b) => string.Compare(Label(a), Label(b), StringComparison.OrdinalIgnoreCase));
+            list.AddRange(store);
+            return list;
+        }
+
+        private static bool Movable(GameItem item) =>
+            item?.identifier != null && item.IsTag("PRINTER_CHIP_TAG") && !item.IsTag("CONTAINER_TAG") && item.unitCount == 1 && Autoloader.Usable(item);
+
+        /// <summary>The slot's item cannot leave it: a print is running or the item is locked.</summary>
+        private static bool SlotBusy(Picker p)
+        {
+            GameItem item = p.parts.chip.childItem;
+            return MachineProgressHelper.GetMachineState(p.printer) == "STATE_WORKING"
+                || (item != null && (GeneralHelper.IsItemLocked(item) || !item.MayRemove()));
+        }
+
+        /// <summary>The store chip goes into the slot, the slot's item to the chip's place. Any failed step puts both back.</summary>
+        private static void Swap(Picker p, GameItem pick)
+        {
+            GameSlotInventory slot = p.parts.chip;
+            GameInventory from = pick.parentInventory;
+            if (from == null || !Movable(pick) || !InStore(pick)) return;
+            GameItem old = slot.childItem;
+            if (old != null && (old.unitCount != 1 || !slot.Expel(old))) return;
+            // Nothing goes to the front counter: the game destroys what is on it every night (EmporiumEntry.ClearFrontInv).
+            bool front = OnFrontCounter(from);
+            try
+            {
+                if (GraphUtils.TryAcceptAll(slot, pick) > 0 || slot.childItem != pick)
+                {
+                    if (old != null) PutBack(old, slot, null);
+                    return;
+                }
+                if (old == null) return;
+                if (!front && GraphUtils.TryAcceptAll(from, old) == 0) return;   // placed or stacked (a stacked item has no parent)
+                // a pouch may not fit the chip's place: the store's main grid, then its back room
+                if ((front || Is(old)) && EmporiumEntry.Instance != null && (GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, old) == 0
+                    || GraphUtils.TryAcceptAll(EmporiumEntry.Instance.backInvinvElement, old) == 0)) return;
+                slot.Expel(pick);
+                PutBack(pick, from, null);
+                PutBack(old, slot, front ? null : from);
+            }
+            catch
+            {
+                // An item left without a place is lost at the next save: put both back before reporting.
+                if (pick.parentInventory == null) PutBack(pick, from, null);
+                if (old != null && old.parentInventory == null) PutBack(old, slot, front ? null : from);
+                throw;
+            }
+        }
+
+        /// <summary>The inventory is the front counter or a container standing on it.</summary>
+        private static bool OnFrontCounter(GameInventory inv)
+        {
+            GameInventory counter = EmporiumEntry.Instance?.frontInvinvElement;
+            for (int depth = 0; inv != null && depth < 8; depth++)
+            {
+                if (inv == counter) return true;
+                inv = inv.GetParentItem()?.parentInventory;
+            }
+            return false;
+        }
+
+        private static void PutBack(GameItem item, GameInventory first, GameInventory second)
+        {
+            if (item.parentInventory != null) return;
+            if (GraphUtils.TryAcceptAll(first, item) == 0) return;
+            if (second != null && GraphUtils.TryAcceptAll(second, item) == 0) return;
+            Gsx.Log.Error("Chip pouch: could not put back " + item.identifier + "; it goes to the store.");
+            GraphUtils.EmporiumTryAdd(item);
+        }
+
+        private static bool InStore(GameItem item)
+        {
+            foreach (GameItem other in Autoloader.StoreItems())
+            {
+                if (other == item) return true;
+            }
+            return false;
         }
 
         /// <summary>What the printer can draw on tonight, per item id: its input grid, plus the store when the Autoloader kit is on.</summary>
@@ -443,6 +602,9 @@ namespace GunsmithExpansion
             builder.AddLine(chip.name);   // Add alone leaves the next text on the same line
             try
             {
+                if (chip.IsTag("PROGRESS_ITEM_TARGET_TAG"))   // as the game's chip tooltip (MachineProgressHelper.CreateSourceItemDefaultTooltip)
+                    builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machine_required_work") + " " + chip.GetTagReadonly("PROGRESS_ITEM_TARGET_TAG").GetInt(),
+                        color: RenderHandler.ColorPalette.LightGreen);
                 Dictionary<string, int> stock = Stock(p);
                 Dictionary<string, int> required = Autoloader.Required(chip);
                 if (required.Count > 0) builder.AddLine(LocHelper.GetLocalizedMechanic("mech_required_items"), color: RenderHandler.ColorPalette.LightYellow);
@@ -468,6 +630,12 @@ namespace GunsmithExpansion
         /// <summary>What the chip prints ("x2 Makeshift RDS"; a frame chip: its gun's name), cut to fit.</summary>
         private static string Caption(GameItem chip)
         {
+            string name = Label(chip);
+            return name.Length > CAPTION ? name.Substring(0, CAPTION - 1).TrimEnd() + "." : name;
+        }
+
+        private static string Label(GameItem chip)
+        {
             string name = null;
             int count = 1;
             if (chip.IsTag("PROGRESS_ITEM_TARGET_ITEM_ID_TAG"))
@@ -480,7 +648,7 @@ namespace GunsmithExpansion
             }
             if (string.IsNullOrEmpty(name) || name.StartsWith("[")) name = chip.name ?? "?";
             if (count > 1) name = "x" + count + " " + name;
-            return name.Length > CAPTION ? name.Substring(0, CAPTION - 1).TrimEnd() + "." : name;
+            return name;
         }
 
         private static string Named(string id)

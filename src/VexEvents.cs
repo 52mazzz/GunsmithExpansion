@@ -5,12 +5,14 @@ namespace GunsmithExpansion
     /// - Raid: the armory is closed for one night.
     /// - Discount: -15% on Vex's prices for one night (NightShop.PriceOf).
     /// - Special stock: an Aurora on the board for two nights at 1.5 x its value, from tier 2.
+    /// - Syndicate stock (ProbablyNuclear enabled): its guns and rounds for two nights, from tier 2.
     /// No price event on guns: the game already has seven.</summary>
     internal static class VexEvents
     {
         public const string RAID = Gsx.MOD_ID + ".vex_raid";
         public const string DISCOUNT = Gsx.MOD_ID + ".vex_discount";
         public const string SPECIAL = Gsx.MOD_ID + ".vex_special_stock";
+        public const string SYNDICATE = Gsx.MOD_ID + ".vex_syndicate_stock";
 
         public const string PRICE_KEY = "gsx_vex_price";   // percent added to Vex's prices
         public const int DISCOUNT_PERCENT = 15;
@@ -20,6 +22,7 @@ namespace GunsmithExpansion
         private const float RAID_CHANCE = 5f;
         private const float DISCOUNT_CHANCE = 7f;
         private const float SPECIAL_CHANCE = 7f;
+        private const float SYNDICATE_CHANCE = 5f;
 
         public static void Register()
         {
@@ -55,6 +58,19 @@ namespace GunsmithExpansion
                 },
                 dailyChancePercent: SPECIAL_CHANCE,
                 canStart: () => Progression.Tier >= 2);
+
+            // ProbablyNuclear enabled: Syndicate gear on her board for two nights (ProbablyNuclear.SyndicateStock).
+            ModHelper.AddAfterhourEvent(Gsx.MOD_ID, SYNDICATE, loc,
+                title: () => LocHelper.GetLocalizedMechanic("mech_afterhour_event_special_stock_title"),
+                durationDays: 2,
+                description: Gsx.Localized("event_vex_syndicate_desc"),
+                effects: new[]
+                {
+                    ModHelper.AfterhourEffect(() => LocHelper.GetLocalizedMechanic("mech_afterhour_effect_rare_stock"),
+                        null, 0f, AfterhourEffectPolarity.Good),
+                },
+                dailyChancePercent: SYNDICATE_CHANCE,
+                canStart: () => ProbablyNuclear.Enabled && Progression.Tier >= 2);
         }
 
         public static void Unregister() => ModHelper.RemoveAfterhourEvents(Gsx.MOD_ID);

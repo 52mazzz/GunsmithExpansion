@@ -27,11 +27,13 @@ namespace GunsmithExpansion
             public Kind kind;
             public string key, key2;        // text key(s); key2 = right cell of a table row
             public string atlas, sprite;    // icon: vanilla atlas + name, or atlas null = mod sprite
+            public string mod = Gsx.MOD_ID; // whose sprite, when atlas is null
             public Color color;
         }
 
         private static Block Text(string key) => new Block { kind = Kind.Text, key = key };
         private static Block Icon(string atlas, string sprite, string key) => new Block { kind = Kind.Icon, atlas = atlas, sprite = sprite, key = key };
+        private static Block OtherModIcon(string mod, string sprite, string key) => new Block { kind = Kind.Icon, mod = mod, sprite = sprite, key = key };
         private static Block Row(Color c, string left, string right) => new Block { kind = Kind.Row, color = c, key = left, key2 = right };
         private static Block Note(Color c, string key) => new Block { kind = Kind.Box, color = c, key = key };
 
@@ -53,6 +55,7 @@ namespace GunsmithExpansion
                 Icon(null, Guns.POCKET_PISTOL, "guide_5_viper"),
                 Text("guide_5_buyers"),
                 Icon("Items/items_misc", "slip", "guide_5_orders"),   // made-to-order guns
+                Icon("Items/items_material", "gun_part", "guide_5_resell"),   // the game's gun sellers
                 Icon(null, GunMods.MATCH_TRIGGER, "guide_5_tinkerer"),
                 Icon("Items/items_tool", "hopper_in", "guide_5_hopper"),
                 Note(NOTE_GREEN, "guide_5_note"),
@@ -60,6 +63,7 @@ namespace GunsmithExpansion
             ("guide_h1", new[]
             {
                 Text("guide_1_intro"),
+                Text("guide_1_price"),
                 Icon(null, "gsx_net_contract_1", "guide_1_c1"),
                 Icon(null, "gsx_net_contract_2", "guide_1_c2"),
                 Icon(null, "gsx_net_contract_3", "guide_1_c3"),
@@ -90,7 +94,50 @@ namespace GunsmithExpansion
                 Note(NOTE_RED, "guide_4_note_book"),
                 Icon("Items/items_material", "gun_part", "guide_4_parts"),
             }),
+            ("guide_h7", new[]
+            {
+                Icon(null, VexPhone.CARD_ID, "guide_7_card"),
+                Icon(null, VexCats.CatId(2), "guide_7_buyer"),
+                Icon("Items/items_material", "metal_ingot", "guide_7_courier"),
+                Note(NOTE_RED, "guide_7_events"),
+                Note(NOTE_GREEN, "guide_7_discount"),
+            }),
+            ("guide_h8", new[]
+            {
+                Icon(null, Bench.ID, "guide_8_bench"),
+                Icon(null, GunRack.ID, "guide_8_locker"),
+                Icon(null, AmmoCase.ID, "guide_8_ammo"),
+                Icon(null, Guns.LL_PISTOL, "guide_8_lethal"),
+                Icon(null, Crates.WEAPON, "guide_8_crates"),
+            }),
+            ("guide_h9", new[]
+            {
+                Icon(null, Workshop.PRESS_CHIP_SPRITE, "guide_9_press"),
+                Icon(null, "gsx_module_ammo_batch", "guide_9_batch"),
+                Icon(null, ChipPouch.ID, "guide_9_pouch"),
+                Icon(null, Autoloader.KIT_ID, "guide_9_kit"),
+            }),
         };
+
+        /// <summary>Last page while ProbablyNuclear is enabled: its gear and what this mod does with it.</summary>
+        private static readonly (string header, Block[] blocks) SyndicatePage =
+            ("guide_h6", new[]
+            {
+                OtherModIcon(ProbablyNuclear.MOD_ID, ProbablyNuclear.C20R, "guide_6_c20r"),
+                OtherModIcon(ProbablyNuclear.MOD_ID, ProbablyNuclear.CYBERSUN_PEN, "guide_6_pen"),
+                Icon(null, Bench.ID, "guide_6_bench"),
+                Note(NOTE_RED, "guide_6_note"),
+            });
+
+        /// <summary>The pages of this game's book (mods do not change once the game runs).</summary>
+        private static (string header, Block[] blocks)[] BookPages()
+        {
+            if (!ProbablyNuclear.Enabled) return Pages;
+            var pages = new List<(string header, Block[] blocks)>(Pages) { SyndicatePage };
+            return pages.ToArray();
+        }
+
+        private static int pageCount;
 
         // Layout, in the text box's units (426 wide). The page runs past the template's 422-unit box down to the page number
         // (about 642); blocks are spread from the header to BOTTOM, the cover's two rules sit under them.
@@ -255,11 +302,13 @@ namespace GunsmithExpansion
                 UnityEngine.Object.Destroy(extra.gameObject);
             }
             Transform first = root.GetChild(0);
-            while (root.childCount < Pages.Length)
+            var pages = BookPages();
+            pageCount = pages.Length;
+            while (root.childCount < pages.Length)
             {
                 UnityEngine.Object.Instantiate(first.gameObject, root, false);
             }
-            for (int i = 0; i < Pages.Length; i++) BuildPage(root.GetChild(i), Pages[i], i + 1);
+            for (int i = 0; i < pages.Length; i++) BuildPage(root.GetChild(i), pages[i], i + 1);
 
             ui.books.Add(book);
             bookIndex = ui.books.Count - 1;
@@ -333,7 +382,7 @@ namespace GunsmithExpansion
 
             Panel(box, CREAM, width / 2f - 60f, RULES_Y, 120f, PIXEL * 2f);
             Panel(box, CREAM, width / 2f - 40f, RULES_Y + 10f, 80f, PIXEL * 2f);
-            if (number == Pages.Length) Stamp(box, width);
+            if (number == pageCount) Stamp(box, width);
         }
 
         private static Laid BuildBlock(RectTransform box, TextMeshProUGUI style, Block block, float width)
@@ -572,7 +621,7 @@ namespace GunsmithExpansion
         {
             Sprite sprite = block.atlas != null
                 ? RenderHandler.TryLoadFromAtlas(block.atlas, block.sprite)
-                : StripBackground(CustomUIManager.Instance?.GetModSprite(Gsx.MOD_ID, block.sprite, quiet: true));
+                : StripBackground(CustomUIManager.Instance?.GetModSprite(block.mod, block.sprite, quiet: true));
             if (sprite == null) return null;
             RectTransform cell = NewRect("GsxIcon", parent);
             Place(cell, 0f, 0f, ICON, ICON);
