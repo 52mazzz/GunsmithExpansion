@@ -1,3 +1,11 @@
+2.1.1 (2026-11-15)
+- Changed: Chinese texts reread: Vex's lines, item flavor texts and the Gunsmith's Manual sound more natural, and the same words are used everywhere (module, courier, condition, Gun Tinkerer).
+- Changed: the Extended 10mm Magazine chip now prints from 2 3D Printing Filament and 1 Scrap Metal on any printer, without the Metal Printer Module (it was 3 Scrap Metal). Chips you already own are updated when the save loads.
+- Fixed: names left in English or worded differently from the game: Vex in Japanese, Metal Printer Module and 3D Printing Filament in Japanese, Spanish and Russian, Nutrifruit in Spanish, Gun Order Slip in Chinese and Japanese.
+- Fixed: Vex gave back every day a lucky cat you threw away even while you held the game's Weapon Permit of the same tier, with which it has no effect. She now gives it only if you lose that permit, and her courier no longer comes for a cat that is not in the shop.
+- Fixed: Vex Poster flipped up (to reach the stash) still showed the Nutrifruit Poster's colors in its curl and bottom corner. They are now Vex's.
+- Fixed: the game's Gunsmith Storage Bay refused an empty Ammo Case or Large Ammo Case and only took it with rounds inside. It now takes them empty too.
+
 2.1.0 (2026-11-14)
 - Changed: Vex's prices are readable. "Supplier Markup" is now her fixed markup over an item's value, and the game's market events (Illegal Weapon Shipment -35% on weapons and ammo, materials...) apply to her items like to any other. Each discount is its own line at its exact percent: Black Market Contacts -20%, Order Book -5% per step (up to -20%), discount night -15%; Flagged +25%. Her base prices do not change.
 - Changed: Vex's discounts (order book, Black Market Contacts) now apply to her guns and chips only. Ammo, materials and attachments keep their price: the old 1.2x-value floor cut their discount short, so the line did not match the percent. Their texts say so.

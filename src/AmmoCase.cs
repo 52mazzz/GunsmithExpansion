@@ -1,4 +1,6 @@
+using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace GunsmithExpansion
 {
@@ -29,6 +31,107 @@ namespace GunsmithExpansion
         }
 
         public static bool IsCase(GameItem item) => item.identifier == ID || item.identifier == LARGE_ID;
+
+        // The game's Gunsmith Storage takes FIREARM / GUN_MOD / AMMUNITION only (ShipSystemDirectory.GunsmithStorageBay): a case
+        // went in full but not empty. Its grids' filters are wrapped, not replaced: the game's answer stands, an owned case is added.
+        private const string GUN_BAY = "storage_bay_gun";
+        private static object wrappedDict;   // the factory dictionary we wrapped the bay in
+        private static readonly ConditionalWeakTable<GameInventory, object> fittedGrids = new ConditionalWeakTable<GameInventory, object>();
+
+        public static void Register()
+        {
+            ModHook.OnGameLoadedInit += WrapBayFactory;   // before a save's bays are made
+            ModHook.OnNewGameStarted += OnNewGame;
+            ModHook.OnGameLoadedLate += SweepBays;
+            ModHook.OnShutterOpenedLate += SweepBays;     // a bay made by another mod's factory
+        }
+
+        public static void Unregister()
+        {
+            ModHook.OnGameLoadedInit -= WrapBayFactory;
+            ModHook.OnNewGameStarted -= OnNewGame;
+            ModHook.OnGameLoadedLate -= SweepBays;
+            ModHook.OnShutterOpenedLate -= SweepBays;
+        }
+
+        private static void OnNewGame(string _)
+        {
+            WrapBayFactory();
+            SweepBays();
+        }
+
+        private static void WrapBayFactory()
+        {
+            try
+            {
+                ShipSystemDirectory dir = UnityEngine.Object.FindObjectOfType<ShipSystemDirectory>();
+                if (dir?.factoryDictionary == null || !dir.factoryDictionary.TryGetValue(GUN_BAY, out Func<GameItem> factory)) return;
+                if (factory == null || ReferenceEquals(dir.factoryDictionary, wrappedDict)) return;
+                wrappedDict = dir.factoryDictionary;
+                dir.factoryDictionary[GUN_BAY] = Gsx.GameFactory(() => FitBay(factory()));
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Ammo case (gunsmith storage): " + e);
+            }
+        }
+
+        private static void SweepBays()
+        {
+            try
+            {
+                if (!PlayerStore.HasInstance || EmporiumEntry.Instance == null) return;
+                foreach (GameItem item in PlayerStore.Instance.FindAllItem(false))
+                    if (item != null && item.identifier == GUN_BAY) FitBay(item);
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Ammo case (gunsmith storage sweep): " + e);
+            }
+        }
+
+        /// <summary>Every grid of the bay, extra tabs included (StorageExpansionHelper copies the first grid's filter to new tabs).</summary>
+        private static GameItem FitBay(GameItem bay)
+        {
+            try
+            {
+                PixelElement content = bay?.contentWindow?.childElement;
+                var nodes = content is MachineryPanelRow row ? row.children : MachineryContainerUtils.Collect(content);
+                foreach (GraphNodeStorage node in nodes)
+                {
+                    if (!(node is GameGridInventory grid) || fittedGrids.TryGetValue(grid, out _)) continue;
+                    fittedGrids.Add(grid, null);
+                    Func<GameItem, GameInventory, bool> before = grid.mayInventoryAddItemFunc;
+                    grid.mayInventoryAddItemFunc = (GameItem item, GameInventory inv) =>
+                        before == null
+                        || before.InvokeAllReduce(item, inv, InvokeFuncExtensions.BoolReduceOR)
+                        || OwnedCaseInOwnedBay(item, inv);
+                }
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Ammo case (gunsmith storage fit): " + e);
+            }
+            return bay;
+        }
+
+        private static bool filterWarned;
+
+        private static bool OwnedCaseInOwnedBay(GameItem item, GameInventory inv)
+        {
+            try
+            {
+                if (item == null || !IsCase(item) || !GeneralHelper.IsItemOwned(item)) return false;
+                GameItem bay = inv?.GetParentItem();
+                return bay == null || GeneralHelper.IsItemOwned(bay);
+            }
+            catch (Exception e)
+            {
+                if (!filterWarned) Gsx.Log.Error("Ammo case (gunsmith storage filter): " + e);
+                filterWarned = true;
+                return false;
+            }
+        }
 
         private static GameItem Create(string id, int cols, int rows, long value)
         {

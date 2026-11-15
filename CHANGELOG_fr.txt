@@ -1,3 +1,11 @@
+2.1.1 (2026-11-15)
+- Modifié : textes chinois relus : répliques de Vex, textes d'ambiance des objets et Manuel de l'armurier plus naturels, et mêmes mots partout (module, coursier, état, bricoleur d'armes).
+- Modifié : la puce du Chargeur 10 mm allongé imprime maintenant avec 2 Filaments d'impression 3D et 1 Ferraille sur n'importe quelle imprimante, sans Module d'impression métallique (avant : 3 Ferrailles). Les puces déjà possédées sont mises à jour au chargement de la partie.
+- Corrigé : noms laissés en anglais ou écrits autrement que dans le jeu : Vex en japonais, module d'impression métal et filament en japonais, espagnol et russe, Nutrifruit en espagnol, bon de commande d'arme en chinois et japonais.
+- Corrigé : Vex redonnait chaque jour un chat porte-bonheur jeté même si vous déteniez le permis de vente d'armes du même rang, avec lequel il est sans effet. Elle ne le donne plus que si vous perdez ce permis, et son coursier ne vient plus reprendre un chat absent de la boutique.
+- Corrigé : l'Affiche de Vex relevée (pour atteindre la cachette) gardait les couleurs de l'Affiche Nutrifruit dans son pli et son coin du bas. Ce sont maintenant celles de Vex.
+- Corrigé : le Casier d'armurier du jeu refusait la Boîte à munitions et la Grande boîte à munitions vides, et ne les prenait que pleines. Il les prend maintenant vides aussi.
+
 2.1.0 (2026-11-14)
 - Modifié : les prix de Vex sont lisibles. « Majoration du fournisseur » est maintenant sa majoration fixe sur la valeur de l'objet, et les événements de marché du jeu (arrivage d'armes illégal −35 % sur armes et munitions, matériaux…) s'appliquent à ses objets comme aux autres. Chaque remise a sa ligne au pourcentage exact : Contacts au marché noir −20 %, carnet de commandes −5 % par palier (jusqu'à −20 %), soirée de rabais −15 % ; Fiché +25 %. Ses prix de base ne changent pas.
 - Modifié : les remises de Vex (carnet de commandes, Contacts au marché noir) ne valent plus que pour ses armes et ses puces. Munitions, matériaux et accessoires gardent leur prix : l'ancien plancher à 1,2 × la valeur raccourcissait leur remise, et la ligne ne correspondait plus au pourcentage. Les textes le disent.
@@ -11,7 +19,7 @@
 - Corrigé : les soirs de rabais, les objets de Vex affichaient le rabais à « 0 % ». Le rabais du soir a maintenant sa ligne sur chaque objet (Rabais −15 %) ; les prix, eux, baissaient déjà.
 - Corrigé : acheter tout ce qu'il y avait sur la page affichée du tableau de Vex la faisait partir, et les objets de ses autres pages ne s'achetaient plus. Elle reste tant qu'une page a encore du stock.
 - Corrigé : une caisse ouverte dans la boutique pouvait poser son contenu sur le comptoir avant, que le jeu vide chaque nuit (un gros objet comme le Crucible était perdu). Faute de place ailleurs, la caisse reste fermée.
-- Modifié : Marco, le vendeur du FR1-ES, ne peut plus être abattu, comme les autres vendeurs nommés du jeu : ce n'est pas un Aug.
+- Modifié : Marco, le vendeur du FR1-T3, ne peut plus être abattu, comme les autres vendeurs nommés du jeu : ce n'est pas un Aug.
 - Nouveau : Vex vend la Puce 3D (pièce détachée d'arme) du jeu dès le contrat II (360) : 1 lingot donne 3 pièces détachées, avec les modules d'impression métallique et de commande numérique. Avant, seul l'armurier retraité la vendait.
 - Modifié : la pièce d'arme imprimée devient la pièce d'arme en plastique, pour ne plus la confondre avec les pièces détachées du jeu. Elle ne répare toujours que les armes en plastique imprimé.
 - Modifié : Manuel de l'armurier, Premiers jours : une puce se rembourse en 1 à 5 semaines (il disait « quelques nuits ») ; nouvelle ligne sur les vendeurs d'armes et leurs armes usagées à −20 %.

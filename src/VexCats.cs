@@ -13,7 +13,7 @@ namespace GunsmithExpansion
     ///    until then it covers its tier (Progression.HasBlackMarketCover);
     ///  - in the display case it draws Vex's buyers of its tier like a permit (ShowcaseHelper.GetDisplayCasePrediction):
     ///    same chances, shown in the Clientele panel and rolled on normal customer slots, so each takes one's place.
-    /// Given again if lost (sold, binned) while still held.
+    /// Given again if lost (sold, binned) while still held, except while the game's permit of its tier is held.
     /// </summary>
     internal static class VexCats
     {
@@ -89,6 +89,13 @@ namespace GunsmithExpansion
                 {
                     bool earned = Progression.IsSigned(n) && Progression.BlackMarketRep >= Progression.BLACK_MARKET_REP[n];
                     if (Held(n) ? Owned(n) : !earned) continue;
+                    // Useless while the game's permit of this tier is held: held (cover), but no item until the permit goes.
+                    if (Progression.HasPermit(n))
+                    {
+                        if (!Held(n)) Gsx.Log.Log("Vex's lucky cat " + n + " held; not given while Weapon Permit " + n + " is held.");
+                        SetHeld(n, true);
+                        continue;
+                    }
                     GameItem cat = Gsx.Make(CatId(n));
                     if (cat == null) continue;
                     // Back counter (the front one is the customers' side), else wherever there is room. Not ModHelper.MoveItemToBackCounter
@@ -161,6 +168,13 @@ namespace GunsmithExpansion
                 if (PlayerStore.Instance == null) return;
                 int day = StoreStation.GetDayCounter();
                 if (ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_REVOKE_DAY, -1) == day) return;
+                // No cat in the shop (permit held, or binned): nothing for the courier to take, the status just ends.
+                for (int n = 1; n <= 3; n++)
+                {
+                    if (!Revocable(n) || Owned(n)) continue;
+                    SetHeld(n, false);
+                    Gsx.Log.Log("Vex's lucky cat " + n + " no longer held (none in the shop to take back).");
+                }
                 if (!Revocable(1) && !Revocable(2) && !Revocable(3)) return;
                 ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_REVOKE_DAY, day);
                 manager.AddClient(CreateRevokeCourier());

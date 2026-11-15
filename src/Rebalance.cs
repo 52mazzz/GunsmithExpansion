@@ -21,7 +21,7 @@ namespace GunsmithExpansion
 
         private const int MAX_INPUTS = 4;
         private static readonly string[] IntTags = { "PROGRESS_ITEM_TARGET_TAG", "PROGRESS_ITEM_TARGET_ITEM_COUNT_TAG", "REQUIRED_ITEM_TYPE_COUNT_TAG" };
-        private static readonly string[] StringTags = { "PROGRESS_ITEM_TARGET_ITEM_ID_TAG" };
+        private static readonly string[] StringTags = { "PROGRESS_ITEM_TARGET_ITEM_ID_TAG", "PROGRESS_ITEM_REQUIRED_MACHINE_TAG" };
 
         public static void Register() => ModHook.OnGameLoadedLate += Apply;
 
@@ -70,12 +70,19 @@ namespace GunsmithExpansion
                     model = DirectoryMaster.Item(item.identifier);
                     fresh[item.identifier] = model;
                 }
-                if (model == null || SameRecipe(item, model)) continue;
+                if (model == null) continue;
                 if (GeneralHelper.IsItemLocked(item))
                 {
-                    busy++;
+                    if (!SameRecipe(item, model)) busy++;
                     continue;
                 }
+                // Metal and plastic chips are both one cell of the game's tool atlas: only the picture changes.
+                if (!item.useSpriteFromMod && !model.useSpriteFromMod && item.spriteAtlasPath == model.spriteAtlasPath
+                    && item.spritePath != model.spritePath)
+                {
+                    item.SetSprite(model.spriteAtlasPath, model.spritePath);
+                }
+                if (SameRecipe(item, model)) continue;
                 CopyRecipe(model, item);
                 chips++;
             }

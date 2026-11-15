@@ -42,7 +42,8 @@ namespace GunsmithExpansion
             new AttachmentChip { mod = GunMods.ANGLED_GRIP, input = new[] { ("printer_plastic", 2) }, progress = 20, count = 1, value = 220 },
             new AttachmentChip { mod = GunMods.MUZZLE_BRAKE, input = new[] { ("scrap_metal", 4) }, progress = 24, count = 2, value = 260 },   // 3.5x
             new AttachmentChip { mod = GunMods.FOLDING_STOCK, input = new[] { ("scrap_metal", 3) }, progress = 30, count = 1, value = 300, metal = true },
-            new AttachmentChip { mod = GunMods.MAG_10_EXT, input = new[] { ("scrap_metal", 3) }, progress = 60, count = 1, value = 350, metal = true },
+            // Polymer body from filament, steel spring from scrap, on any printer: 2.5x like the angled grip.
+            new AttachmentChip { mod = GunMods.MAG_10_EXT, input = new[] { ("printer_plastic", 2), ("scrap_metal", 1) }, progress = 60, count = 1, value = 350 },
             new AttachmentChip { mod = GunMods.REINFORCED_FRAME, input = new[] { ("scrap_metal", 4) }, progress = 40, count = 1, value = 350, metal = true },
             new AttachmentChip { mod = GunMods.HEAVY_SUPPRESSOR, input = new[] { ("scrap_metal", 5) }, progress = 30, count = 1, value = 400, metal = true },
         };

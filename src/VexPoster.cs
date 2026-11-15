@@ -20,10 +20,10 @@ namespace GunsmithExpansion
         /// <summary>The game's own poster sprites (sharedassets1: poster, poster_no_shadow, poster_down).</summary>
         private static readonly string[] GameSprites = { "poster", "poster_no_shadow", "poster_down" };
 
-        private static Sprite vexSprite;
-        private static bool failed, loggedForeign;
+        private static Sprite vexSprite, vexPulled;
+        private static bool failed, pulledFailed, loggedForeign;
         private static StorePoster known;
-        private static Sprite gameNormale, gameNoShadow;
+        private static Sprite gameNormale, gameNoShadow, gamePulled;
 
         public const string ITEM_VEX = "gsx_poster_vex";
         public const string ITEM_GAME = "gsx_poster_nutrifruit";
@@ -34,6 +34,14 @@ namespace GunsmithExpansion
 
         /// <summary>FNV hash of the game's poster: tells which reading of its texture is right.</summary>
         private const uint GAME_HASH = 0xc6849cb6;
+        private const uint PULLED_HASH = 0x458e2e99;
+
+        /// <summary>Vex's poster colors, dark to light: the flipped-up poster's visible front is recolored with them.</summary>
+        private static readonly Color32[] PulledRamp =
+        {
+            new Color32(86, 40, 58, 255), new Color32(113, 34, 47, 255), new Color32(129, 41, 53, 255),
+            new Color32(156, 55, 56, 255), new Color32(204, 119, 85, 255),
+        };
 
         private static bool WallIsVex => ModHelper.GetModDataBool(Gsx.MOD_ID, KEY_UP, false);
 
@@ -334,7 +342,7 @@ namespace GunsmithExpansion
         // By name, but not a mod's sprite of the same name (a mod's Paper/poster.png is named "poster" too).
         private static bool IsGame(Sprite s) => s != null && System.Array.IndexOf(GameSprites, s.name) >= 0 && !Gsx.IsModSprite(s);
 
-        private static bool IsVex(Sprite s) => s != null && vexSprite != null && s == vexSprite;
+        private static bool IsVex(Sprite s) => s != null && (s == vexSprite || s == vexPulled);
 
         /// <summary>Another mod (a shop decoration mod that repaints the walls) has put its own sprite on the poster: theirs stays.</summary>
         private static bool Foreign(StorePoster poster)
@@ -358,10 +366,23 @@ namespace GunsmithExpansion
             known = poster;
             gameNormale = poster.normale;
             gameNoShadow = poster.normaleNoShadow;
+            gamePulled = poster.pulled;
         }
 
         /// <summary>Shows the right poster for this run. Safe to call any time.</summary>
         public static void Refresh()
+        {
+            try
+            {
+                RefreshPoster();
+            }
+            catch (System.Exception e)
+            {
+                Gsx.Log.Error("Vex poster (refresh): " + e);
+            }
+        }
+
+        private static void RefreshPoster()
         {
             StorePoster poster = StorePoster.Instance;
             if (poster == null) return;
@@ -373,16 +394,84 @@ namespace GunsmithExpansion
             {
                 poster.normale = vex;
                 poster.normaleNoShadow = vex;
+                // Flipped up, the poster's curl and corner show its front: Vex's colors, not Nutrifruit's.
+                if (IsGame(poster.pulled) || IsVex(poster.pulled))
+                {
+                    Sprite pulled = BuildPulled(gamePulled);
+                    if (pulled != null) poster.pulled = pulled;
+                }
             }
-            else if (IsVex(poster.normale) || IsVex(poster.normaleNoShadow))   // ours goes, the earlier ones come back
+            else
             {
-                poster.normale = gameNormale;
-                poster.normaleNoShadow = gameNoShadow;
+                if (IsVex(poster.normale) || IsVex(poster.normaleNoShadow))   // ours goes, the earlier ones come back
+                {
+                    poster.normale = gameNormale;
+                    poster.normaleNoShadow = gameNoShadow;
+                }
+                if (IsVex(poster.pulled)) poster.pulled = gamePulled;
             }
-            // What StorePoster.PullDown shows, only over the game's poster or ours, never another mod's.
-            if (!poster.isPulled && poster.spriteRenderer != null && (shown == null || IsGame(shown) || IsVex(shown)))
+            // What StorePoster.PullDown / PullUp show, only over the game's poster or ours, never another mod's.
+            if (poster.spriteRenderer != null && (shown == null || IsGame(shown) || IsVex(shown)))
             {
-                poster.spriteRenderer.sprite = NetworkUpgrade.IsMarketplaceRequestsUnlocked() ? poster.normale : poster.normaleNoShadow;
+                poster.spriteRenderer.sprite = poster.isPulled ? poster.pulled
+                    : NetworkUpgrade.IsMarketplaceRequestsUnlocked() ? poster.normale : poster.normaleNoShadow;
+            }
+        }
+
+        /// <summary>The game's flipped-up poster (read from the player's copy, not shipped) with its warm pixels, the
+        /// poster's front seen in the curl and the bottom corner, mapped by brightness onto Vex's colors.</summary>
+        private static Sprite BuildPulled(Sprite like)
+        {
+            if (vexPulled != null) return vexPulled;
+            if (pulledFailed || like == null || !IsGame(like)) return null;
+            try
+            {
+                int w = (int)like.rect.width, h = (int)like.rect.height;
+                Color32[] px = PixelUtil.ReadMatching(like, w, h, PULLED_HASH, out bool exact);
+                if (px == null) { pulledFailed = true; return null; }
+                if (!exact) Gsx.Log.Warning("The game's flipped-up poster has changed: Vex's colors are put on it as it is.");
+                bool Warm(Color32 c) => c.a > 3 && c.r >= 80 && c.r - c.g >= 15;
+                float Light(Color32 c) => 0.299f * c.r + 0.587f * c.g + 0.114f * c.b;
+                float lo = float.MaxValue, hi = float.MinValue;
+                foreach (Color32 c in px)
+                {
+                    if (!Warm(c)) continue;
+                    lo = Mathf.Min(lo, Light(c));
+                    hi = Mathf.Max(hi, Light(c));
+                }
+                var bottomFirst = new Color32[w * h];
+                for (int y = 0; y < h; y++)
+                {
+                    for (int x = 0; x < w; x++)
+                    {
+                        Color32 c = px[y * w + x];
+                        if (Warm(c))
+                        {
+                            int i = hi > lo ? Mathf.RoundToInt((Light(c) - lo) / (hi - lo) * (PulledRamp.Length - 1)) : PulledRamp.Length - 2;
+                            Color32 to = PulledRamp[i];
+                            c = new Color32(to.r, to.g, to.b, c.a);
+                        }
+                        bottomFirst[(h - 1 - y) * w + x] = c;
+                    }
+                }
+                var tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Point,
+                    wrapMode = TextureWrapMode.Clamp,
+                    name = "gsx_vex_poster_pulled",
+                };
+                tex.SetPixels32(bottomFirst);
+                tex.Apply(false, true);
+                var pivot = new Vector2(like.pivot.x / like.rect.width, like.pivot.y / like.rect.height);
+                vexPulled = Sprite.Create(tex, new Rect(0, 0, w, h), pivot, like.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                vexPulled.name = "gsx_vex_poster_pulled";
+                return vexPulled;
+            }
+            catch (System.Exception e)
+            {
+                pulledFailed = true;
+                Gsx.Log.Warning("Vex's flipped-up poster failed: " + e.Message);
+                return null;
             }
         }
 

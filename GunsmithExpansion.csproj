@@ -10,7 +10,7 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 
     <!-- Keep in step with ModVersion in manifest.xml -->
-    <Version>2.1.0</Version>
+    <Version>2.1.1</Version>
     <Authors>mazz</Authors>
     <Company>mazz</Company>
     <Product>Gunsmith Expansion</Product>

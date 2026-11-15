@@ -39,6 +39,7 @@ namespace GunsmithExpansion
             Fries.Register();
             ChipPouch.Register();
             PrinterCycle.Register();   // the printer's cycle: Chip Pouch and Autoloader
+            AmmoCase.Register();       // empty cases also go in the game's Gunsmith Storage
             Autoloader.Register();
             Bench.Register();   // cost line of the refurbishing bench
 #if GSX_RANGE
@@ -77,6 +78,7 @@ namespace GunsmithExpansion
             Fries.Unregister();
             ChipPouch.Unregister();
             PrinterCycle.Unregister();
+            AmmoCase.Unregister();
             Autoloader.Unregister();
             Bench.Unregister();
 #if GSX_RANGE

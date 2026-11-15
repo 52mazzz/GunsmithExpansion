@@ -1,3 +1,11 @@
+2.1.1 (2026-11-15)
+- Cambiado: textos en chino revisados: las frases de Vex, los textos de ambiente de los objetos y el Manual del armero suenan más naturales, y se usan las mismas palabras en todas partes.
+- Cambiado: el chip del Cargador extendido del calibre 10 imprime ahora con 2 Filamentos 3D y 1 Ferralla en cualquier impresora, sin el Módulo de impresión de metales (antes: 3 Ferrallas). Los chips que ya tienes se actualizan al cargar la partida.
+- Corregido: nombres que quedaban en inglés o escritos distinto que en el juego: Vex en japonés, módulo de impresión de metales y filamento en japonés, español y ruso, nutrifruta en español, hoja de pedido de arma en chino y japonés.
+- Corregido: Vex devolvía cada día un gato de la suerte tirado aunque tuvieras el Permiso de armas del mismo nivel, con el que no tiene efecto. Ahora solo lo da si pierdes ese permiso, y su mensajero ya no viene a por un gato que no está en la tienda.
+- Corregido: el Cartel de Vex levantado (para llegar al escondite) seguía mostrando los colores del Cartel de nutrifruta en su pliegue y su esquina inferior. Ahora son los de Vex.
+- Corregido: el Depósito de almacenaje (armas) del juego rechazaba el Estuche de munición y el Estuche de munición grande vacíos, y solo los aceptaba con munición. Ahora también entran vacíos.
+
 2.1.0 (2026-11-14)
 - Cambiado: los precios de Vex son legibles. «Recargo del proveedor» es ahora su recargo fijo sobre el valor del objeto, y los eventos de mercado del juego (envío ilegal de armas −35 % en armas y munición, materiales…) se aplican a sus artículos como a cualquier otro. Cada descuento tiene su propia línea con su porcentaje exacto: Contactos del mercado negro −20 %, libro de pedidos −5 % por tramo (hasta −20 %), noche de descuento −15 %; Fichado +25 %. Sus precios base no cambian.
 - Cambiado: los descuentos de Vex (libro de pedidos, Contactos del mercado negro) solo valen para sus armas y chips. La munición, los materiales y los accesorios mantienen su precio: el antiguo suelo de 1,2 × el valor recortaba su descuento y la línea no coincidía con el porcentaje. Los textos lo dicen.
@@ -11,7 +19,7 @@
 - Corregido: en las noches de descuento, los artículos de Vex mostraban el descuento como «0 %». El descuento de la noche tiene ahora su propia línea en cada artículo (Descuento −15 %); los precios ya bajaban.
 - Corregido: comprar todo lo de la página visible del tablón de Vex hacía que se fuera, y los artículos de sus otras páginas ya no se podían comprar. Ahora se queda mientras una página tenga existencias.
 - Corregido: una caja abierta en la tienda podía dejar su contenido en el mostrador delantero, que el juego vacía cada noche (un objeto grande como el Crucible se perdía). Si no hay sitio en otro lugar, la caja queda cerrada.
-- Cambiado: Marco, el vendedor del FR1-ES, ya no se puede disparar, como los demás vendedores con nombre del juego: no es un cíber.
+- Cambiado: Marco, el vendedor del FR1-T0, ya no se puede disparar, como los demás vendedores con nombre del juego: no es un cíber.
 - Nuevo: Vex vende el Microchip de impresión 3D (pieza de pistola) del juego desde el contrato II (360): 1 lingote da 3 componentes de armas, con los módulos de impresión de metales y de control numérico. Antes solo lo vendía el armero retirado.
 - Cambiado: la Pieza de arma impresa pasa a ser la Pieza de arma de plástico, para no confundirla con los componentes de armas del juego. Sigue reparando solo armas de plástico impreso.
 - Cambiado: Manual del armero, Primeros días: un chip se amortiza en 1 a 5 semanas (decía «pocas noches»); nueva línea sobre los vendedores de armas y sus armas usadas un 20 % más baratas.
