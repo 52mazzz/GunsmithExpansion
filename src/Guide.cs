@@ -49,13 +49,16 @@ namespace GunsmithExpansion
         /// <summary>One section per page: header key, then blocks from top to bottom.</summary>
         private static readonly (string header, Block[] blocks)[] Pages =
         {
-            // first page: the first days (how to make money at the start)
+            // first pages: the first days and weeks (how to make money at the start); seven blocks do not fit one page
             ("guide_h5", new[]
             {
                 Icon(null, Guns.POCKET_PISTOL, "guide_5_viper"),
-                Text("guide_5_buyers"),
+                Icon(null, VexPhone.CARD_ID, "guide_5_buyers"),      // her card carries the line it quotes
                 Icon("Items/items_misc", "slip", "guide_5_orders"),   // made-to-order guns
                 Icon("Items/items_material", "gun_part", "guide_5_resell"),   // the game's gun sellers
+            }),
+            ("guide_h5b", new[]
+            {
                 Icon(null, GunMods.MATCH_TRIGGER, "guide_5_tinkerer"),
                 Icon("Items/items_tool", "hopper_in", "guide_5_hopper"),
                 Note(NOTE_GREEN, "guide_5_note"),
@@ -74,7 +77,7 @@ namespace GunsmithExpansion
                 Row(GREEN, "guide_2_permit", "guide_2_permit_v"),
                 Row(ORANGE, "guide_2_bm", "guide_2_bm_v"),
                 Icon("Items/items_misc", "permit_gun_1", "guide_2_showcase"),
-                Note(NOTE_GREEN, "guide_2_note_buyers"),
+                Note(NOTE_GREEN, "guide_2_note_buyers_papers"),
                 Note(NOTE_RED, "guide_2_note_risk"),
             }),
             ("guide_h3", new[]
@@ -96,9 +99,9 @@ namespace GunsmithExpansion
             }),
             ("guide_h7", new[]
             {
-                Icon(null, VexPhone.CARD_ID, "guide_7_card"),
+                Icon(null, VexPhone.CARD_ID, "guide_7_card_supply"),
                 Icon(null, VexCats.CatId(2), "guide_7_buyer"),
-                Icon("Items/items_material", "metal_ingot", "guide_7_courier"),
+                Icon("Items/items_material", "metal_ingot", "guide_7_courier_supply"),
                 Note(NOTE_RED, "guide_7_events"),
                 Note(NOTE_GREEN, "guide_7_discount"),
             }),
@@ -117,6 +120,111 @@ namespace GunsmithExpansion
                 Icon(null, ChipPouch.ID, "guide_9_pouch"),
                 Icon(null, Autoloader.KIT_ID, "guide_9_kit"),
             }),
+            // special-round presses (AmmoChips.cs): a page of their own, the printer page is full
+            ("guide_ammochips_h", new[]
+            {
+                Icon(null, Workshop.PRESS_CHIP_SPRITE, "guide_ammochips_presses"),
+                Note(NOTE_RED, "guide_ammochips_rounds"),
+            }),
+            // charge mold, raw charges and the two explosive chips (Explosives.cs)
+            ("guide_explo_h", new[]
+            {
+                Icon(null, Explosives.MOLD, "guide_explo_mold"),
+                Icon(null, Explosives.CHARGE, "guide_explo_charge"),
+                Icon("Items/itematlas", Explosives.C4, "guide_explo_c4"),
+                Note(NOTE_RED, "guide_explo_orders"),
+            }),
+            // underbarrel shotgun (GunMods.cs), impulse weapons and underbarrel taser (Impulse.cs)
+            ("guide_gear_h", new[]
+            {
+                Icon(null, GunMods.MASTERKEY, "guide_gear_masterkey"),
+                Icon(null, Impulse.PROD, "guide_gear_impulse"),
+                Icon(null, GunMods.TASER_MODULE, "guide_gear_taser"),
+                Note(NOTE_GREEN, "guide_gear_melee"),
+            }),
+            ("guide_rare_h", new[]
+            {
+                Icon("Items/items_material", "metal_ingot", "guide_rare_ore"),
+                Icon("Items/items_material", "electronic1", "guide_rare_elec"),
+                Row(TIER3, "guide_rare_guns", "guide_rare_guns_v"),
+                Text("guide_rare_sources"),
+                Text("guide_rare_chips"),
+                Note(NOTE_RED, "guide_rare_parcel"),
+            }),
+            // chemical rounds (ChemAmmo.cs); game sprites until the capsule has its own
+            ("guide_chem_h", new[]
+            {
+                Icon("Items/items_medical", "med_bottle_red", "guide_chem_capsule"),
+                Text("guide_chem_mixes"),
+                Icon("Items/items_sec", "heavy_pistol_ammo", "guide_chem_rounds"),
+                Note(NOTE_RED, "guide_chem_rules"),
+            }),
+            // starch filament (ChemFilament.cs)
+            ("guide_fil_h", new[]
+            {
+                Icon("Items/items_hydroponic_plant", "nutrifruit", "guide_fil_blend"),
+                Icon("Items/items_tool2", "evaporator", "guide_fil_dry"),
+                Icon(null, ChemFilament.DIE, "guide_fil_die"),
+                Note(NOTE_GREEN, "guide_fil_note"),
+            }),
+            // chips for the game's attachments and guns (VanillaChips.cs)
+            ("guide_vchips_h", new[]
+            {
+                Icon("Items/items_tool", "printer_chip4", "guide_vchips_mods"),
+                Icon("Items/items_tool", "printer_chip_pistol", "guide_vchips_guns"),
+                Note(NOTE_GREEN, "guide_vchips_note"),
+            }),
+            // cheap worn-out copies of early chips (LimitedChip.cs)
+            ("guide_limited_h", new[]
+            {
+                Icon(null, LimitedChip.BAG_SPRITE, "guide_limited_copies"),
+                Icon(null, LimitedChip.CHIP_SPRITE, "guide_limited_bag"),
+                Note(NOTE_RED, "guide_limited_note"),
+            }),
+            // Vex's shooting range (Range.cs, RangeGame.cs)
+            ("guide_range_h", new[]
+            {
+                Icon(null, Guns.CARBINE, "guide_range_test"),
+                Icon("Items/items_sec", "heavy_pistol_ammo", "guide_range_game"),
+                Note(NOTE_GREEN, "guide_range_mark"),
+            }),
+            // faction gun lots (FactionArms.cs)
+            ("guide_arms_h", new[]
+            {
+                Icon(null, Guns.SERVICE_10, "guide_arms_lots"),
+                Icon("Items/itematlas", "energy_credit", "guide_arms_pay"),
+                Icon("Items/items_misc", "slip", "guide_arms_end"),
+                Note(NOTE_RED, "guide_arms_note"),
+            }),
+            // FR1-ES (Fries.cs, FriesTrouble.cs): what it does in the store, not its story
+            ("guide_fries_h", new[]
+            {
+                Icon(null, Guns.FRIES, "guide_fries_case"),
+                Note(NOTE_RED, "guide_fries_screw"),
+                Note(NOTE_GREEN, "guide_fries_muffle"),
+            }),
+            // Samm's weapons (SammWeapons.cs)
+            ("guide_samm_h", new[]
+            {
+                Icon(null, SammWeapons.PIPE, "guide_samm_pipe"),
+                Icon(null, SammWeapons.EDGE, "guide_samm_edge"),
+                Note(NOTE_GREEN, "guide_samm_request"),
+            }),
+            // cosmetic finishes and their challenges (Finish.cs)
+            ("guide_finish_h", new[]
+            {
+                Icon(null, Guns.MALORIAN, "guide_finish_menu"),
+                Icon(null, Guns.STAMPEDE, "guide_finish_camos"),
+                Note(NOTE_GREEN, "guide_finish_mastery"),
+                Note(NOTE_RED, "guide_finish_refused"),
+            }),
+            // the Patron (Patron.cs), his gallery and auction house (PatronAuction.cs)
+            ("guide_patron_h", new[]
+            {
+                Icon("Items/items_misc", "slip", "guide_patron_list"),
+                Text("guide_patron_circles"),
+                Note(NOTE_GREEN, "guide_patron_gallery"),
+            }),
         };
 
         /// <summary>Last page while ProbablyNuclear is enabled: its gear and what this mod does with it.</summary>
@@ -126,6 +234,7 @@ namespace GunsmithExpansion
                 OtherModIcon(ProbablyNuclear.MOD_ID, ProbablyNuclear.C20R, "guide_6_c20r"),
                 OtherModIcon(ProbablyNuclear.MOD_ID, ProbablyNuclear.CYBERSUN_PEN, "guide_6_pen"),
                 Icon(null, Bench.ID, "guide_6_bench"),
+                Icon(null, Workshop.PRESS_CASELESS, "guide_6_press"),
                 Note(NOTE_RED, "guide_6_note"),
             });
 
@@ -160,7 +269,11 @@ namespace GunsmithExpansion
             public bool row;
             public Func<float> measure;
             public Action<float> apply;
+            public readonly List<(TextMeshProUGUI text, float size)> texts = new List<(TextMeshProUGUI, float)>();
         }
+
+        private const float SHRINK_MIN = 15f;   // smallest text a full page may fall back to
+        private static readonly HashSet<string> overflowLogged = new HashSet<string>();
 
         private static readonly List<List<Laid>> laid = new List<List<Laid>>();
 
@@ -221,7 +334,7 @@ namespace GunsmithExpansion
 
         /// <summary>Applies the selected language's font, as TMPLocalizer.OnLocaleChanged does. The template's localizers are
         /// disabled (they would restore the ingot texts) and take the font swap with them; without this CJK texts show no glyphs.</summary>
-        private static void ApplyFont(TextMeshProUGUI text)
+        internal static void ApplyFont(TextMeshProUGUI text)
         {
             TMPLocalizer localizer = text.GetComponentInParent<TMPLocalizer>(true);
             var locale = UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale;
@@ -251,23 +364,43 @@ namespace GunsmithExpansion
         }
 
         /// <summary>Sizes each page's blocks for the current texts and spreads them to BOTTOM; table rows stay
-        /// together (ROW_GAP).</summary>
+        /// together (ROW_GAP). A page too full at GAP_MIN gets smaller text (down to SHRINK_MIN) instead of running
+        /// into the rules and the page number; one still too full is logged.</summary>
         private static void Relayout()
         {
-            foreach (List<Laid> blocks in laid)
+            for (int p = 0; p < laid.Count; p++)
             {
+                List<Laid> blocks = laid[p];
                 var heights = new float[blocks.Count];
                 float total = 0f;
                 int gaps = 0;
-                for (int i = 0; i < blocks.Count; i++)
+                for (float shrink = 0f; ; shrink += 1f)
                 {
-                    heights[i] = blocks[i].measure();
-                    blocks[i].apply(heights[i]);
-                    total += heights[i];
-                    if (i == 0) continue;
-                    if (blocks[i].row && blocks[i - 1].row) total += ROW_GAP;
-                    else gaps++;
+                    foreach (Laid b in blocks)
+                        foreach (var (text, size) in b.texts)
+                            if (text != null) text.fontSize = size - shrink;
+                    total = 0f;
+                    gaps = 0;
+                    for (int i = 0; i < blocks.Count; i++)
+                    {
+                        heights[i] = blocks[i].measure();
+                        total += heights[i];
+                        if (i == 0) continue;
+                        if (blocks[i].row && blocks[i - 1].row) total += ROW_GAP;
+                        else gaps++;
+                    }
+                    float over = total + gaps * GAP_MIN - (BOTTOM - TOP);
+                    if (over <= 0f) break;
+                    if (BODY - shrink <= SHRINK_MIN)
+                    {
+                        var locale = UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale;
+                        string key = (locale != null ? locale.Identifier.Code : "-") + "/" + (p + 1);
+                        if (overflowLogged.Add(key))
+                            Gsx.Log.Warning("Gunsmith's Manual: page " + (p + 1) + " overflows by " + Mathf.CeilToInt(over) + " in " + key.Split('/')[0] + ".");
+                        break;
+                    }
                 }
+                for (int i = 0; i < blocks.Count; i++) blocks[i].apply(heights[i]);
                 float gap = gaps > 0 ? Mathf.Clamp((BOTTOM - TOP - total) / gaps, GAP_MIN, GAP_MAX) : 0f;
                 float y = TOP;
                 for (int i = 0; i < blocks.Count; i++)
@@ -395,6 +528,7 @@ namespace GunsmithExpansion
                 case Kind.Text:
                 {
                     TextMeshProUGUI t = Label(root, style, block.key, 0f, 0f, width, 10f, BODY, CREAM, TextAlignmentOptions.TopLeft);
+                    l.texts.Add((t, BODY));
                     l.measure = () => Preferred(t, width);
                     l.apply = h => t.rectTransform.sizeDelta = new Vector2(width, h);
                     break;
@@ -404,6 +538,7 @@ namespace GunsmithExpansion
                     RectTransform icon = IconImage(root, block);
                     float tx = ICON + 14f, tw = width - tx;
                     TextMeshProUGUI t = Label(root, style, block.key, tx, 0f, tw, ICON, BODY, CREAM, TextAlignmentOptions.MidlineLeft);
+                    l.texts.Add((t, BODY));
                     l.measure = () => Mathf.Max(ICON, Preferred(t, tw));
                     l.apply = h =>
                     {
@@ -432,6 +567,7 @@ namespace GunsmithExpansion
                 {
                     Image panel = Panel(root, block.color, 0f, 0f, width, BOX, chamfer: true);
                     TextMeshProUGUI t = Label(root, style, block.key, 14f, 0f, width - 28f, BOX, BOLD, CREAM, TextAlignmentOptions.Center, bold: true);
+                    l.texts.Add((t, BOLD));
                     l.measure = () => Mathf.Max(BOX, Preferred(t, width - 28f) + 22f);
                     l.apply = h =>
                     {
@@ -825,7 +961,7 @@ namespace GunsmithExpansion
                         (byte)(px[i].b + (cream.b - px[i].b) * 0.55f), px[i].a);
                 }
                 tex.SetPixels32(px);
-                tex.Apply(false, true);
+                tex.Apply(false, false); // kept readable: the game's buttons use alphaHitTestMinimumThreshold
                 Vector2 pivot = new Vector2(s.pivot.x / s.rect.width, s.pivot.y / s.rect.height);
                 result = Sprite.Create(tex, new Rect(0, 0, w, h), pivot, s.pixelsPerUnit, 0, SpriteMeshType.FullRect, s.border);
                 result.name = s.name + "_light";

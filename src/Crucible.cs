@@ -6,8 +6,8 @@ namespace GunsmithExpansion
     {
         public const string ID = "gsx_crucible";
         /// <summary>Between the Aurora (900) and the Malorian (1600); Odin's melee budget climbs to 1500
-        /// (StoreClientListWanted.CreateWanted4Normal). Crate alone at 5%: keeps the crate's contents under its resale floor.</summary>
-        public const long VALUE = 1100;
+        /// (StoreClientListWanted.CreateWanted4Normal). A collector's crate rolls it alone.</summary>
+        public const long VALUE = 1500;
         public const int CHANCE = 5;
 
         public static void RegisterItems(ModItemDirectory dir)

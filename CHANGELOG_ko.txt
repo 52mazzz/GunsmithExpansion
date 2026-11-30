@@ -1,3 +1,78 @@
+3.0.0
+
+신규
+후원자
+* 가게를 사들이면 상층 지구의 수집가 '후원자'가 찾아온다. 수집 네 단계를 마치면 평판, 수집가 상자, 상층 지구의 단골 구매자를 얻는다.
+Vex의 사격장
+* Vex의 사격장(Wild 네트워크, 계약 II 이후): 자기 총을 사격장에서 시험하면 총 가치를 높이는 각인을 받는다.
+총기와 장비
+* 완벽한 순도의 금속 주괴로 출력하는 고급 총: Lancet, Stampede, Bastion(Vex, 계약 III). 전용 부착물 2종.
+* Vex의 칩으로 인쇄하는 임펄스 무기 3종: 즉석 스턴 프로드, 쇼크 배턴, 펄스 피스톨, 그리고 업그레이드용 부품 2개.
+* 언더배럴 테이저와 12게이지 언더배럴 샷건. 25mm 언더배럴 유탄발사기는 Lancet에 장착할 수 있다.
+* 새 무기 2종: Pipe Gun(수제 .22)과 혁명군이 원하는 카타나 Liberation Edge. 스프라이트: Samm (https://discord.com/users/1576372081350934740).
+마감
+* 모든 무기에 외형 전용 마감: 우클릭 후 Configure. 모델을 팔면 그 마감이 열린다.
+탄약과 폭발물
+* 특수탄 프레스: 게임의 비살상탄과 철갑탄, 그리고 10mm Ammunition (Subsonic)과 12 Gauge Ammunition (Flechette).
+* 화학 탄약: 혼합액을 탄약에 넣어 독이나 소이 같은 특성을 얻는다.
+* 인쇄용 필라멘트와 폭발물(Improvised Charge, Plastic Explosive). 계약 III부터 폭발물 구매자가 온다.
+칩과 인쇄
+* 칩이 없던 게임의 부착물과 프레임용 칩.
+* 초반 칩 3종의 한정 사본을 반값에(계약 II까지).
+* Lethal Conversion Kit 칩.
+* 더 좋은 인쇄가 더 좋은 총을 만든다: "Print quality"가 가치를 더한다.
+* 칩의 툴팁에 인쇄되는 물건이 보인다.
+* Chip Pouch와 Supply Kit을 다른 모드의 3D 프린터에서도 쓸 수 있다.
+손님과 주문
+* 10일차부터 PC에 세력용 총기 대량 의뢰: 혁명군, 보안, 암시장.
+* 감정사 등급이 마스터가 되면 골동 리볼버를 감정한다.
+* 비살상 총을 위한 훈련 주문.
+* 모드 메뉴에 Gun Tinkerer가 오는 빈도 설정.
+FR1-ES
+* FR1-ES가 말하고, 변장한 Aug와 수배자를 큰 소리로 알리며, 선택이 있는 짧은 이야기가 있다.
+Vex
+* Vex Contract I과 III은 네온 사인을 준다. Weapon Permit I·III과 같다.
+ProbablyNuclear
+* ProbablyNuclear를 함께 쓰면: C20-R의 부착물, .22 케이스리스 탄 프레스 칩, Syndicate Armory Crate, 매뉴얼 페이지.
+Gunsmith's Manual
+* 위의 모든 것에 대한 새 페이지.
+
+변경
+일반
+* 모드 이름이 Vanilla Overhaul - Gunsmith로 바뀌었다. 세이브, 설정, 창작마당 항목은 그대로다.
+* Vex의 중국어 대사를 다시 썼다.
+총기
+* 레드브라이어 암스가 이제 Gunsmith 무기 5종을 만든다.
+* Viper .22가 데린저가 되고 수치가 낮아진다.
+* 게임의 총에 더 가까운 새 그림: Viper .22, Sentinel 10, Warden-10, Longsight, Aurora, Pile Driver, Malorian Arms 3516, 인쇄 프레임. 세이브에 있는 총은 불러올 때 새 크기가 된다.
+* Longsight는 장착한 탄창이 보이고 레일용 조준기를 달 수 있다.
+부착물
+* 부착물과 가격을 재조정했다.
+* Viper .22는 총구에 아무것도 달 수 없고, 10mm 구경 키트는 반동 제어를 최대 40으로 제한한다.
+3D 인쇄와 기계
+* 이 모드의 부품 칩은 게임의 칩처럼 2개를 인쇄한다.
+* .45 AFP 재장전 프레스는 3발을 만들고, Serial Reloading 모듈 하나마다 인쇄 한 번에 상자 하나가 추가된다.
+* Refurbishing Bench가 주괴를 순도에 따라 센다.
+주문과 손님
+* 총기 주문은 총의 가치보다 적게 지불하지 않는다.
+* 주머니 총 주문은 Vex Contract II나 Weapon Permit II에서 온다.
+* Gun Tinkerer는 진열장에 부착물이 있을 때만 온다.
+* Vex의 구매자는 무기 허가증을 가진 뒤에도 계속 오지만 덜 온다.
+Vex
+* Vex는 자리가 날 때까지 넘친 구매품을 보관한다. 전투용 마체테 칩. 독일어.
+* Retired Gunsmith를 해금하거나 첫 총기 주문을 수락하면 Vex가 더 일찍 온다.
+게임 시작
+* Clandestine Gunsmith는 Viper 칩 대신 Warden-10 칩과 Warden-10으로 시작한다(새 게임).
+* Protection Racket과 Generous Supplier를 재조정했다.
+
+버그 수정
+* 저장 파일 불러오기 실패로 상점 인벤토리가 비어 보일 수 있던 문제를 수정했다.
+* Serial CNC Module과 Serial Reloading Module이 다시 4칸을 차지하고 다른 모드의 프린터와 강화에서도 작동한다.
+* Gunsmith Storage Bay가 Plastic Gun Part를 받는다.
+* Generous Supplier의 상자와 Protection Racket의 지불이 이제 저장된다.
+* 많은 총에서 부착물 위치와 틈을 수정했다.
+* Gunsmith's Manual이 더 이상 Player.log를 오류로 채우지 않고, First Days 페이지가 페이지에 맞는다.
+
 2.1.1 (2026-11-15)
 - 변경: 중국어 텍스트를 다시 다듬었다. Vex의 대사, 아이템 설명 문구, Gunsmith's Manual이 더 자연스러워졌고 용어를 통일했다.
 - 변경: Extended 10mm Magazine 칩은 이제 3D Printing Filament 2개와 Scrap Metal 1개로, Metal Printer Module 없이 어느 프린터에서나 인쇄합니다(이전: Scrap Metal 3개). 이미 가진 칩은 세이브를 불러올 때 갱신됩니다.

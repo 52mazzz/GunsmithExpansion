@@ -32,6 +32,21 @@ namespace GunsmithExpansion
         private const string KEY_BUYER_DAY = "phone_buyer_day";
         private const string KEY_BUYER_TIER = "phone_buyer_tier";
         private const string KEY_COURIER_DAY = "phone_courier_day";
+        // Each service has its own wait, so the courier no longer blocks a buyer (and the reverse). Saved as the first free day.
+        public const int COURIER_COOLDOWN_DAYS = 2;
+        private const string KEY_BUYER_READY = "phone_buyer_ready";
+        private const string KEY_COURIER_READY = "phone_courier_ready";
+        private const string KEY_COURIER_LEFT = "phone_courier_left";   // lots still to come after the next visit (big order)
+
+        private static int Wait(string key) => Math.Max(0, ModHelper.GetModDataInt(Gsx.MOD_ID, key, -1) - StoreStation.GetDayCounter());
+
+        private static void Busy(string key, int days) => ModHelper.SetModDataInt(Gsx.MOD_ID, key, StoreStation.GetDayCounter() + days);
+
+        internal static void DevClearWaits()
+        {
+            ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_BUYER_READY, -1);
+            ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_COURIER_READY, -1);
+        }
 
         public static void Register()
         {
@@ -131,6 +146,13 @@ namespace GunsmithExpansion
             menu.SetText(Name, Gsx.L("vex_phone_what"));
 
             Dialogue buyer = new Dialogue();
+            int buyerWait = Wait(KEY_BUYER_READY);
+            if (buyerWait > 0)
+            {
+                buyer.SetText(PLAYER, Gsx.L("vex_phone_choice_buyer_busy", buyerWait));
+                menu.AddChoice(DirectoryMaster.Item("$"), "", "", buyer, null, () => false);
+            }
+            else
             // From tier 2 the player picks the tier (a permit-covered buyer leaves no evidence, one of Vex's does).
             if (tier >= 2)
             {
@@ -161,13 +183,26 @@ namespace GunsmithExpansion
             }
 
             Dialogue courier = new Dialogue();
-            courier.SetText(PLAYER, Gsx.L("vex_phone_choice_courier"));
-            menu.AddChoice(DirectoryMaster.Item("$"), "", "", courier, delegate
+            // A visit still to come counts as busy: a new order would overwrite the second lot of a big one.
+            int courierWait = Math.Max(Wait(KEY_COURIER_READY), ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_COURIER_DAY, -1) >= 0 ? 1 : 0);
+            courier.SetText(PLAYER, courierWait > 0 ? Gsx.L("vex_phone_choice_courier_busy", courierWait) : Gsx.L("vex_phone_choice_courier"));
+            // One lot, or two on two days: twice the lot at once would not fit on the front counter (what does not fit is destroyed).
+            Dialogue size = courier.NextDialogue();
+            size.SetText(Name, Gsx.L("vex_phone_courier_size"));
+            for (int n = 1; n <= 2; n++)
             {
-                Plan(KEY_COURIER_DAY, null, 0);
-                vex.UseService();
-                courier.NextDialogue().SetText(Name, Gsx.L("vex_phone_courier_ok")).SetEndAction(EndCall);
-            });
+                int lots = n;
+                Dialogue pick = new Dialogue();
+                pick.SetText(PLAYER, Gsx.L("vex_phone_choice_lots_" + lots));
+                size.AddChoice(DirectoryMaster.Item("$"), "", "", pick, delegate
+                {
+                    Plan(KEY_COURIER_DAY, null, 0);
+                    ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_COURIER_LEFT, lots - 1);
+                    Busy(KEY_COURIER_READY, lots + COURIER_COOLDOWN_DAYS - 1);
+                    pick.NextDialogue().SetText(Name, Gsx.L(lots > 1 ? "vex_phone_courier_ok_2" : "vex_phone_courier_ok")).SetEndAction(EndCall);
+                });
+            }
+            menu.AddChoice(DirectoryMaster.Item("$"), "", "", courier, null, () => courierWait == 0);
 
             Dialogue bye = new Dialogue();
             bye.SetText(PLAYER, LocHelper.GetLocalizedDialoguePhone("end_call"));
@@ -185,7 +220,7 @@ namespace GunsmithExpansion
         {
             PlayerStore.Instance.ModCash(-Fee(tier));
             Plan(KEY_BUYER_DAY, KEY_BUYER_TIER, tier);
-            vex.UseService();
+            Busy(KEY_BUYER_READY, COOLDOWN_DAYS);
         }
 
         private static void Plan(string dayKey, string tierKey, int tier)
@@ -215,6 +250,12 @@ namespace GunsmithExpansion
             }
             if (Due(KEY_COURIER_DAY))
             {
+                int left = ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_COURIER_LEFT, 0);
+                if (left > 0)
+                {
+                    ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_COURIER_LEFT, left - 1);
+                    Plan(KEY_COURIER_DAY, null, 0);
+                }
                 manager.AddClient(CreateCourier());
                 Gsx.Log.Log("Phone order: Vex's courier arrives today.");
             }

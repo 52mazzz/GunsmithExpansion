@@ -9,6 +9,7 @@ namespace GunsmithExpansion
         public const string AMMO_10_STEEL = "gsx_ammo_10_steel";
         public const string AMMO_45 = "gsx_ammo_45";
         public const string AMMO_12 = "gsx_ammo_12";
+        public const string AMMO_220 = "gsx_ammo_220";   // ProbablyNuclear's caseless caliber; ours, so a save keeps it without that mod
 
         public static void RegisterItems(ModItemDirectory dir)
         {
@@ -17,6 +18,7 @@ namespace GunsmithExpansion
             dir.Add(AMMO_10_STEEL, () => Make(AMMO_10_STEEL, 34, 10, "ARMOR_PIERCING_AMMO", 2));
             dir.Add(AMMO_45, () => Make(AMMO_45, 36, 45, "NORMAL_AMMO", 1));
             dir.Add(AMMO_12, () => Make(AMMO_12, 40, 12, "NORMAL_AMMO", 1));
+            dir.Add(AMMO_220, () => Make(AMMO_220, 20, 220, "NORMAL_AMMO", 2));
         }
 
         private static GameItem Make(string id, long value, int caliber, string ammoType, int contraband)

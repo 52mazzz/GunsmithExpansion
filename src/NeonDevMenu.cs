@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
+using Button = GunsmithExpansion.DevWindow.Button;
 
 namespace GunsmithExpansion
 {
@@ -22,9 +22,7 @@ namespace GunsmithExpansion
     {
         public const string NEON_ID = "water_seller_english_collection";
         private const string WINDOW = "gsx_neon_dev_panel";
-        private const string GAME_PANEL = "debug_panel";
         private const string ROOM = "neon_room_";
-        private const float COL = 190f;   // the game's debug panel sizes (CustomUIDebugPanel)
 
         // Neon's fit card for the bench exists only when Neon sees Gunsmith enabled. Bay 1 is index 0.
         private const string BENCH_FIT_CARD = ROOM + "fit_0_gunsmith_" + Bench.ID;
@@ -46,13 +44,6 @@ namespace GunsmithExpansion
         private const string DAHLIA = "neon_wanted_dahlia_vey";
         private static int nextCrew;
 
-        private struct Button
-        {
-            public string name, tip;
-            public Action action;
-            public bool tall;
-        }
-
         public static void Register()
         {
             if (!ModLoader.IsModEnabled(NEON_ID)) return;
@@ -61,8 +52,7 @@ namespace GunsmithExpansion
 
         public static void Unregister()
         {
-            CustomUIWindow window = CustomUIManager.Instance?.GetWindow(WINDOW);
-            if (window != null && window.IsAlive) window.Close();
+            DevWindow.Close(WINDOW);
         }
 
         private static List<(string title, Button[] buttons)> Columns() => new List<(string, Button[])>
@@ -121,67 +111,9 @@ namespace GunsmithExpansion
             }),
         };
 
-        private static Button B(string name, Action action, string tip = null, bool tall = false) =>
-            new Button { name = name, action = action, tip = tip, tall = tall };
+        private static Button B(string name, Action action, string tip = null, bool tall = false) => DevWindow.B(name, action, tip, tall);
 
-        // ---- the window (built like the game's own sub-panels, CustomUIDebugPanel) ----------
-
-        private static void Open()
-        {
-            CustomUIManager ui = CustomUIManager.Instance;
-            if (ui == null) return;
-            ui.GetWindow(GAME_PANEL)?.Hide();
-            CustomUIWindow old = ui.GetWindow(WINDOW);
-            if (old != null && old.IsAlive) { old.Show(); return; }
-
-            var columns = Columns();
-            CustomUIBuilder b = ui.CreateWindow(WINDOW, "Neon Undertow (Gunsmith dev)", "rear")
-                .SetSize(columns.Count * COL + (columns.Count - 1) * 4f + 16f, 552f)
-                .SetDraggable(true)
-                .SetCloseOnEscape();
-            b.BeginRow();
-            foreach (var column in columns)
-            {
-                b.BeginColumn();
-                b.AddLabel("<b>" + column.title + "</b>");
-                b.Last?.SetPreferredSize(COL, 20f);
-                if (b.Last?.text != null) b.Last.text.alignment = TextAlignmentOptions.Center;
-                b.BeginScroll(480f);
-                CustomUIDebugPanel.ConfigureColumnScroll(b.CurrentContainer, COL, 2f);
-                foreach (Button button in column.buttons)
-                {
-                    Button captured = button;
-                    b.AddButton(button.name, () => Run(captured));
-                    Style(b.Last, button.tall);
-                    if (button.tip != null) b.WithTooltip(button.tip);
-                }
-                b.End();
-                b.End();
-            }
-            b.End();
-            b.Center();
-            CustomUIWindow window = b.Show();
-            CustomUIDebugPanel.SetBackgroundAlpha(window, 0.8f);
-            CustomUIDebugPanel.ForwardDragsToWindow(window);
-        }
-
-        private static void Style(CustomUIElement element, bool tall)
-        {
-            if (element == null) return;
-            element.SetPreferredSize(COL, tall ? 60f : 30f);
-            if (element.text == null) return;
-            element.text.alignment = TextAlignmentOptions.Center;
-            element.text.enableWordWrapping = tall;
-            element.text.fontSizeMax = element.text.fontSize;
-            element.text.fontSizeMin = 9f;
-            element.text.enableAutoSizing = true;
-        }
-
-        private static void Run(Button button)
-        {
-            try { button.action(); }
-            catch (Exception e) { Gsx.Log.Warning("[dev] Neon panel, " + button.name + ": " + e); }
-        }
+        private static void Open() => DevWindow.Open(WINDOW, "Neon Undertow (Gunsmith dev)", Columns);
 
         // Neon's tests live in the game's Modding panel and cannot be called directly, so this opens that panel.
         private static void OpenModdingPanel()
@@ -190,15 +122,7 @@ namespace GunsmithExpansion
             CustomUIDebugPanel.OpenModdingPanel();
         }
 
-        private static void BackToGamePanel()
-        {
-            CustomUIManager ui = CustomUIManager.Instance;
-            if (ui == null) return;
-            ui.GetWindow(WINDOW)?.Hide();
-            CustomUIWindow panel = ui.GetWindow(GAME_PANEL);
-            if (panel != null && panel.IsAlive) panel.Show();
-            else CustomUIDebugPanel.Open();
-        }
+        private static void BackToGamePanel() => DevWindow.BackToGamePanel(WINDOW);
 
         // ---- state ------------------------------------------------------------------------
 

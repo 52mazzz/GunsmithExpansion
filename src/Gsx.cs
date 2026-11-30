@@ -22,6 +22,10 @@ namespace GunsmithExpansion
 
         public static Func<string> Localized(string key) => () => L(key);
 
+        /// <summary>"Metal Ingot x1": the game's item name and count, as its chip tooltips write them (no plural to get wrong).</summary>
+        public static string Mat(string id, int count) =>
+            LocHelper.GetLocalizedOrDefault("Item", "item_" + id + "_name", id) + " x" + count;
+
         public static string Sprite(string key) => MOD_ID + ":" + key;
 
         /// <summary>A sprite some mod loaded (Sprites/, Paper/): a game sprite found by name may be another mod's.</summary>
@@ -35,11 +39,6 @@ namespace GunsmithExpansion
             }
             return false;
         }
-
-        /// <summary>For a game factory the mod wraps (printer, game attachments). The game names an item's mod from its
-        /// factory's assembly (ModSourceHelper.GetItemModName), so a lambda would mark the game's item as modded.
-        /// Bound to Func.Invoke, the delegate stays in the system assembly.</summary>
-        public static Func<GameItem> GameFactory(Func<GameItem> inner) => new Func<GameItem>(inner.Invoke);
 
         public static GameItem Make(string id) => DirectoryMaster.Item(id);
 

@@ -3,14 +3,14 @@ using UnityEngine;
 namespace GunsmithExpansion
 {
     /// <summary>Vex visits the store once, like Dr. Jackson's introduction: she presents herself and her night armory, which
-    /// shows on the transit screen only after that visit. She is queued from day INTRO_DAY with the day's customers until
-    /// the visit happens; a player who signed a contract in the network skips it, and the Clandestine Gunsmith start gets
-    /// it on day 1, before her first buyer.</summary>
+    /// opens after her visit or a signed contract. The two Gunsmith starts have scripted timing. On other starts
+    /// she joins the day's customers once the player has taken up gun work.</summary>
     internal static class VexIntro
     {
-        public const int INTRO_DAY = 3;
+        public const int INTRO_DAY = 3;   // base-game Gunsmith start
         private const string KEY_INTRODUCED = "vex_introduced";
         private const string KEY_QUEUED_DAY = "vex_intro_queued_day";
+        private const string KEY_RETIRED_GUNSMITH_DAY = "vex_retired_gunsmith_day";
         public const string SPRITE_KEY = "gsx_vex";   // her customer portrait
         private const int LINES = 15;   // short bubbles, like Dr. Jackson's introduction
         private const int CARD_LINE = 14;   // "here's my card": the card lands on the counter as that line ends (like Joe Wild)
@@ -21,9 +21,24 @@ namespace GunsmithExpansion
         /// <summary>Vex knows the player (scenario, contract signed, old save): no store visit needed.</summary>
         public static void MarkIntroduced() => ModHelper.SetModDataBool(Gsx.MOD_ID, KEY_INTRODUCED, true);
 
-        public static void Register() => ModHook.OnGenerateCustomerNormal += OnGenerateCustomers;
+        public static void Register()
+        {
+            ModHook.OnNetworkUpgradeUnlocked += OnUpgradeUnlocked;
+            ModHook.OnGenerateCustomerNormal += OnGenerateCustomers;
+        }
 
-        public static void Unregister() => ModHook.OnGenerateCustomerNormal -= OnGenerateCustomers;
+        public static void Unregister()
+        {
+            ModHook.OnNetworkUpgradeUnlocked -= OnUpgradeUnlocked;
+            ModHook.OnGenerateCustomerNormal -= OnGenerateCustomers;
+        }
+
+        private static void OnUpgradeUnlocked(string id)
+        {
+            // Customers are generated at shutter opening, which can be after a morning purchase.
+            if (id == "RETIRED_GUNSMITH")
+                ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_RETIRED_GUNSMITH_DAY, StoreStation.GetDayCounter());
+        }
 
         private const string KEY_VISITED = "vex_visited";
 
@@ -34,12 +49,20 @@ namespace GunsmithExpansion
             // or the next day for a run already under way.
             bool scenario = ModHelper.IsStartingScenario(Perks.SCENARIO);
             if (scenario ? ModHelper.GetModDataBool(Gsx.MOD_ID, KEY_VISITED, false) : Introduced) return;
-            if (!scenario && day < INTRO_DAY) return;
+            if (!scenario && !ReadyForVisit(day)) return;
             if (ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_QUEUED_DAY, -1) == day) return;   // once a day
             ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_QUEUED_DAY, day);
             if (scenario) manager.AddNextClient(CreateIntro());   // before her first buyer
             else manager.AddClient(CreateIntro());
             Gsx.Log.Log("Vex comes by the store today (day " + day + ").");
+        }
+
+        private static bool ReadyForVisit(int day)
+        {
+            if (PlayerStore.Instance.IsGunsmithStart()) return day >= INTRO_DAY;
+            if (Commission.HasAcceptedOrder) return true;
+            return Progression.OrderPoints > 0 || (NetworkUpgrade.IsRetiredGunsmithUnlocked()
+                && day > ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_RETIRED_GUNSMITH_DAY, -1));
         }
 
         private static StoreClient CreateIntro()

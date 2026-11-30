@@ -3,9 +3,7 @@ using System.Collections.Generic;
 
 namespace GunsmithExpansion
 {
-    /// <summary>The game's reserved attachments (private ALLOW_GUN_* lists, GunModHelper.AllowOnlyWeapon) also fit the
-    /// mod's guns built the same way. Each list is closed over by the item's mayInventoryAddItemFunc, so the public
-    /// GunModDirectory.factoryDictionary entries are wrapped to accept our guns too: no Harmony patch, no new slot.</summary>
+    /// <summary>Extends the fit rules of reserved game attachments on the finished item.</summary>
     internal static class ReservedMods
     {
         private static readonly string[] PISTOLS = { Guns.SERVICE_10, Guns.MALORIAN, Guns.FRIES, Guns.FIVE_SEVEN };   // semi-auto pistols
@@ -14,16 +12,24 @@ namespace GunsmithExpansion
         private static readonly string[] FIVE_SEVEN = { Guns.FIVE_SEVEN };                            // .22
         private static readonly string[] BARREL = { Guns.CARBINE, Guns.COMPACT_SMG };                 // the Hornet's muzzle too
 
+        private static readonly string[] RARE_STOCK = { Guns.LANCET, Guns.STAMPEDE };
+        private static readonly string[] BIPOD = { Guns.CARBINE, Guns.LANCET };                     // rifles
+        private static readonly string[] GL = { Guns.LANCET };
+        private static readonly string[] GRIP = Array.FindAll(Guns.GRIP_GUNS, g => g.StartsWith("gsx_", StringComparison.Ordinal));
+
         /// <summary>Game attachment id -> mod guns it fits, on top of the game's list.</summary>
         private static readonly Dictionary<string, string[]> EXTRA = new Dictionary<string, string[]>
         {
             { "pistol_switch", PISTOLS },        // ALLOW_GUN_PISTOL
             { "barrel", BARREL },                // ALLOW_GUN_BARREL
-            { "bipod", CARBINE },                // ALLOW_GUN_UNDERBARREL
-            { "grip", CARBINE },                 // ALLOW_GUN_GRIP (the mod's GRIP_GUNS)
+            { "bipod", BIPOD },                  // ALLOW_GUN_UNDERBARREL
+            { "grip", GRIP },                    // ALLOW_GUN_GRIP (the mod's GRIP_GUNS)
             { "mag_10mm_smg", CARBINE },         // ALLOW_GUN_SMG
             { "mag_10mm_smg_high", CARBINE },
             { "mag_10mm_smg_box", CARBINE },
+            { "stock", RARE_STOCK },             // ALLOW_GUN_STOCK (Guns.STOCK_GUNS gives them the slot)
+            { "short_stock", RARE_STOCK },
+            { "gl", GL },                        // ALLOW_GUN_UNDERBARREL
             { "mag_10mm", FRIES },               // ALLOW_GUN_10MM_PISTOL
             { "mag_10mm_high", FRIES },
             { "mag_10mm_ext", FRIES },
@@ -32,25 +38,21 @@ namespace GunsmithExpansion
             { "mag_22_ext", FIVE_SEVEN },
         };
 
-        private static object wrappedDict;   // the game makes one per directory instance (Directory.Awake)
-        private static readonly HashSet<string> wrappedKeys = new HashSet<string>();
-
         public static void Register()
         {
-            ModHook.OnGameLoadedInit += Apply;   // before a save's items are made
-            ModHook.OnNewGameStarted += OnNewGame;
             ModHook.OnGameLoadedLate += ReturnUnfit;
         }
 
         public static void Unregister()
         {
-            ModHook.OnGameLoadedInit -= Apply;
-            ModHook.OnNewGameStarted -= OnNewGame;
             ModHook.OnGameLoadedLate -= ReturnUnfit;
         }
 
         /// <summary>Attachments an older version allowed on guns they do not fit (see also UnfitSlide).</summary>
-        private static readonly (string mod, string gun)[] UNFIT = { ("gl", Guns.CARBINE) };
+        private static readonly (string mod, string gun)[] UNFIT =
+        {
+            ("gl", Guns.CARBINE),
+        };
 
         /// <summary>Mod guns a game attachment fits on top of the game's list (null if none).</summary>
         internal static string[] ExtraGuns(string mod) => mod != null && EXTRA.TryGetValue(mod, out string[] guns) ? guns : null;
@@ -62,6 +64,10 @@ namespace GunsmithExpansion
         private static bool UnfitUnderbarrel(GameItem item, string gun) =>
             gun != null && item.IsTag(GunModHelper.MOD_UNDER_RAIL_TAG) && Array.IndexOf(Guns.BUILT_IN_UNDERBARREL, gun) >= 0;
 
+        /// <summary>Anything on the muzzle of a gun that takes none (Guns.NO_MUZZLE).</summary>
+        private static bool UnfitMuzzle(GameItem item, string gun) =>
+            gun != null && item.IsTag(GunModHelper.MOD_BARREL_TAG) && Array.IndexOf(Guns.NO_MUZZLE, gun) >= 0;
+
         /// <summary>Polished slide on non-slide guns, the game's and ours only (other mods' guns keep theirs).</summary>
         private static bool UnfitSlide(string mod, string gun)
         {
@@ -70,6 +76,24 @@ namespace GunsmithExpansion
         }
 
         private static readonly string[] VANILLA_GUNS = { "printed_gun", "handmade_pistol", "heavy_handmade_pistol", "glock_receiver", "smg", "shotgun", "revolver", "stun_gun" };
+
+        private static int ReliabilityPriority(string id)
+        {
+            if (id == GunMods.ALLOY_LINER) return 3;
+            if (id == GunMods.REINFORCED_FRAME) return 2;
+            return id == "internal_springs" || id == "internal_springs_improved" ? 1 : 0;
+        }
+
+        private static bool UnfitReliabilityPart(GameItem item, GameItem gun)
+        {
+            int priority = ReliabilityPriority(item.identifier);
+            if (priority == 0 || gun == null || !gun.IsTag("ADV_GUN_TAG")) return false;
+            foreach (GameItem attached in gun.FindAllChildItems())
+            {
+                if (attached != null && ReliabilityPriority(attached.identifier) > priority) return true;
+            }
+            return false;
+        }
 
         /// <summary>Takes each unfit attachment off its gun into the store; with no room it stays and retries next load.</summary>
         private static void ReturnUnfit()
@@ -82,8 +106,10 @@ namespace GunsmithExpansion
                 foreach (GameItem item in store.GetAllOwnedItems())
                 {
                     if (item?.identifier == null || !(item.parentInventory is GameSlotInventory slot)) continue;
-                    string gun = slot.GetParentItem()?.identifier;
-                    if (IsUnfit(item.identifier, gun) || UnfitUnderbarrel(item, gun)) found.Add((item, slot));
+                    GameItem parent = slot.GetParentItem();
+                    string gun = parent?.identifier;
+                    if (IsUnfit(item.identifier, gun) || UnfitUnderbarrel(item, gun) || UnfitMuzzle(item, gun)
+                        || UnfitReliabilityPart(item, parent)) found.Add((item, slot));
                 }
                 foreach (var (item, slot) in found)
                 {
@@ -113,46 +139,17 @@ namespace GunsmithExpansion
             }
         }
 
-        private static void OnNewGame(string _) => Apply();
-
-        /// <summary>Wraps each factory once per directory instance (a new one starts with the game's). Keyed by instance,
-        /// not by "is it still mine", so another mod wrapping after us is not wrapped again at each load.</summary>
-        public static void Apply()
+        internal static void Fit(GameItem item)
         {
-            GunModDirectory dir = UnityEngine.Object.FindObjectOfType<GunModDirectory>();
-            if (dir?.factoryDictionary == null)
-            {
-                Gsx.Log.Log("Reserved attachments: GunModDirectory not found.");
-                return;
-            }
-            if (!ReferenceEquals(dir.factoryDictionary, wrappedDict))
-            {
-                wrappedDict = dir.factoryDictionary;
-                wrappedKeys.Clear();
-            }
-            int done = 0;
-            foreach (var kv in EXTRA)
-            {
-                if (wrappedKeys.Contains(kv.Key) || !dir.factoryDictionary.TryGetValue(kv.Key, out Func<GameItem> factory) || factory == null) continue;
-                string[] guns = kv.Value;
-                dir.factoryDictionary[kv.Key] = Gsx.GameFactory(() => Widen(factory(), guns));   // stays the game's item (tooltip, other mods)
-                wrappedKeys.Add(kv.Key);
-                done++;
-            }
-            if (done > 0) Gsx.Log.Log($"Reserved attachments: {done} game attachment(s) now fit the mod's guns.");
-        }
-
-        private static GameItem Widen(GameItem item, string[] guns)
-        {
-            if (item == null) return null;
+            string[] guns = ExtraGuns(item.identifier);
+            if (guns == null || item.mayInventoryAddItemFunc == null || item.IsTag(ModHelper.MOD_ID_TAG)) return;
             var accepts = item.mayInventoryAddItemFunc;
             item.mayInventoryAddItemFunc = (mod, inv) =>
             {
                 GameItem gun = inv?.GetParentItem();
                 if (gun != null && Array.IndexOf(guns, gun.identifier) >= 0 && GunModHelper.MayModGun(gun)) return true;
-                return accepts == null || accepts(mod, inv);
+                return accepts(mod, inv);
             };
-            return item;
         }
     }
 }

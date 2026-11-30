@@ -40,6 +40,44 @@ namespace GunsmithExpansion
         /// <summary>Where NeonOffOverlay goes, in world units (the background is drawn at the origin, 100 px per unit).</summary>
         public static Vector3 NeonOffPosition { get; private set; }
 
+        private static Sprite vexHoverOutline;
+
+        /// <summary>Vex is baked into the background. Draw her hover outline separately, behind the grille.</summary>
+        internal static Sprite GetVexHoverOutline(out Vector3 position)
+        {
+            TryBuild();
+            position = Vector3.zero;
+            if (!built) return null;
+
+            Source scene = Sources["scene"];
+            position = new Vector3((vexX + vexW / 2f - scene.w / 2f) / 100f,
+                (scene.h / 2f - vexY - vexH / 2f) / 100f, 0f);
+            if (vexHoverOutline != null) return vexHoverOutline;
+
+            Color32[] vex = BuildVex();
+            int width = vexW + 2, height = vexH + 2;
+            var outline = new Color32[width * height];
+            bool hasGrille = frontLayer != null && frontLayer.Length == scene.w * scene.h;
+            // Interactable.HOVER_COLOR is private.
+            var yellow = new Color32(225, 209, 156, 255);
+
+            bool IsVex(int x, int y) => x >= 0 && x < vexW && y >= 0 && y < vexH && vex[y * vexW + x].a > 0;
+
+            for (int y = -1; y <= vexH; y++)
+            {
+                for (int x = -1; x <= vexW; x++)
+                {
+                    int sx = vexX + x, sy = vexY + y;
+                    if (sx < 0 || sx >= scene.w || sy < 0 || sy >= scene.h || IsVex(x, y)) continue;
+                    if (hasGrille && frontLayer[sy * scene.w + sx].a > 0) continue;
+                    if (IsVex(x - 1, y) || IsVex(x + 1, y) || IsVex(x, y - 1) || IsVex(x, y + 1))
+                        outline[(y + 1) * width + x + 1] = yellow;
+                }
+            }
+            vexHoverOutline = MakeSprite("gsx_vex_hover_outline", outline, width, height);
+            return vexHoverOutline;
+        }
+
         /// <summary>Builds the background and Vex if the game's sprites are loaded. Safe to call often.</summary>
         public static void TryBuild()
         {

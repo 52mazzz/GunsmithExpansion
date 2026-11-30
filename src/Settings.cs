@@ -1,12 +1,12 @@
 namespace GunsmithExpansion
 {
     /// <summary>The mod's settings in the game's Mods menu (ModHelper.GetConfig, saved in ModConfigs/gunsmith_expansion.json,
-    /// no restart): how often the mod's order kinds replace the game's, and from which day.</summary>
+    /// no restart): how often the mod's order kinds replace the game's, from which day, and how often the Gun Tinkerer comes.</summary>
     internal static class Settings
     {
-        public const int ORDER_SHARE_MAX = 40, ORDER_DAY_MAX = 30;
+        public const int ORDER_SHARE_MAX = 40, ORDER_DAY_MAX = 30, TINKERER_RATE_MAX = 200;
 
-        private static ConfigEntry<int> orderShare, orderDay;
+        private static ConfigEntry<int> orderShare, orderDay, tinkererRate;
 
         /// <summary>Called once the mod's assets are loaded (OnModAssetsLoaded); from OnEnable the texts are not found yet.</summary>
         public static void Register()
@@ -32,6 +32,8 @@ namespace GunsmithExpansion
                     0, ORDER_SHARE_MAX, Gsx.Localized("config_order_share_tip"));
                 orderDay = config.Define("mod_order_day", 1, section, Gsx.Localized("config_order_day"),
                     1, ORDER_DAY_MAX, Gsx.Localized("config_order_day_tip"));
+                tinkererRate = config.Define("tinkerer_rate", 100, Gsx.L("config_section_clients"), Gsx.Localized("config_tinkerer_rate"),
+                    0, TINKERER_RATE_MAX, Gsx.Localized("config_tinkerer_rate_tip"));
             }
             catch (System.Exception e)
             {
@@ -43,6 +45,9 @@ namespace GunsmithExpansion
         public static int OrderShare => Clamp(orderShare?.Value ?? Workshop.MOD_ORDER_CHANCE, 0, ORDER_SHARE_MAX);
 
         public static int OrderDay => Clamp(orderDay?.Value ?? 1, 1, ORDER_DAY_MAX);
+
+        /// <summary>The Gun Tinkerer's daily chances, in % of the normal ones (Workshop.TinkererChance).</summary>
+        public static int TinkererRate => Clamp(tinkererRate?.Value ?? 100, 0, TINKERER_RATE_MAX);
 
         private static int Clamp(int v, int min, int max) => v < min ? min : v > max ? max : v;
     }

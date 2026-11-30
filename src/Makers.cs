@@ -2,10 +2,20 @@ using HarmonyLib;
 
 namespace GunsmithExpansion
 {
-    /// <summary>The mod's own gun maker, Vanta Armory ("needle" guns). The game's makers are a fixed list.</summary>
     internal static class Makers
     {
         public const string VANTA = "gsx_vanta";
+        public const string REDBRIAR = "gsx_redbriar";
+
+        public static string NameKey(string maker)
+        {
+            switch (maker)
+            {
+                case VANTA: return "corpo_name_vanta";
+                case REDBRIAR: return "corpo_name_redbriar";
+                default: return null;
+            }
+        }
     }
 
     /// <summary>Cosmetic: draws the maker line. DisplayManufacturer knows only vanilla makers and no ModHook covers it.</summary>
@@ -18,9 +28,11 @@ namespace GunsmithExpansion
         {
             try
             {
-                if (manufacturer == Makers.VANTA)
+                string key = Makers.NameKey(manufacturer);
+                if (key != null)
                 {
-                    builder.AddLine(Gsx.L("corpo_name_vanta"), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow, bold: false, italic: false, underline: true);
+                    var color = manufacturer == Makers.REDBRIAR ? RenderHandler.ColorPalette.VeryLightRed : RenderHandler.ColorPalette.Yellow;
+                    builder.AddLine(Gsx.L(key), ignoreEmpty: true, color, bold: false, italic: false, underline: true);
                 }
             }
             catch (System.Exception e)

@@ -8,13 +8,48 @@ namespace GunsmithExpansion
     {
         public const string SCENARIO = Gsx.MOD_ID + ".clandestine_gunsmith";
 
-        public const string CONTACTS = Gsx.MOD_ID + ".black_market_contacts";  // +1: shop -20%
+        public const string CONTACTS = Gsx.MOD_ID + ".black_market_contacts";  // +2: shop -20%
         public const string HOARDER = Gsx.MOD_ID + ".ammo_hoarder";            // +1: 2 ammo crates
-        public const string LOYAL = Gsx.MOD_ID + ".loyal_customer";            // +2: order book starts at 20 points
+        public const string LOYAL = Gsx.MOD_ID + ".loyal_customer";            // +1: order book starts at 20 points
         public const int LOYAL_ORDER_POINTS = 20;
-        public const string SUPPLIER = Gsx.MOD_ID + ".generous_supplier";      // +2: 20%/day free parts crate
+        public const string SUPPLIER = Gsx.MOD_ID + ".generous_supplier";      // +2: free parts crate, SUPPLIER_CHANCE % a night
         public const string FLAGGED = Gsx.MOD_ID + ".flagged";                 // -1: shop +25%
-        public const string RACKET = Gsx.MOD_ID + ".protection_racket";        // -2: -40 credits each morning
+        public const string RACKET = Gsx.MOD_ID + ".protection_racket";        // -2: RACKET_FEE every RACKET_DAYS nights
+        // Same scale as the game's money perks: Saving +1 = 150 once, Bad Lease -1 = rent +40 a week, Blackmail -2 =
+        // 40 + day a week.
+        public const int SUPPLIER_CHANCE = 10, RACKET_FEE = 80, RACKET_DAYS = 7;
+        /// <summary>Wild network row "Parts Supplier" I-III: each level adds SUPPLIER_CHANCE % a night, on top of the perk.
+        /// A crate is worth about 180, so a level brings about 18 a day: levels pay back in about 22, 33 and 44 days.</summary>
+        public static readonly int[] SUPPLY_COST = { 0, 400, 600, 800 };
+
+        public static string SupplyId(int n) => "GSX_SUPPLY_" + n;
+
+        /// <summary>Called with Vex's contracts (Progression.RegisterContracts): AddNetworkUpgrade needs a game.</summary>
+        internal static void RegisterSupply()
+        {
+            for (int n = 1; n <= 3; n++)
+            {
+                ModHelper.AddNetworkUpgrade(Gsx.MOD_ID, SupplyId(n), SUPPLY_COST[n], "Gunsmith",
+                    title: Gsx.Localized("supply_" + n + "_title"),
+                    description: () => Gsx.L("supply_desc", SUPPLIER_CHANCE),
+                    onUnlock: null,
+                    iconKey: Gsx.Sprite("gsx_net_supply_" + n),
+                    prerequisites: n <= 1 ? new string[0] : new[] { SupplyId(n - 1) },
+                    alreadyBought: Gsx.Localized("supply_bought"));
+            }
+        }
+
+        public static int SupplyLevel()
+        {
+            int level = 0;
+            while (level < 3 && ModHelper.IsNetworkUpgradeUnlocked(SupplyId(level + 1))) level++;
+            return level;
+        }
+
+        public static int SupplierChance =>
+            (ModHelper.IsStartingPerkActive(SUPPLIER) ? SUPPLIER_CHANCE : 0)
+            + SUPPLIER_CHANCE * SupplyLevel()
+            ;
 
         public static void Register()
         {
@@ -32,9 +67,9 @@ namespace GunsmithExpansion
                 tagTone: StartingScenario.TagTone.Warning,
                 skipIntro: true);
 
-            Perk(CONTACTS, 1, StartingPerk.StartingPerkType.POSITIVE, "contacts", FLAGGED);
+            Perk(CONTACTS, 2, StartingPerk.StartingPerkType.POSITIVE, "contacts", FLAGGED);
             Perk(HOARDER, 1, StartingPerk.StartingPerkType.POSITIVE, "ammo");
-            Perk(LOYAL, 2, StartingPerk.StartingPerkType.POSITIVE, "loyal");
+            Perk(LOYAL, 1, StartingPerk.StartingPerkType.POSITIVE, "loyal");
             Perk(SUPPLIER, 2, StartingPerk.StartingPerkType.POSITIVE, "gift");
             Perk(FLAGGED, -1, StartingPerk.StartingPerkType.NEGATIVE, "flagged", CONTACTS);
             Perk(RACKET, -2, StartingPerk.StartingPerkType.NEGATIVE, "racket");
@@ -66,13 +101,14 @@ namespace GunsmithExpansion
             store.startingRent += 50;
             store.rentValue = store.startingRent;
 
-            ModHelper.MoveItemToInventory(Guns.Make(Guns.POCKET_PISTOL, Cond.Poor));
+            // One Viper and two conversion kits: the Viper chip comes later from Vex, the start prints legal Warden-10s.
             ModHelper.MoveItemToInventory(Guns.Make(Guns.POCKET_PISTOL, Cond.Fair));
+            for (int i = 0; i < 2; i++) ModHelper.MoveItemToInventory(Gsx.Make(LessLethal.KIT));
             ToBackCounter(Gsx.Make("handmade_pistol_frame"));
             ToBackCounter(Gsx.Make("gun_part"));
 
             GiveStartPrinter();
-            ToBackCounter(Gsx.Make(Printing.ChipId(Guns.POCKET_PISTOL)));
+            ToBackCounter(Gsx.Make(Printing.ChipId(Guns.LL_PISTOL)));
             for (int i = 0; i < 4; i++) ToBackCounter(Gsx.Make("printer_plastic"));
 
             foreach (string id in new[] { GunMods.HOLO_SIGHT, GunMods.MUZZLE_BRAKE, GunMods.ANGLED_GRIP, GunMods.POLISHED_SLIDE })
@@ -86,7 +122,14 @@ namespace GunsmithExpansion
             ToBackCounter(Gsx.Make(Guide.ITEM_ID));
             // The firearm sign brings gun sellers (stock to buy), not buyers: those need a permit.
             ModHelper.MoveItemToDisplayCase(Gsx.Make("sign_firearm"));
-            // Like the vanilla Fence start: a worn 5x5 smuggler bay with the two Vipers and the 8 rounds. The 4x3 frame
+            // A legal gun on show: the game's weapon visitors (ShowcaseHelper) come without a permit.
+            GameItem warden = Guns.Make(Guns.LL_PISTOL, Cond.Fair);
+            if (warden != null)
+            {
+                ModHelper.MoveItemToDisplayCase(warden);
+                if (warden.parentInventory == null) Gsx.Give(warden);
+            }
+            // Like the vanilla Fence start: a worn 5x5 smuggler bay with the Viper, the kits and the 8 rounds. The 4x3 frame
             // never fits and stays out until assembled (low contraband: warning and -2 Security reputation, never seized).
             ModHelper.MoveItemToInventory(ItemFeatureHelper.SetShabby(Gsx.Make("smuggler_bay")));
 
@@ -153,17 +196,19 @@ namespace GunsmithExpansion
             }
         }
 
-        /// <summary>Daily perk effects, each morning.</summary>
-        public static void OnWakingUp()
+        /// <summary>Daily perk effects, at the end of each night. The game saves before the morning hooks and does not
+        /// run them again when that save loads, so a morning gift would be lost on reload.</summary>
+        public static void OnNightEnd()
         {
-            if (ModHelper.IsStartingPerkActive(SUPPLIER) && RNG.Roll(20))
+            if (SupplierChance > 0 && RNG.Roll(SupplierChance))
             {
                 ToBackCounter(Gsx.Make(Crates.PARTS));
-                Gsx.Log.Log("Generous supplier: a parts crate was left on the back counter.");
+                Gsx.Log.Log("Parts supplier (" + SupplierChance + " %): a parts crate was left on the back counter.");
             }
-            if (ModHelper.IsStartingPerkActive(RACKET))
+            // The night of day 7, 14...: dayCounter is the day just ended (StoreStation.StartDay comes after this hook).
+            if (ModHelper.IsStartingPerkActive(RACKET) && StoreStation.Instance != null && StoreStation.Instance.dayCounter % RACKET_DAYS == 0)
             {
-                ModHelper.AddCredit(-40);
+                ModHelper.AddCredit(-RACKET_FEE);
             }
         }
     }

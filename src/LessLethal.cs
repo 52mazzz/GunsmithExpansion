@@ -10,8 +10,9 @@ namespace GunsmithExpansion
     /// The Lethal Conversion Kit (internal part, special slot, these two guns only) gives real firepower and makes them
     /// contraband while fitted (1 for the pistol, 2 for the riot gun). Taking it out does not undo that: a converted gun
     /// keeps CONVERTED_TAG and stays contraband. The game's guns never load ammunition, so "rubber rounds only" is just
-    /// low firepower. An unconverted less-lethal gun never fills a gun order (GunOrderData.IsAccepted), even one with no
-    /// firepower minimum; service orders for them ask for a converted gun.
+    /// low firepower. An unconverted less-lethal gun fills only the mod's training orders (Workshop.TrainingOrder), never
+    /// another gun order (GunOrderData.IsAccepted), even one with no firepower minimum; service orders for them ask for a
+    /// converted gun.
     /// </summary>
     internal static class LessLethal
     {
@@ -165,6 +166,11 @@ namespace GunsmithExpansion
                 met = HasKit(gun);
                 return Gsx.L("order_row_conversion");
             }
+            if (Workshop.IsTrainingOrder(order))
+            {
+                met = IsUnconverted(gun);
+                return Gsx.L("order_row_training");
+            }
             if (!order.isServiceOrder && IsUnconverted(gun))
             {
                 return Gsx.L("order_row_lethal");
@@ -197,13 +203,21 @@ namespace GunsmithExpansion
             {
                 if (!__result) return;
                 GameItem gun = GunOrderData.ResolveOrderGun();
+                try
+                {
+                    if (Patron.Refuses(__instance, gun)) { __result = false; return; }   // his order only
+                }
+                catch (System.Exception e)
+                {
+                    PatchGuard.Fail(nameof(LessLethalOrderPatch), e);
+                }
                 if (__instance.isServiceOrder)
                 {
                     if (LessLethal.IsConversionOrder(__instance) && !LessLethal.HasKit(gun)) __result = false;
                 }
-                else if (LessLethal.IsUnconverted(gun))
+                else if (LessLethal.IsUnconverted(gun) != Workshop.IsTrainingOrder(__instance))
                 {
-                    __result = false;
+                    __result = false;   // training wants rubber rounds, every other order a lethal gun
                 }
             }
             catch (System.Exception e)

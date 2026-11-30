@@ -7,16 +7,17 @@ namespace GunsmithExpansion
     /// <summary>The game restores each item's saved cells on load (SaveManager.DecodeNodesInternal: itemShape,
     /// itemModifiedShape), so an item whose sprite changed size keeps its old footprint in older saves. A prefix on the
     /// decoding gives the items listed in Resized the shape of a new item, keeping their saved place, flip and rotation.
-    /// No ModHook runs on saved items before they are placed in their grids, hence the patch. Guns and frames only: an
+    /// No ModHook runs on saved items before they are placed in their grids, hence the patch (also the Longsight's parts, RailSlot). Guns and frames only: an
     /// attachment's modified shape is its view on the gun, which this would overwrite. Listed: shapes that changed
     /// between published versions (16 px cells with any visible pixel, like GameItem.BuildShapeFromSprite): Longsight
-    /// 30 -> 20 cells (frame 28 -> 20), Hornet 19 -> 17, Sentinel 10 12 -> 10 (frame 12 -> 10).</summary>
+    /// 30 -> 20 -> 17 cells (frame 28 -> 20 -> 17, no built-in magazine), Hornet 19 -> 17, Sentinel 10 and Warden-10 12 -> 10 -> 9 (frame
+    /// 12 -> 10 -> 9), Malorian 23 -> 11. A shape that grows could overlap its neighbours here; such items are fixed after load where cells are free (Production.RepairShapes).</summary>
     [HarmonyPatch(typeof(SaveManager), nameof(SaveManager.DecodeNodes), new[] { typeof(List<SaveItemNode>) })]
     internal static class SavedShapesPatch
     {
         private static readonly HashSet<string> Resized = new HashSet<string>
         {
-            Guns.CARBINE, Guns.COMPACT_SMG, Guns.SERVICE_10,
+            Guns.CARBINE, Guns.COMPACT_SMG, Guns.SERVICE_10, Guns.LL_PISTOL, Guns.MALORIAN, Crucible.ID,
             Printing.FrameId(Guns.CARBINE), Printing.FrameId(Guns.SERVICE_10),
         };
 
@@ -36,16 +37,21 @@ namespace GunsmithExpansion
                         GameItem item = DirectoryMaster.Item(node.identifier);   // a real item (GameObject, uniqueId)
                         f = item != null && item.identifier == node.identifier
                             ? new Fresh { shape = item.shape != null ? new GridShapeBuilder(item.shape) : null, fromMod = item.useSpriteFromMod,
-                                atlas = item.spriteAtlasPath, path = item.spritePath }
+                                atlas = item.spriteAtlasPath, path = item.spritePath,
+                                railMap = node.identifier == Guns.CARBINE ? RailSlot.Map(item) : null }
                             : null;
                         GraphUtils.DestroyIfUnplaced(item);
                         made[node.identifier] = f;
                     }
                     if (f == null) continue;
                     FixSprite(node, f);
+                    RailSlot.Migrate(node, f.railMap);
                     if (!Resized.Contains(node.identifier) || node.itemShape == null) continue;
                     GridShape shape = f.shape;
                     if (shape == null || Same(node.itemShape, shape)) continue;
+                    // Only shrink / keep within bounds before grid placement; growing shapes are repaired after load
+                    // (RepairGrown) so a resized item never overlaps its neighbours in an existing save.
+                    if (!FitsInside(shape, node.itemShape)) continue;
                     GridShape transform = (GridShape)node.itemModifiedShape ?? node.itemShape;
                     node.itemShape = new GridShapeBuilder(shape);
                     node.itemModifiedShape = new GridShapeBuilder(shape).SetTransform(transform);
@@ -63,6 +69,7 @@ namespace GunsmithExpansion
             public GridShape shape;
             public bool fromMod;
             public string atlas, path;
+            public int[] railMap;
         }
 
         /// <summary>The save restores a sprite's atlas and name but not useSpriteFromMod, so an item whose sprite moved from a
@@ -94,6 +101,106 @@ namespace GunsmithExpansion
                 }
             }
             return true;
+        }
+
+        private static bool FitsInside(GridShape next, GridShape prev)
+        {
+            if (next.width > prev.width || next.height > prev.height) return false;
+            for (int y = 0; y < next.height; y++)
+            {
+                for (int x = 0; x < next.width; x++)
+                {
+                    if (next.GetLocal(x, y) != 0 && prev.GetLocal(x, y) == 0) return false;
+                }
+            }
+            return true;
+        }
+
+        public static void Register() => ModHook.OnGameLoadedLate += RepairGrown;
+        public static void Unregister() => ModHook.OnGameLoadedLate -= RepairGrown;
+
+        /// <summary>Updates saved guns whose shape grew (e.g. Malorian 5x3 -> 6x3) without ever overlapping neighbours.</summary>
+        private static void RepairGrown()
+        {
+            try
+            {
+                EmporiumEntry store = EmporiumEntry.Instance;
+                if (store == null) return;
+                var targets = new Dictionary<string, GridShape>();
+                var toFix = new List<(GameItem item, GridShape target)>();
+                foreach (GameItem item in store.GetAllOwnedItems())
+                {
+                    if (item?.identifier == null || !Resized.Contains(item.identifier) || item.shape == null) continue;
+                    if (!targets.TryGetValue(item.identifier, out GridShape freshShape))
+                    {
+                        GameItem fresh = DirectoryMaster.Item(item.identifier);
+                        freshShape = fresh?.shape != null ? new GridShapeBuilder(fresh.shape) : null;
+                        GraphUtils.DestroyIfUnplaced(fresh);
+                        targets[item.identifier] = freshShape;
+                    }
+                    if (freshShape != null && !Same(item.shape, freshShape)) toFix.Add((item, freshShape));
+                }
+                foreach (var (item, target) in toFix) RepairItemShape(item, target, store);
+            }
+            catch (Exception e)
+            {
+                Gsx.Log?.Error("Grown item shapes: " + e);
+            }
+        }
+
+        private static void RepairItemShape(GameItem item, GridShape target, EmporiumEntry store)
+        {
+            GameInventory inv = item.parentInventory;
+            GridShape oldShape = item.shape?.Clone(), oldModified = item.modifiedShape?.Clone();
+            bool fits;
+            item.shape = new GridShapeBuilder(target);
+            try
+            {
+                fits = inv == null || item.CheckValidShapeState();
+            }
+            finally
+            {
+                item.shape = oldShape;
+            }
+            if (fits)
+            {
+                item.SetShape(new GridShapeBuilder(target));
+                Gsx.Log?.Log("Saved shape of " + item.identifier + " updated to " + target.width + "x" + target.height + " in place.");
+                return;
+            }
+            if (!(inv is GameGridInventory) || inv.overrideLockRemove || inv.overrideLockInsert)
+            {
+                Gsx.Log?.Log("Saved shape of " + item.identifier + " kept until next load: no free cells where it lies.");
+                return;
+            }
+            if (!inv.Expel(item)) return;
+            try
+            {
+                item.SetShape(new GridShapeBuilder(target));
+                foreach (GraphNodeStorage to in new GraphNodeStorage[] { inv, store.backInvinvElement, store.invElement })
+                {
+                    if (GraphUtils.TryAcceptAll(to, item) == 0 && item.parentInventory != null)
+                    {
+                        Gsx.Log?.Log("Saved shape of " + item.identifier + " updated to " + target.width + "x" + target.height
+                            + ", moved " + (to == inv ? "within its grid." : "to the store."));
+                        return;
+                    }
+                }
+                item.shape = oldShape;
+                item.modifiedShape = oldModified;
+                inv.UncheckedAccept(item);
+                Gsx.Log?.Log("Saved shape of " + item.identifier + " kept until next load: no room for it.");
+            }
+            catch (Exception e)
+            {
+                if (item.parentInventory == null)
+                {
+                    item.shape = oldShape;
+                    item.modifiedShape = oldModified;
+                    inv.UncheckedAccept(item);
+                }
+                Gsx.Log?.Error("Grown item shape " + item.identifier + ": " + e);
+            }
         }
     }
 }

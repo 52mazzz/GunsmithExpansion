@@ -7,8 +7,8 @@ namespace GunsmithExpansion
     /// <summary>
     /// Printer side of the trade: attachment chips; Serial CNC Module (+1 gun frame per print, no extra material,
     /// -50% speed and power); Precision Nozzle (+20% base stats each, max +40%, for guns printed whole in plastic);
-    /// Serial Reloading Module (+2 rounds per press print, -30% speed, -50% efficiency; the module grid fits two bars
-    /// at most and then no 2x2 module). Sprites are rebuilt from the game's atlases at run time.
+    /// Serial Reloading Module (+1 ammo box per press print and module, -30% speed, -50% efficiency).
+    /// Sprites are rebuilt from the game's atlases at run time.
     /// </summary>
     internal static class Production
     {
@@ -18,9 +18,12 @@ namespace GunsmithExpansion
         public const string NOZZLE_TAG = "GSX_PLASTIC_QUALITY_MODULE_TAG";
         public const string AMMO_BATCH = "gsx_module_ammo_batch";
         public const string AMMO_BATCH_TAG = "GSX_AMMO_BATCH_MODULE_TAG";
-        /// <summary>On the printer: frames of a finished print still waiting for room (FinishPrintingPatch).</summary>
+        /// <summary>On the printer, from older versions: frames of a finished print still waiting for room (FinishPrintingPatch ends that wait).</summary>
         public const string WAITING_FRAMES_TAG = "GSX_WAITING_FRAMES_INT";
-        public const int AMMO_BATCH_ROUNDS = 2;
+        /// <summary>On the printer: extra frames that found no room, "id|quality" (or a bare id from older versions),
+        /// joined by ';' (PlaceFrames, DeliverPending).</summary>
+        public const string PENDING_FRAMES_TAG = "GSX_PENDING_FRAMES";
+        public const int AMMO_BATCH_ROUNDS = 1;
         public const int NOZZLE_BONUS = 20;
         public const int NOZZLE_MAX_BONUS = 40;
 
@@ -35,17 +38,33 @@ namespace GunsmithExpansion
         }
 
         /// <summary>Modelled on the vanilla chips: output worth about 2.5-3.5x the material (scrap 10, filament 12),
-        /// like the vanilla silencer (2.2x) and springs (4x).</summary>
+        /// like the vanilla silencer (2.2x) and springs (4x). At least 2 parts per print, like the vanilla
+        /// silencer and sight (2) and springs (4).</summary>
         private static readonly AttachmentChip[] Chips =
         {
-            new AttachmentChip { mod = GunMods.MATCH_TRIGGER, input = new[] { ("scrap_metal", 4) }, progress = 20, count = 1, value = 250 },
-            new AttachmentChip { mod = GunMods.ANGLED_GRIP, input = new[] { ("printer_plastic", 2) }, progress = 20, count = 1, value = 220 },
+            new AttachmentChip { mod = GunMods.MATCH_TRIGGER, input = new[] { ("scrap_metal", 8) }, progress = 20, count = 2, value = 250 },
+            new AttachmentChip { mod = GunMods.ANGLED_GRIP, input = new[] { ("printer_plastic", 4) }, progress = 20, count = 2, value = 220 },
             new AttachmentChip { mod = GunMods.MUZZLE_BRAKE, input = new[] { ("scrap_metal", 4) }, progress = 24, count = 2, value = 260 },   // 3.5x
-            new AttachmentChip { mod = GunMods.FOLDING_STOCK, input = new[] { ("scrap_metal", 3) }, progress = 30, count = 1, value = 300, metal = true },
+            new AttachmentChip { mod = GunMods.FOLDING_STOCK, input = new[] { ("scrap_metal", 6) }, progress = 30, count = 2, value = 300, metal = true },
             // Polymer body from filament, steel spring from scrap, on any printer: 2.5x like the angled grip.
-            new AttachmentChip { mod = GunMods.MAG_10_EXT, input = new[] { ("printer_plastic", 2), ("scrap_metal", 1) }, progress = 60, count = 1, value = 350 },
-            new AttachmentChip { mod = GunMods.REINFORCED_FRAME, input = new[] { ("scrap_metal", 4) }, progress = 40, count = 1, value = 350, metal = true },
-            new AttachmentChip { mod = GunMods.HEAVY_SUPPRESSOR, input = new[] { ("scrap_metal", 5) }, progress = 30, count = 1, value = 400, metal = true },
+            new AttachmentChip { mod = GunMods.MAG_10_EXT, input = new[] { ("printer_plastic", 4), ("scrap_metal", 2) }, progress = 60, count = 2, value = 350 },
+            new AttachmentChip { mod = GunMods.REINFORCED_FRAME, input = new[] { ("scrap_metal", 8) }, progress = 40, count = 2, value = 350, metal = true },
+            // The input grid (9x6) holds at most 9 scrap (3x2): 8 scrap and a polymer wipe, 3.5x.
+            new AttachmentChip { mod = GunMods.HEAVY_SUPPRESSOR, input = new[] { ("scrap_metal", 8), ("printer_plastic", 1) }, progress = 30, count = 2, value = 400, metal = true },
+            // An ingot and 3 scrap (80) for two kits worth 180 (2.25x): a converted Guardian-10 (3 filament + half this)
+            // costs 76, not less than a Nestfire (ingot + gun part, 75).
+            new AttachmentChip { mod = LessLethal.KIT, input = new[] { ("metal_ingot", 1), ("scrap_metal", 3) }, progress = 36, count = 2, value = 275, metal = true },
+            // Perfect Purity ingots only (RareMaterials.cs, 150 each): one ingot and a scrap (160) for two liners worth 280
+            // (3.5x); one ingot and 4 electronic parts (282) for two sights worth 480 (3.4x).
+            new AttachmentChip { mod = GunMods.ALLOY_LINER, input = new[] { ("metal_ingot", 1), ("scrap_metal", 1) }, progress = 60, count = 2, value = 600, metal = true },
+            new AttachmentChip { mod = GunMods.BALLISTIC_SIGHT, input = new[] { ("metal_ingot", 1), ("common_electronic", 4) }, progress = 80, count = 2, value = 900 },
+            // Impulse weapons (Impulse.cs): output about 3x the material, like the attachment chips.
+            new AttachmentChip { mod = Impulse.PROD, input = new[] { ("scrap_metal", 2), ("printer_plastic", 1) }, progress = 20, count = 2, value = 200 },
+            new AttachmentChip { mod = Impulse.BATON, input = new[] { ("scrap_metal", 2), ("printer_plastic", 1) }, progress = 30, count = 1, value = 260, metal = true },
+            new AttachmentChip { mod = Impulse.PISTOL, input = new[] { ("scrap_metal", 4), ("printer_plastic", 2) }, progress = 50, count = 1, value = 400, metal = true },
+            // Parts dropped on a weapon: 2 x 60 from an electronic part (33) and filament or scrap, 2.7-2.8x.
+            new AttachmentChip { mod = Impulse.BATTERY, input = new[] { ("common_electronic", 1), ("printer_plastic", 1) }, progress = 30, count = 2, value = 220 },
+            new AttachmentChip { mod = Impulse.DELIMITER, input = new[] { ("common_electronic", 1), ("scrap_metal", 1) }, progress = 40, count = 2, value = 260 },
         };
 
         public static void RegisterItems(ModItemDirectory dir)
@@ -57,8 +76,10 @@ namespace GunsmithExpansion
             }
             dir.Add(SERIAL_CNC, () => Module(SERIAL_CNC, SERIAL_CNC, 600, -50, -50, SERIAL_CNC_TAG, Gsx.L("module_effect_cnc_series", 1)));
             dir.Add(NOZZLE, () => Module(NOZZLE, "module_black_4", 350, -25, 0, NOZZLE_TAG, Gsx.L("module_effect_nozzle", NOZZLE_BONUS)));
-            dir.Add(AMMO_BATCH, () => Module(AMMO_BATCH, AMMO_BATCH, 300, -30, -50, AMMO_BATCH_TAG, Gsx.L("module_effect_ammo_batch", AMMO_BATCH_ROUNDS)));
+            dir.Add(AMMO_BATCH, () => Module(AMMO_BATCH, AMMO_BATCH, 300, -30, -50, AMMO_BATCH_TAG, AmmoBatchEffect()));
         }
+
+        internal static string AmmoBatchEffect() => Gsx.L("module_effect_ammo_batch", AMMO_BATCH_ROUNDS);
 
         private static GameItem Chip(AttachmentChip spec)
         {
@@ -78,6 +99,8 @@ namespace GunsmithExpansion
             }
             MachineProgressHelper.InitProgressSourceItem(chip, spec.progress, spec.mod, useDefaultTooltip: true, spec.count,
                 spec.metal ? Printing.METAL_MODULE_TAG : null);
+            if (spec.mod == GunMods.ALLOY_LINER || spec.mod == GunMods.BALLISTIC_SIGHT)
+                MachineProgressHelper.AddRequiredMachineTag(chip, RareMaterials.PERFECT_TAG);
             AudioHelper.InitSmallModule(chip);
             return chip;
         }
@@ -86,7 +109,7 @@ namespace GunsmithExpansion
         private static GameItem Module(string id, string sprite, long value, int performance, int efficiency, string tag, string effect)
         {
             GameItem module = sprite.StartsWith("gsx_", System.StringComparison.Ordinal)
-                ? ItemDirectory.CreateEmptyItem(id).SetSpriteAndShapeFromMod(Gsx.MOD_ID, sprite)
+                ? BarModule(id, sprite)
                 : ItemDirectory.CreateEmptyItem(id).SetSpriteAndShape("Items/items_module", sprite);
             module.name = Gsx.L(id + "_name");
             module.shortDescription = Gsx.L(id + "_desc");
@@ -95,6 +118,129 @@ namespace GunsmithExpansion
             ModuleHelper.InitModuleItem(module, "MODULE_TYPE_PRINTER", performance, efficiency, 0, isShipModule: true, effect);
             AudioHelper.InitSmallModule(module);
             return module;
+        }
+
+        /// <summary>The 1 x 4 bar of the game's long modules, which our module sprites are made from.</summary>
+        private static GridShape Bar() => new GridShapeBuilder().SetData(new byte[] { 1, 1, 1, 1 }, 1);
+
+        private static bool IsBar(GridShape shape) =>
+            shape != null && shape.width == 1 && shape.height == 4
+            && shape.GetLocal(0, 0) == 1 && shape.GetLocal(0, 1) == 1 && shape.GetLocal(0, 2) == 1 && shape.GetLocal(0, 3) == 1;
+
+        /// <summary>
+        /// A module drawn from a rebuilt sprite. The game reads the shape from the sprite and, when the sprite is not there,
+        /// leaves the item 1 x 1, which saves keep. So the bar is set here whatever happens, and the sprite is looked up
+        /// by name when drawn (it shows as soon as it is rebuilt).
+        /// </summary>
+        private static GameItem BarModule(string id, string sprite)
+        {
+            GameItem module = ItemDirectory.CreateEmptyItem(id);
+            LoadedMod mod = Gsx.Mod;
+            if (mod != null && !mod.Sprites.ContainsKey(sprite)) SpriteRecipes.TryBuild();
+            if (mod != null && mod.Sprites.ContainsKey(sprite))
+            {
+                module.SetSpriteAndShapeFromMod(Gsx.MOD_ID, sprite);
+            }
+            else
+            {
+                module.SetSprite(Gsx.MOD_ID, sprite);
+                module.useSpriteFromMod = true;
+            }
+            module.SetShape(Bar());
+            return module;
+        }
+
+        public static void Register()
+        {
+            ModHook.OnGameLoadedLate += RepairShapes;
+            ModHook.OnGoingSleepLate += DeliverPending;   // after the night's machine cycles
+        }
+
+        public static void Unregister()
+        {
+            ModHook.OnGameLoadedLate -= RepairShapes;
+            ModHook.OnGoingSleepLate -= DeliverPending;
+        }
+
+        /// <summary>
+        /// Saved modules left 1 x 1 (made while their sprite was missing) get their bar back where they lie when the cells
+        /// are free. Otherwise, out of a working printer, they go elsewhere in the same grid, then to the store; in a working
+        /// printer (module grid locked) or with no room anywhere they stay as they are and are tried again at the next load.
+        /// </summary>
+        private static void RepairShapes()
+        {
+            try
+            {
+                EmporiumEntry store = EmporiumEntry.Instance;
+                if (store == null) return;
+                var broken = new List<GameItem>();
+                foreach (GameItem item in store.GetAllOwnedItems())
+                {
+                    // its saved "unknown" sprite is already fixed by SavedShapesPatch.FixSprite
+                    if (item != null && (item.identifier == SERIAL_CNC || item.identifier == AMMO_BATCH) && !IsBar(item.shape)) broken.Add(item);
+                }
+                foreach (GameItem item in broken) RepairShape(item, store);
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Module shapes: " + e);
+            }
+        }
+
+        private static void RepairShape(GameItem item, EmporiumEntry store)
+        {
+            GameInventory inv = item.parentInventory;
+            GridShape oldShape = item.shape?.Clone(), oldModified = item.modifiedShape?.Clone();
+            bool fits;
+            item.shape = Bar();
+            try
+            {
+                fits = inv == null || item.CheckValidShapeState();   // same anchor, rotation and flip
+            }
+            finally
+            {
+                item.shape = oldShape;
+            }
+            if (fits)
+            {
+                item.SetShape(Bar());
+                Gsx.Log.Log("Module " + item.identifier + " given back its 1 x 4 shape in place.");
+                return;
+            }
+            if (!(inv is GameGridInventory) || inv.overrideLockRemove || inv.overrideLockInsert
+                || (inv.GetParentItem()?.IsTag("LOCKED_WORKING_TAG") ?? false))   // a print running (MachineHelper.LockModuleInv)
+            {
+                Gsx.Log.Log("Module " + item.identifier + " keeps its 1 x 1 shape until the next load: no free cells where it lies.");
+                return;
+            }
+            if (!inv.Expel(item)) return;
+            try
+            {
+                item.SetShape(Bar());
+                // TryAcceptAll returns what it could not place: 0 = placed.
+                foreach (GraphNodeStorage to in new GraphNodeStorage[] { inv, store.backInvinvElement, store.invElement })
+                {
+                    if (GraphUtils.TryAcceptAll(to, item) == 0 && item.parentInventory != null)
+                    {
+                        Gsx.Log.Log("Module " + item.identifier + " given back its 1 x 4 shape, moved " + (to == inv ? "within its grid." : "to the store."));
+                        return;
+                    }
+                }
+                item.shape = oldShape;   // no room anywhere: back where it was, as it was
+                item.modifiedShape = oldModified;
+                inv.UncheckedAccept(item);
+                Gsx.Log.Log("Module " + item.identifier + " keeps its 1 x 1 shape until the next load: no room for it.");
+            }
+            catch (Exception e)
+            {
+                if (item.parentInventory == null)   // never left without a place (lost at the next save)
+                {
+                    item.shape = oldShape;
+                    item.modifiedShape = oldModified;
+                    inv.UncheckedAccept(item);
+                }
+                Gsx.Log.Error("Module " + item.identifier + " shape: " + e);
+            }
         }
 
         public static int CountModules(GameItem printer, string tag)
@@ -106,149 +252,299 @@ namespace GunsmithExpansion
             }
             return n;
         }
+
+        internal static string FrameName(string frameId)
+        {
+            GameItem frame = DirectoryMaster.Item(frameId);
+            if (frame == null) return frameId;
+            string name = frame.name;
+            frame.Destroy();
+            return name;
+        }
+
+        private static List<string> Pending(GameItem printer)
+        {
+            var ids = new List<string>();
+            if (!printer.IsTag(PENDING_FRAMES_TAG)) return ids;
+            foreach (string id in (printer.GetTagReadonly(PENDING_FRAMES_TAG).GetString() ?? "").Split(';'))
+            {
+                if (id.Length > 0) ids.Add(id);
+            }
+            return ids;
+        }
+
+        private static void SetPending(GameItem printer, List<string> ids)
+        {
+            if (ids.Count == 0)
+            {
+                if (printer.IsTag(PENDING_FRAMES_TAG)) printer.DisableTag(PENDING_FRAMES_TAG);
+                return;
+            }
+            string joined = string.Join(";", ids);
+            printer.ModifyTag(PENDING_FRAMES_TAG, state => state.Enable().SetString(joined));
+        }
+
+        /// <summary>
+        /// Prints these frames like the game's FinishPrinting (quality, then GraphUtils.EmporiumTryAdd from the tray: hopper,
+        /// store grids). One that fits nowhere (the game destroys it) is kept on the printer (PENDING_FRAMES_TAG) and tried
+        /// again each night. The night log names frames put in the store and frames kept.
+        /// </summary>
+        private static string FrameId(string entry) => entry.Split('|')[0];
+
+        // The quality is kept with the frame: the printer's ingots and modules may differ on a later night.
+        private static string Entry(string id, GameItem frame) =>
+            frame != null && frame.IsTag("GUN_FRAME_PRINT_QUALITY_INT")
+                ? id + "|" + frame.GetTagReadonly("GUN_FRAME_PRINT_QUALITY_INT").GetInt() : id;
+
+        internal static void PlaceFrames(GameItem printer, GameGridInventory tray, GameGridInventory modules, List<string> ids)
+        {
+            var kept = Pending(printer);
+            int moved = 0, done = 0;
+            string name = null;
+            GameItem frame = null;
+            try
+            {
+                for (; done < ids.Count; done++)
+                {
+                    frame = null;
+                    string[] parts = ids[done].Split('|');
+                    if (!DirectoryMaster.Has<GameItem>(parts[0])) continue;   // its mod is gone (Item never returns null)
+                    frame = DirectoryMaster.Item(parts[0]);
+                    name = name ?? frame.name;
+                    if (parts.Length > 1 && int.TryParse(parts[1], out int quality)) GunFrameHelper.SetPrintQuality(frame, quality);
+                    else MachinePrinter.HandlePrintedItemQuality(frame, printer, modules);
+                    GraphUtils.EmporiumTryAdd((GraphNodeStorage)tray ?? EmporiumEntry.Instance.invElement, frame);
+                    if (frame.parentInventory == null)
+                    {
+                        kept.Add(Entry(parts[0], frame));
+                    }
+                    else if (frame.parentInventory != tray)
+                    {
+                        moved++;
+                    }
+                }
+            }
+            finally
+            {
+                if (done < ids.Count)
+                {
+                    // an error stopped the loop: the frame it was on stays kept unless it was placed, and so do the rest
+                    if (frame == null || frame.parentInventory == null)
+                    {
+                        kept.Add(frame == null ? ids[done] : Entry(FrameId(ids[done]), frame));
+                        GraphUtils.DestroyIfUnplaced(frame);
+                    }
+                    for (int i = done + 1; i < ids.Count; i++) kept.Add(ids[i]);
+                }
+                SetPending(printer, kept);
+            }
+            if (moved > 0)
+            {
+                PlayerStore.Instance?.AddNightLog(Gsx.L("printer_frame_moved", moved, name), Gsx.NIGHTLOG_NOTICE);
+                Gsx.Log.Log(moved + " printed frame(s) did not fit the printer tray and were moved to the store.");
+            }
+            if (kept.Count > 0)
+            {
+                PlayerStore.Instance?.AddNightLog(Gsx.L("printer_frame_waiting", kept.Count, name ?? FrameName(FrameId(kept[0]))), Gsx.NIGHTLOG_NOTICE);
+                Gsx.Log.Warning(kept.Count + " printed frame(s) had no room in the printer tray or the store: kept in the printer.");
+            }
+        }
+
+        /// <summary>Each night, frames kept on a printer go to the store where there is room.</summary>
+        private static void DeliverPending()
+        {
+            try
+            {
+                if (!PlayerStore.HasInstance || EmporiumEntry.Instance == null) return;
+                foreach (GameItem printer in PlayerStore.Instance.FindAllItem(false))
+                {
+                    if (printer == null || !printer.IsTag(PENDING_FRAMES_TAG)) continue;
+                    try
+                    {
+                        List<string> ids = Pending(printer);
+                        printer.DisableTag(PENDING_FRAMES_TAG);
+                        PlaceFrames(printer, null, MachineHelper.GetBodyStorage(printer, 1) as GameGridInventory, ids);
+                    }
+                    catch (Exception e)
+                    {
+                        Gsx.Log.Error("Kept frames: " + e);   // PlaceFrames saved what is still kept; on to the next printer
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Kept frames: " + e);
+            }
+        }
     }
 
     /// <summary>
-    /// MachinePrinter.FinishPrinting. Postfix: the Serial Reloading Module's extra rounds go to the tray or, without room,
-    /// to the store. Prefix, gun frame prints only when needed (melee, gun parts, other prints and a lone frame that fits
-    /// keep the vanilla code): one extra frame per Serial CNC Module. Vanilla never checks the 9 x 5 output tray and drops
-    /// a print that does not fit (big frames often do not), so overflow goes to the store (GraphUtils.EmporiumTryAdd) and
-    /// the night log says so. With no room anywhere the frames wait in the printer (WAITING_FRAMES_TAG, print not ended,
-    /// no new materials) and come out at the next cycle end with room. Otherwise the steps match vanilla for a frame chip.
+    /// MachinePrinter.FinishPrinting. The game's code ends every print, so other mods' patches on it apply. Postfix: the
+    /// Serial Reloading Module's extra rounds and the Serial CNC Module's extra frames (Production.PlaceFrames).
+    /// Prefix, frame prints only: when the frame fits nowhere (the game would destroy it), the print is not ended yet and
+    /// is tried again at the next cycle end (no new materials). Also ends a wait saved by an older version
+    /// (WAITING_FRAMES_TAG), whose frames the game would print twice.
     /// </summary>
     [HarmonyPatch(typeof(MachinePrinter), nameof(MachinePrinter.FinishPrinting), new[] { typeof(GameItem), typeof(GameSlotInventory), typeof(GameGridInventory), typeof(GameGridInventory) })]
     internal static class FinishPrintingPatch
     {
         private static Exception Cleanup(Exception error) => PatchGuard.Skip(error, nameof(FinishPrintingPatch));
 
-        // __runOriginal: false when a prefix (another mod's) already ended this print; nothing is added then.
-        private static void Postfix(GameItem item, GameSlotInventory chipInv, GameGridInventory itemInventoryRight, bool __runOriginal)
+        // __runOriginal: false when a prefix (ours or another mod's) did not let this print end; nothing is added then.
+        private static void Postfix(GameItem item, GameSlotInventory chipInv, GameGridInventory itemInventoryRight, GameGridInventory itemInventoryModule, bool __runOriginal
+            , GameItem __state
+            )
         {
             GameItem chip = chipInv?.childItem;
-            if (!__runOriginal || chip == null || item == null || !Workshop.IsPress(chip.identifier)) return;
+            // the chip that printed, taken before any postfix could swap the slot; a cheap copy wears by one print (own try)
+            if (__runOriginal) LimitedChip.OnPrinted(__state);
+            if (!__runOriginal || chip == null || item == null) return;
             try
             {
-                int extra = Production.CountModules(item, Production.AMMO_BATCH_TAG) * Production.AMMO_BATCH_ROUNDS;
-                string roundId = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
-                for (int i = 0; i < extra; i++)
+                if (Workshop.IsPress(chip.identifier))
                 {
-                    GameItem round = DirectoryMaster.Item(roundId);
-                    if (round == null) return;
-                    if (itemInventoryRight != null && GraphUtils.CanAccept(itemInventoryRight, round))
-                    {
-                        GraphUtils.TryAcceptAll(itemInventoryRight, round);
-                    }
-                    else
-                    {
-                        GraphUtils.EmporiumTryAdd(round);
-                    }
+                    AddRounds(item, chip, itemInventoryRight);
+                }
+                else if (chip.IsTag("PRINTER_FRAME_CHIP_TAG"))
+                {
+                    int extra = Production.CountModules(item, Production.SERIAL_CNC_TAG);
+                    if (extra <= 0) return;
+                    string frameId = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
+                    var ids = new List<string>();
+                    for (int i = 0; i < extra; i++) ids.Add(frameId);
+                    Production.PlaceFrames(item, itemInventoryRight, itemInventoryModule, ids);
                 }
             }
             catch (Exception e)
             {
-                Gsx.Log.Error("Serial reloading: " + e);
+                Gsx.Log.Error("Serial print: " + e);
             }
         }
 
-        /// <summary>GetFinishedItem makes real GameItemElements (one GameObject each): unplaced ones are destroyed.</summary>
-        private static void DropUnplaced(List<GameItem> frames)
+        internal static void AddRounds(GameItem item, GameItem chip, GameGridInventory tray)
         {
-            if (frames == null) return;
-            foreach (GameItem frame in frames)
+            int extra = Production.CountModules(item, Production.AMMO_BATCH_TAG) * Production.AMMO_BATCH_ROUNDS;
+            string roundId = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
+            if (!DirectoryMaster.Has<GameItem>(roundId)) return;   // its mod is gone (Item never returns null)
+            for (int i = 0; i < extra; i++)
             {
-                if (frame != null && frame.parentInventory == null) frame.Destroy();
+                GameItem round = DirectoryMaster.Item(roundId);
+                if (tray != null && GraphUtils.CanAccept(tray, round))
+                {
+                    GraphUtils.TryAcceptAll(tray, round);
+                }
+                else
+                {
+                    GraphUtils.EmporiumTryAdd(round);
+                }
             }
         }
 
-        private static void ClearWaiting(GameItem printer)
+        private static bool Prefix(GameItem item, GameSlotInventory chipInv, GameGridInventory itemInventoryRight, GameGridInventory itemInventoryModule, bool __runOriginal
+            , out GameItem __state
+            )
         {
-            if (printer == null || printer.GetTagReadonly(Production.WAITING_FRAMES_TAG).GetInt() == 0) return;
-            printer.ModifyTag(Production.WAITING_FRAMES_TAG, state => state.SetInt(0));
-            printer.DisableTag(Production.WAITING_FRAMES_TAG);
-        }
-
-        private static bool Prefix(GameItem item, GameSlotInventory chipInv, GameGridInventory itemInventoryRight, GameGridInventory itemInventoryModule, bool __runOriginal)
-        {
+            __state = chipInv?.childItem;
             if (!__runOriginal) return false;   // another mod's prefix already ended this print
             GameItem chip = chipInv?.childItem;
-            if (chip == null || !chip.IsTag("PRINTER_FRAME_CHIP_TAG")) return true;
-            int placed = 0;
-            List<GameItem> frames = null;
+            if (item == null || chip == null || !chip.IsTag("PRINTER_FRAME_CHIP_TAG")) return true;
+            string frameId;
             try
             {
-                string frameId = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
-                int waitingBefore = item.GetTagReadonly(Production.WAITING_FRAMES_TAG).GetInt();
-                frames = waitingBefore > 0 ? new List<GameItem>() : MachineProgressHelper.GetFinishedItem(chip);
-                int extra = waitingBefore > 0 ? waitingBefore : Production.CountModules(item, Production.SERIAL_CNC_TAG);
-                // Nothing to do (no Serial CNC Module, frame fits): the game's code ends the print, so other patches on it apply.
-                if (waitingBefore == 0 && extra == 0 && frames.Count == 1 && frames[0] != null && itemInventoryRight != null
-                    && GraphUtils.CanAccept(itemInventoryRight, frames[0]))
+                frameId = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
+                if (item.GetTagReadonly(Production.WAITING_FRAMES_TAG).GetInt() > 0)
                 {
-                    DropUnplaced(frames);   // the game builds its own, so these were left behind
-                    return true;
-                }
-                for (int i = 0; i < extra; i++)
-                {
-                    GameItem frame = DirectoryMaster.Item(frameId);
-                    if (frame != null) frames.Add(frame);
-                }
-
-                int moved = 0, waiting = 0;
-                foreach (GameItem frame in frames)
-                {
-                    if (frame == null) continue;
-                    MachinePrinter.HandlePrintedItemQuality(frame, item, itemInventoryModule);
-                    // Game output route (tray, hopper, other grids); with no room it destroys the frame, so the mod reprints it.
-                    GraphUtils.EmporiumTryAdd(itemInventoryRight ?? EmporiumEntry.Instance.invElement, frame);
-                    if (frame.parentInventory == null)
+                    // ended here in every case: the game's code would print this print's frame a second time
+                    try
                     {
-                        waiting++;
+                        EndOldWait(item, chip, itemInventoryRight, itemInventoryModule, frameId);
                     }
-                    else if (frame.parentInventory != itemInventoryRight)
+                    catch (Exception e)
                     {
-                        moved++;
+                        Gsx.Log.Error("Frame print (older wait): " + e);
                     }
-                    placed++;
-                }
-                string name = frames.Count > 0 ? frames[0]?.name ?? frameId : frameId;
-                if (moved > 0)
-                {
-                    PlayerStore.Instance?.AddNightLog(Gsx.L("printer_frame_moved", moved, name), Gsx.NIGHTLOG_NOTICE);
-                    Gsx.Log.Log(moved + " printed frame(s) did not fit the printer tray and were moved to the store.");
-                }
-                if (waiting > 0)
-                {
-                    // The print stays finished but not ended (machine still STATE_WORKING, chip, modules and pouch locked): the game
-                    // calls FinishPrinting again at the next cycle end, without taking materials (only taken in STATE_READY).
-                    item.ModifyTag(Production.WAITING_FRAMES_TAG, state => state.Enable().SetInt(waiting));
-                    int target = item.GetTagReadonly("MACHINE_PROGRESS_TARGET_TAG").GetInt();
-                    item.ModifyTag("MACHINE_PROGRESS_CURRENT_TAG", state => state.Enable().SetInt(target));   // gauge stays at 100%
-                    PlayerStore.Instance?.AddNightLog(Gsx.L("printer_frame_waiting", waiting, name), Gsx.NIGHTLOG_NOTICE);
-                    Gsx.Log.Warning(waiting + " printed frame(s) had no room in the printer tray or the store: kept in the printer.");
                     return false;
                 }
-                ClearWaiting(item);
+                if (HasRoom(itemInventoryRight, frameId)) return true;
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Frame print: " + e);
+                return true;
+            }
+            // No room anywhere: the print stays finished but not ended (machine still STATE_WORKING, chip and modules
+            // locked); the game calls FinishPrinting again at the next cycle end, without taking materials.
+            try
+            {
+                int target = item.GetTagReadonly("MACHINE_PROGRESS_TARGET_TAG").GetInt();
+                item.ModifyTag("MACHINE_PROGRESS_CURRENT_TAG", state => state.Enable().SetInt(target));   // gauge stays at 100%
+                int frames = 1 + Production.CountModules(item, Production.SERIAL_CNC_TAG);
+                PlayerStore.Instance?.AddNightLog(Gsx.L("printer_frame_waiting", frames, Production.FrameName(frameId)), Gsx.NIGHTLOG_NOTICE);
+                Gsx.Log.Warning("Printed frame had no room in the printer tray or the store: the print waits for the next cycle.");
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Frame print (wait): " + e);
+            }
+            return false;
+        }
 
+        /// <summary>Room for the frame on the game's output route (GraphUtils.EmporiumTryAdd) without placing it.</summary>
+        private static bool HasRoom(GameGridInventory tray, string frameId)
+        {
+            EmporiumEntry e = EmporiumEntry.Instance;
+            if (e == null) return true;   // the game decides
+            GameItem probe = DirectoryMaster.Item(frameId);
+            if (probe == null) return true;
+            try
+            {
+                bool outside = MapUIManager.Instance != null && MapUIManager.Instance.isOutside;
+                if (tray != null && (GraphUtils.CanAccept(tray, probe) || (!outside && HopperTakes(tray, probe)))) return true;
+                foreach (GraphNodeStorage node in new GraphNodeStorage[] { outside ? e.afterhourWindow : null, e.backInvinvElement, e.invElement, e.showcaseElement, e.frontInvinvElement })
+                {
+                    if (node != null && GraphUtils.CanAccept(node, probe)) return true;
+                }
+                return false;
+            }
+            finally
+            {
+                probe.Destroy();
+            }
+        }
+
+        /// <summary>HopperHelper.TryRouteOverflow's test (its filter check is private), without moving the item.</summary>
+        private static bool HopperTakes(GameGridInventory tray, GameItem item)
+        {
+            foreach (GameItem intake in tray.childItems)
+            {
+                if (!HopperHelper.IsIntake(intake) || !GeneralHelper.IsItemOwned(intake)) continue;
+                int mode = HopperHelper.GetFilterMode(intake);
+                if (mode != 0 && HopperHelper.GetFilterList(intake).Contains(item.identifier) != (mode == 1)) continue;
+                GameInventory outlet = HopperHelper.FindOutlet(intake)?.parentInventory;
+                if (outlet != null && outlet != tray && GraphUtils.CanAccept(outlet, item)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>A print an older version kept waiting: its frames (the print's own among them) come out now or are kept
+        /// on the printer (PENDING_FRAMES_TAG), and the print ends here.</summary>
+        private static void EndOldWait(GameItem item, GameItem chip, GameGridInventory tray, GameGridInventory modules, string frameId)
+        {
+            int waiting = item.GetTagReadonly(Production.WAITING_FRAMES_TAG).GetInt();
+            item.ModifyTag(Production.WAITING_FRAMES_TAG, state => state.SetInt(0));
+            item.DisableTag(Production.WAITING_FRAMES_TAG);
+            try
+            {
+                var ids = new List<string>();
+                for (int i = 0; i < waiting; i++) ids.Add(frameId);
+                Production.PlaceFrames(item, tray, modules, ids);
+            }
+            finally
+            {
                 MachineProgressHelper.FinishProgressTypeMachine(item);
                 GeneralHelper.UnlockItem(chip);
                 MachineHelper.UnlockModuleInv(item);
                 item.SetSpriteAndShape("Items/items_tool2", "printer_off");
-                return false;
-            }
-            catch (Exception e)
-            {
-                // Nothing placed: the vanilla end of print runs. Frames placed: end the cycle here, or vanilla reprints them.
-                Gsx.Log.Error("Frame print: " + e);
-                ClearWaiting(item);
-                if (placed == 0)
-                {
-                    DropUnplaced(frames);
-                    return true;
-                }
-                MachineProgressHelper.FinishProgressTypeMachine(item);
-                GeneralHelper.UnlockItem(chip);
-                MachineHelper.UnlockModuleInv(item);
-                return false;
             }
         }
     }
@@ -264,6 +560,13 @@ namespace GunsmithExpansion
             try
             {
                 if (rollsCondition || printedItem == null || printer == null) return;
+                // High-end frames take Perfect Purity ingots only: their stats already count on it, so the game's ingot
+                // bonus (+100, stats x2) is left out; the print modules still count.
+                if (printedItem.IsTag("GUN_FRAME_TAG") && RareMaterials.IsRareFrame(printedItem.identifier))
+                {
+                    GunFrameHelper.SetPrintQuality(printedItem, ModuleHelper.GetAjustedQuality(printer));
+                    return;
+                }
                 if (!printedItem.IsTag("ADV_GUN_TAG") || printedItem.IsTag("GUN_FRAME_TAG")) return;
                 int bonus = Math.Min(Production.NOZZLE_MAX_BONUS, Production.CountModules(printer, Production.NOZZLE_TAG) * Production.NOZZLE_BONUS);
                 if (bonus > 0) GunHelper.MultiplyBaseStat(printedItem, bonus);

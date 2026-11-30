@@ -64,7 +64,7 @@ namespace GunsmithExpansion
         {
             GameItem item = ItemDirectory.CreateEmptyItem(CatId(n)).SetSpriteAndShapeFromMod(Gsx.MOD_ID, CatId(n));
             item.name = Gsx.L("vex_cat_" + n + "_name");
-            item.shortDescription = Gsx.L("vex_cat_" + n + "_desc", REVOKE_BELOW[n]);
+            item.shortDescription = Gsx.L("vex_cat_" + n + "_desc_papers", REVOKE_BELOW[n]);   // VexPapers: draws them with the permit too
             item.flavorText = Gsx.L("vex_cat_" + n + "_flavor");
             item.unitValue = 0L;
             item.EnableTag("IMPORTANT_TAG");
@@ -89,13 +89,6 @@ namespace GunsmithExpansion
                 {
                     bool earned = Progression.IsSigned(n) && Progression.BlackMarketRep >= Progression.BLACK_MARKET_REP[n];
                     if (Held(n) ? Owned(n) : !earned) continue;
-                    // Useless while the game's permit of this tier is held: held (cover), but no item until the permit goes.
-                    if (Progression.HasPermit(n))
-                    {
-                        if (!Held(n)) Gsx.Log.Log("Vex's lucky cat " + n + " held; not given while Weapon Permit " + n + " is held.");
-                        SetHeld(n, true);
-                        continue;
-                    }
                     GameItem cat = Gsx.Make(CatId(n));
                     if (cat == null) continue;
                     // Back counter (the front one is the customers' side), else wherever there is room. Not ModHelper.MoveItemToBackCounter
@@ -231,7 +224,7 @@ namespace GunsmithExpansion
             if (PlayerStore.Instance == null || StoreStation.Instance == null || EmporiumEntry.Instance == null) return tiers;
             if (!Progression.ShadyDayAllowed(StoreStation.GetDayCounter())) return tiers;
             for (int n = 1; n <= 3; n++)
-                if (Progression.IsShadyStream(n) && ShowcaseHelper.IsShowcaseContainItemById(CatId(n))) tiers.Add(n);
+                if ((Progression.IsShadyStream(n) || VexPapers.BothStreams(n)) && ShowcaseHelper.IsShowcaseContainItemById(CatId(n))) tiers.Add(n);
             return tiers;
         }
 

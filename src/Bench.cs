@@ -14,11 +14,22 @@ namespace GunsmithExpansion
         public const int PARTS_FOR_NEW = 3;
         public const int INGOTS_FOR_NEW = 1;
         // Cost follows the gun's value so a step never pays back at the counter, counted in gun parts: 1 ingot per started
-        // VALUE_PER_INGOT of value, 2 more for New; an ingot stands for 2 parts. The tooltip shows it (AddCostLine).
+        // VALUE_PER_INGOT of value, 2 more for New; an ingot stands for 2 parts, a purer one for more, at its value (Perfect
+        // 150 = 6 parts, Very High 75 = 3). The tooltip shows it (AddCostLine).
         public const int VALUE_PER_INGOT = 280;
         public const int PARTS_PER_INGOT = 2;
+        public const int PARTS_PER_VERY_HIGH = 3;
+        public const int PARTS_PER_PERFECT = 6;
         public const int PARTS_EXTRA_NEW = 4;   // = 2 ingots
         private const int MAX_NEED = 9 * PARTS_PER_INGOT;   // 9 ingots fill the tray: never ask for more
+        private const int MAX_INGOTS_TRIED = 12;   // the 9x6 tray holds 9
+
+        internal static int PartsOf(GameItem ingot)
+        {
+            string purity = IngotPurityHelper.GetPurity(ingot);
+            if (purity == IngotPurityHelper.INGOT_PURITY_PERFECT) return PARTS_PER_PERFECT;
+            return purity == IngotPurityHelper.INGOT_PURITY_VERY_HIGH ? PARTS_PER_VERY_HIGH : PARTS_PER_INGOT;
+        }
 
         internal static int Need(GameItem gun, bool toNew)
         {
@@ -27,13 +38,21 @@ namespace GunsmithExpansion
             return (int)System.Math.Min(MAX_NEED, need);
         }
 
-        /// <summary>Ingots alone first (keeps the rarer parts; an odd need takes one more), else ingots plus parts.</summary>
-        internal static bool Pay(int need, int ingots, int parts, out int useIngots, out int useParts)
+        /// <summary>Ingots alone first (keeps the rarer parts): the set that wastes the fewest parts, the least pure on a tie
+        /// (ingotParts sorted ascending, from PartsOf); else every ingot plus parts. useIngots: indexes into ingotParts.</summary>
+        internal static bool Pay(int need, IList<int> ingotParts, int parts, out List<int> useIngots, out int useParts)
         {
-            int alone = (need + PARTS_PER_INGOT - 1) / PARTS_PER_INGOT;
-            if (ingots >= alone) { useIngots = alone; useParts = 0; return true; }
-            useIngots = ingots;
-            useParts = need - ingots * PARTS_PER_INGOT;
+            int n = System.Math.Min(ingotParts.Count, MAX_INGOTS_TRIED), best = (1 << n) - 1, bestSum = int.MaxValue;
+            for (int mask = 1; mask < 1 << n; mask++)
+            {
+                int sum = 0;
+                for (int i = 0; i < n; i++) if ((mask >> i & 1) != 0) sum += ingotParts[i];
+                if (sum >= need && sum < bestSum) { best = mask; bestSum = sum; }
+            }
+            useIngots = new List<int>();
+            int covered = 0;
+            for (int i = 0; i < n; i++) if ((best >> i & 1) != 0) { useIngots.Add(i); covered += ingotParts[i]; }
+            useParts = System.Math.Max(0, need - covered);
             return parts >= useParts;
         }
 
@@ -60,7 +79,7 @@ namespace GunsmithExpansion
                 else
                 {
                     int need = Need(gun, Next(now) == ItemFeatureList.EquipmentCondition.New);
-                    line = Gsx.L("bench_cost", (need + PARTS_PER_INGOT - 1) / PARTS_PER_INGOT);
+                    line = Gsx.L("bench_cost", (need + PARTS_PER_INGOT - 1) / PARTS_PER_INGOT, (need + PARTS_PER_PERFECT - 1) / PARTS_PER_PERFECT);
                 }
             }
             builder.AddLine(line, color: RenderHandler.ColorPalette.LightCyan);
@@ -125,7 +144,7 @@ namespace GunsmithExpansion
             gunGrid.onSlotRemoveItemEndFunc += (_, inv, _) =>
                 bench.SetSpriteAndShapeFromMod(Gsx.MOD_ID, GunIn(inv) != null ? ID + "_b" : ID);
             bench.name = Gsx.L(ID + "_name");
-            bench.shortDescription = Gsx.L(ID + "_desc2", PARTS_PER_INGOT);   // the cost itself: AddCostLine
+            bench.shortDescription = Gsx.L(ID + "_desc2", PARTS_PER_INGOT, PARTS_PER_VERY_HIGH, PARTS_PER_PERFECT);   // the cost itself: AddCostLine
             bench.unitValue = 300L;
             bench.EnableTag("CONTAINER_TAG");
             // Not STANDARD_MACHINE_TAG: the game's Module Bay Expansion Kit takes any machine with it and reshapes its storage 1
@@ -173,12 +192,13 @@ namespace GunsmithExpansion
 
             List<GameItem> parts = GraphUtils.FindAllChildrenType(partsGrid, (GameItem i) => i.identifier == "gun_part");
             List<GameItem> ingots = GraphUtils.FindAllChildrenType(partsGrid, (GameItem i) => i.identifier == "metal_ingot");
-            if (!Pay(Need(gun, toNew), ingots.Count, parts.Count, out int needIngots, out int needParts)) return;
+            ingots.Sort((a, b) => PartsOf(a).CompareTo(PartsOf(b)));
+            if (!Pay(Need(gun, toNew), ingots.ConvertAll(PartsOf), parts.Count, out List<int> useIngots, out int needParts)) return;
 
             if (!PowerHelper.DrawPowerSource(battery.childItem, MachineryHelper.GetMachinePowerUsage(bench))) return;
 
             for (int i = 0; i < needParts; i++) parts[i].Destroy();
-            for (int i = 0; i < needIngots; i++) ingots[i].Destroy();
+            foreach (int i in useIngots) ingots[i].Destroy();
             GunHelper.SetEquipmentCondition(gun, next);
             PlayerStore.Instance?.AddNightLog(Gsx.L("bench_nightlog", gun.GetDisplayName(), Gsx.L("bench_cond_" + next.ToString().ToLowerInvariant())), Gsx.NIGHTLOG_GOOD);
         }

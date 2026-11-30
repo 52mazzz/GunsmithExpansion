@@ -118,8 +118,10 @@ namespace GunsmithExpansion
 
             bool suppressor = item.IsTag(GunModHelper.MOD_SUPPRESSOR_TAG);
             bool underbarrel = slotTag == GunModHelper.MOD_UNDER_RAIL_TAG;
+            bool muzzle = slotTag == GunModHelper.MOD_BARREL_TAG;
             bool Refuses(string gun) => (suppressor && Array.IndexOf(Guns.REVOLVERS, gun) >= 0)
-                || (underbarrel && Array.IndexOf(Guns.BUILT_IN_UNDERBARREL, gun) >= 0);
+                || (underbarrel && Array.IndexOf(Guns.BUILT_IN_UNDERBARREL, gun) >= 0)
+                || (muzzle && Array.IndexOf(Guns.NO_MUZZLE, gun) >= 0);
 
             if (only != null)
             {
@@ -134,6 +136,10 @@ namespace GunsmithExpansion
             foreach (string gun in suppressor ? Guns.REVOLVERS : underbarrel ? Guns.BUILT_IN_UNDERBARREL : Array.Empty<string>())
             {
                 except.Add(GunName(gun));
+            }
+            if (muzzle)
+            {
+                foreach (string gun in Guns.NO_MUZZLE) except.Add(GunName(gun));
             }
             return except.Count == 0 ? Gsx.L("gsx_attach_any") : Gsx.L("gsx_attach_any_except", string.Join(Gsx.L("gsx_attach_sep"), except));
         }

@@ -60,7 +60,7 @@ namespace GunsmithExpansion
 
         public static void RegisterItems(ModItemDirectory dir)
         {
-            // Priced at their average contents (2 attachments 181, 5 boxes 104) so Vex's price floor (NightShop.PriceFor) holds inside.
+            // Base values use the full loot tables; the parts crate filters them to the current Vex rank.
             dir.Add(PARTS, () => Crate(PARTS, 180, OpenParts));
             dir.Add(AMMO, () => Crate(AMMO, 105, OpenAmmo));
             dir.Add(WEAPON, () => Crate(WEAPON, 300, OpenWeapon));
@@ -80,8 +80,12 @@ namespace GunsmithExpansion
             item.mayActivateSlotItemFunc = (crate, _, _) => GeneralHelper.IsItemOwned(crate);
             item.onActivateSlotItemFunc = (crate, _, _) => Open(crate, roll);
             ContainerHelper.AddContainerTooltipTag(item);   // the game's "Double-Click To Open" line
+            item.shortDescription += RareMaterials.CrateLine(id);
             return item;
         }
+
+        /// <summary>A crate of another file (RareMaterials.PARCEL): same opening, room check and tooltip.</summary>
+        internal static GameItem MakeCrate(string id, long value, System.Func<List<GameItem>> roll) => Crate(id, value, roll);
 
         // ---- opening ------------------------------------------------------
         // EmporiumTryAdd destroys what does not fit, so the contents are placed while the crate still exists;
@@ -120,6 +124,7 @@ namespace GunsmithExpansion
             }
             else if (PlaceAll(loot))
             {
+                RareMaterials.OnCrateOpened(crate.identifier);
                 crate.Destroy();
                 return;
             }
@@ -229,16 +234,41 @@ namespace GunsmithExpansion
 
         private static List<GameItem> OpenParts()
         {
+            int tier = Progression.Tier;
+            List<(string, int)> common = AvailableParts(CommonModTable, tier);
             var loot = new List<GameItem>
             {
-                Gsx.Make(Gsx.Pick(CommonModTable)),
-                Gsx.Make(Gsx.Pick(CommonModTable)),
+                Gsx.Make(Gsx.Pick(common)),
+                Gsx.Make(Gsx.Pick(common)),
             };
-            if (RNG.Roll(15))
+            List<(string, int)> rare = AvailableParts(RareModTable, tier);
+            if (rare.Count > 0 && RNG.Roll(15))
             {
-                loot.Add(Gsx.Make(Gsx.Pick(RareModTable)));
+                loot.Add(Gsx.Make(Gsx.Pick(rare)));
             }
             return loot;
+        }
+
+        private static List<(string, int)> AvailableParts(List<(string, int)> table, int tier) =>
+            table.FindAll(entry => LootRank(entry.Item1) <= tier);
+
+        private static int LootRank(string id)
+        {
+            switch (id)
+            {
+                case "internal_springs":
+                case "trigger_group":
+                    return 1;
+                case "compensator":
+                case "silencer2":
+                case "match_barrel":
+                case "internal_springs_improved":
+                    return 2;
+                case "grip":
+                    return 3;
+                default:
+                    return Workshop.AttachmentRank(id);
+            }
         }
 
         private static List<GameItem> OpenWeapon()
@@ -247,11 +277,14 @@ namespace GunsmithExpansion
             {
                 return new List<GameItem> { Guns.Make(Guns.GILDED_PISTOL, Gsx.Pick(WeaponCondition)) };
             }
+            GameItem syndicate = ProbablyNuclear.RollSyndicateCrate();
+            if (syndicate != null) return new List<GameItem> { syndicate };
             var loot = new List<GameItem> { Guns.Make(Gsx.Pick(ProbablyNuclear.WithSyndicateGuns(WeaponTable)), Gsx.Pick(WeaponCondition)) };
             if (RNG.Roll(25))
             {
                 loot.Add(Gsx.Make(Gsx.Pick(AmmoTable)));
             }
+            RareMaterials.CrateBonus(loot, WEAPON);
             return loot;
         }
 
@@ -331,11 +364,14 @@ namespace GunsmithExpansion
                 return new List<GameItem> { Gsx.Make(Crucible.ID) };
             }
             string gun = forced ?? (malorian ? Guns.MALORIAN : RNG.Roll(GILDED_CHANCE) ? Guns.GILDED_PISTOL : Gsx.Pick(CollectorGunTable));
+            int tier = Progression.Tier;
+            List<(string, int)> parts = AvailableParts(RareModTable, tier);
+            if (parts.Count == 0) parts = AvailableParts(CommonModTable, tier);
             return new List<GameItem>
             {
                 Guns.Make(gun, Cond.New),
-                Gsx.Make(Gsx.Pick(RareModTable)),
-                Gsx.Make(Gsx.Pick(RareModTable)),
+                Gsx.Make(Gsx.Pick(parts)),
+                Gsx.Make(Gsx.Pick(parts)),
             };
         }
     }

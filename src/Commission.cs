@@ -64,6 +64,8 @@ namespace GunsmithExpansion
 
         private static int ReturnDay => ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_RETURN_DAY, -1);
         public static bool IsOpen => ReturnDay >= 0;
+        // The accepted tier stays in the order book after the buyer returns.
+        public static bool HasAcceptedOrder => ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_TIER, 0) > 0;
         public static int Deposit => ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_DEPOSIT, 0);
 
         public static bool IsActive(GunOrderData order) => order != null && order == active;

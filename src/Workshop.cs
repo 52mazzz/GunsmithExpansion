@@ -38,6 +38,7 @@ namespace GunsmithExpansion
         private static readonly Dictionary<string, (string id, int count)[]> Parts = new Dictionary<string, (string, int)[]>
         {
             { Guns.POCKET_PISTOL, new[] { ("printer_plastic", 1), ("scrap_metal", 1) } },
+            { SammWeapons.PIPE, new[] { ("scrap_metal", 2) } },
             { Guns.COMPACT_SMG, new[] { ("printer_plastic", 2), ("gun_part", 1), ("scrap_metal", 1) } },
             { Guns.SLUG_GUN, new[] { ("gun_part", 1), ("scrap_metal", 3) } },
             { Guns.SERVICE_10, new[] { ("gun_part", 2), ("scrap_metal", 2) } },
@@ -48,6 +49,10 @@ namespace GunsmithExpansion
             { Guns.FIVE_SEVEN, new[] { ("gun_part", 2), ("printer_plastic", 1), ("scrap_metal", 1) } },   // polymer frame
             { Guns.LL_PISTOL, new[] { ("printer_plastic", 1), ("scrap_metal", 1) } },
             { Guns.RIOT_GUN, new[] { ("gun_part", 1), ("scrap_metal", 2) } },
+            // High-end guns give no perfect metal back (worked into the gun): parts, scrap and electronics only.
+            { Guns.LANCET, new[] { ("common_electronic", 2), ("gun_part", 1) } },
+            { Guns.STAMPEDE, new[] { ("gun_part", 2), ("scrap_metal", 3) } },
+            { Guns.BASTION, new[] { ("gun_part", 3), ("scrap_metal", 2) } },
         };
 
         /// <summary>Any other mod gun: one gun part per 150 credits of value (1 to 6), 2 scrap.</summary>
@@ -69,6 +74,7 @@ namespace GunsmithExpansion
             {
                 for (int i = 0; i < count; i++) GraphUtils.EmporiumTryAdd(inventory, Gsx.Make(id));
             }
+            RareMaterials.ChipFromFirstTeardown(gun.identifier, inventory);
             AudioManager.Instance?.Play2("modding1");   // the game's gun repair sound
         }
 
@@ -106,6 +112,7 @@ namespace GunsmithExpansion
         public static void MaybeAddSellerGun(int tier)
         {
             if (PlayerStore.Instance == null || !RNG.Roll(SELLER_MOD_GUN_CHANCE)) return;
+            if (RareMaterials.MaybeSell(Progression.ClampTier(tier))) return;
             string[] pool = SellerGuns[Progression.ClampTier(tier)];
             string id = pool[RNG.GetRandomIntExculsive(0, pool.Length)];
             PlayerStore.Instance.AddDirectSellingItemToTable(Guns.Make(id, RNG.Roll(50) ? Cond.Poor : Cond.Fair));
@@ -121,16 +128,23 @@ namespace GunsmithExpansion
             StoreClient client = manager?.clientStack?.Find(c => c?.identifier == RETIRED_GUNSMITH_ID);
             Dialogue main = client?.mainDialogue;
             if (main == null) return;
-            Action lay = main.endAction;
-            main.endAction = delegate
+            main.endAction -= AddRetiredStock;
+            main.endAction += AddRetiredStock;
+        }
+
+        private static void AddRetiredStock()
+        {
+            try
             {
-                lay?.Invoke();
                 if (PlayerStore.Instance == null) return;
                 PlayerStore.Instance.AddDirectSellingItemToTable(Printing.ChipId(Guns.LL_PISTOL));
                 if (StoreStation.GetDayCounter() >= RETIRED_GRIP_DAY && RNG.Roll(RETIRED_GRIP_CHANCE))
                     PlayerStore.Instance.AddDirectSellingItemToTable(Production.AttachmentChipId(GunMods.ANGLED_GRIP));
-            };
-            Gsx.Log.Log("Retired Gunsmith: mod chips added to his stock.");
+            }
+            catch (Exception error)
+            {
+                Gsx.Log.Warning("Retired Gunsmith: could not add the extra chips: " + error);
+            }
         }
 
         private static bool serviceGunsAdded;
@@ -186,24 +200,16 @@ namespace GunsmithExpansion
 
         // ---- 3. the tinkerer: a buyer for loose attachments ----------------------------
         public const string TINKERER_ID = Gsx.MOD_ID + ".tinkerer";
-        public const int TINKERER_CHANCE = 30;          // % per day
-        public const int TINKERER_MIN_LOOSE_MODS = 2;
-        /// <summary>% per day with an attachment in the display case (like the game's gun buyers, GUN_BUYERS).</summary>
+        /// <summary>% per day with an attachment in the display case (like the game's gun buyers, GUN_BUYERS); never without one.</summary>
         public const int TINKERER_SHOWCASE_CHANCE = 50;
         private const string KEY_TINKERER_DAY = "tinkerer_day";
 
-        private static bool IsLooseAttachment(GameItem item) =>
-            item.IsTag("WEAPON_MOD_TAG") && !(item.parentInventory?.GetParentItem()?.IsTag("ADV_GUN_TAG") ?? false);
-
-        private static int CountLooseAttachments()
+        /// <summary>% per day, scaled by the player's setting (Settings.TinkererRate), at most 100.</summary>
+        internal static int TinkererChance()
         {
-            if (EmporiumEntry.Instance == null) return 0;
-            int n = 0;
-            foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
-            {
-                if (IsLooseAttachment(item)) n++;
-            }
-            return n;
+            int chance = TINKERER_SHOWCASE_CHANCE;
+            chance = chance * Settings.TinkererRate / 100;
+            return Math.Min(100, chance);
         }
 
         private static void AddTinkerer(StoreClientManager manager)
@@ -212,11 +218,10 @@ namespace GunsmithExpansion
             if (day < 2 || ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_TINKERER_DAY, -1) == day) return;
             ModHelper.SetModDataInt(Gsx.MOD_ID, KEY_TINKERER_DAY, day);
             // extra client like Vex's buyers: display-case visitors share the few normal customer slots
-            bool shown = ShowcaseAttachment() != null;
-            if (shown ? !RNG.Roll(TINKERER_SHOWCASE_CHANCE)
-                      : CountLooseAttachments() < TINKERER_MIN_LOOSE_MODS || !RNG.Roll(TINKERER_CHANCE)) return;
+            int chance = TinkererChance();
+            if (chance <= 0 || ShowcaseAttachment() == null || !RNG.Roll(chance)) return;
             manager.AddClient(CreateTinkerer());
-            Gsx.Log.Log("Gun Tinkerer comes today" + (shown ? " (drawn by the display case)." : "."));
+            Gsx.Log.Log("Gun Tinkerer comes today (drawn by the display case).");
         }
 
         /// <summary>An attachment shown in the display case: it draws the tinkerer, as a gun permit draws gun buyers.</summary>
@@ -262,18 +267,23 @@ namespace GunsmithExpansion
 
         private static readonly Dictionary<string, int> MOD_RANK = new Dictionary<string, int>
         {
-            { GunMods.SCOPE_2X, 1 }, { GunMods.HEAVY_SUPPRESSOR, 1 }, { GunMods.FOLDING_STOCK, 1 },
+            { GunMods.SCOPE_2X, 1 }, { GunMods.HEAVY_SUPPRESSOR, 2 }, { GunMods.FOLDING_STOCK, 1 },
             { GunMods.MATCH_TRIGGER, 1 }, { GunMods.REINFORCED_FRAME, 1 },
             { GunMods.BAYONET, 2 },
             { GunMods.GOLD_INLAY, 3 }, { GunMods.OVERPRESSURE_KIT, 3 },
+            { GunMods.MASTERKEY, 3 },
+            { GunMods.TASER_MODULE, 2 },
+            { GunMods.ALLOY_LINER, 3 }, { GunMods.BALLISTIC_SIGHT, 3 },
         };
+
+        internal static int AttachmentRank(string id) => MOD_RANK.TryGetValue(id, out int rank) ? rank : 0;
 
         /// <summary>One premium per item (ClientTemporary: the game drops it when the item leaves the client area).</summary>
         private static void AddRankPremium(GameItem item)
         {
             if (!GeneralHelper.IsItemOwned(item) || !item.IsTag("WEAPON_MOD_TAG")) return;
             if (item.FindItemFeatureByCategory(PREMIUM_CATEGORY) != null) return;
-            MOD_RANK.TryGetValue(item.identifier, out int rank);
+            int rank = AttachmentRank(item.identifier);
             string label = Gsx.L("tinkerer_premium");
             ItemFeature feature = new ItemFeature(ItemFeature.FeatureType.ClientTemporary)
             {
@@ -299,21 +309,9 @@ namespace GunsmithExpansion
         {
             switch (tier)
             {
-                case 1:   // pocket gun: fewer than 8 inventory cells (vanilla pistols are about 10)
-                    return new GunOrderData
-                    {
-                        tier = 1,
-                        baseReward = 95 + RNG.GetRandomInt(0, 10),
-                        dialogText = Gsx.L("order_pocket"),
-                        mandatoryRequirements = { Req("GUN_SIZE_TAG", 8, atMost: true), Req("GUN_CURRENT_FIREPOWER_TAG", 10) },
-                        bonusRequirements =
-                        {
-                            Req("GUN_SIZE_TAG", 7, 30, atMost: true),
-                            Req("GUN_SIZE_TAG", 6, 35, atMost: true),
-                            Req("GUN_CURRENT_ERGONOMICS_TAG", 60, 35),
-                            Req("GUN_CURRENT_RELIABILITY_TAG", 35, 30),
-                        },
-                    };
+                case 1:
+                    if (!PocketOrderOpen || RNG.Roll(TRAINING_CHANCE)) return TrainingOrder();
+                    return PocketOrder();
                 case 2:   // compact 10mm sidearm: 10mm, at most 13 cells, real firepower
                     if (NeonLink.Enabled && RNG.Roll(BOARDING_CHANCE)) return BoardingOrder();
                     if (ProbablyNuclear.Enabled && RNG.Roll(SYNDICATE_CHANCE)) return SyndicateOrder();
@@ -356,6 +354,51 @@ namespace GunsmithExpansion
                     };
             }
         }
+
+        /// <summary>Share of the mod's rank 1 orders that are training orders once pocket orders are open.</summary>
+        internal const int TRAINING_CHANCE = 50;
+
+        /// <summary>Pocket orders wait for Vex's contract II or the Weapon Permit II.</summary>
+        internal static bool PocketOrderOpen => Progression.Tier >= 2 || Progression.HasPermit(2);
+
+        /// <summary>Pocket gun: fewer than 8 inventory cells (vanilla pistols are about 10).</summary>
+        internal static GunOrderData PocketOrder() => new GunOrderData
+        {
+            tier = 1,
+            baseReward = 95 + RNG.GetRandomInt(0, 10),
+            dialogText = Gsx.L("order_pocket"),
+            mandatoryRequirements = { Req("GUN_SIZE_TAG", 8, atMost: true), Req("GUN_CURRENT_FIREPOWER_TAG", 10) },
+            bonusRequirements =
+            {
+                Req("GUN_SIZE_TAG", 7, 30, atMost: true),
+                Req("GUN_SIZE_TAG", 6, 35, atMost: true),
+                Req("GUN_CURRENT_ERGONOMICS_TAG", 60, 35),
+                Req("GUN_CURRENT_RELIABILITY_TAG", 35, 30),
+            },
+        };
+
+        /// <summary>Training drills: an unconverted less-lethal gun (LessLethalOrderPatch). Its "firepower below" requirement,
+        /// which the game never makes, is what marks the order (IsTrainingOrder).</summary>
+        internal const int TRAINING_FIREPOWER = 13;
+
+        internal static GunOrderData TrainingOrder() => new GunOrderData
+        {
+            tier = 1,
+            baseReward = 80 + RNG.GetRandomInt(0, 10),
+            dialogText = Gsx.L("order_training"),
+            mandatoryRequirements = { Req("GUN_CURRENT_FIREPOWER_TAG", TRAINING_FIREPOWER, atMost: true) },
+            bonusRequirements =
+            {
+                Req("GUN_CURRENT_RELIABILITY_TAG", 45, 25),
+                Req("GUN_CURRENT_ERGONOMICS_TAG", 50, 25),
+                Req("GUN_CURRENT_ACCURACY_TAG", 45, 20),
+            },
+        };
+
+        // Tier and value too, so another mod's "firepower below" order is never taken for ours.
+        internal static bool IsTrainingOrder(GunOrderData order) =>
+            order != null && !order.isServiceOrder && order.tier == 1 && order.mandatoryRequirements != null && order.mandatoryRequirements.Exists(
+                r => r != null && r.id == "GUN_CURRENT_FIREPOWER_TAG" && !r.isMustBeLargerThan && r.value == TRAINING_FIREPOWER);
 
         /// <summary>With ProbablyNuclear enabled, a share of the rest of the rank 2 orders ask for its caseless caliber (220,
         /// the Cobra): nothing left behind. Good condition meets 2 of 4 bonuses, Excellent all of them (same cap as the
@@ -431,8 +474,9 @@ namespace GunsmithExpansion
         public const string PRESS_10 = "gsx_press_10";
         public const string PRESS_45 = "gsx_press_45";
         public const string PRESS_12 = "gsx_press_12";
+        public const string PRESS_CASELESS = "gsx_press_caseless";   // ProbablyNuclear's caliber; sold by Vex only while it is enabled
 
-        public static bool IsPress(string id) => id == PRESS_22 || id == PRESS_10 || id == PRESS_45 || id == PRESS_12;
+        public static bool IsPress(string id) => id == PRESS_22 || id == PRESS_10 || id == PRESS_45 || id == PRESS_12 || id == PRESS_CASELESS || AmmoChips.IsPress(id);
 
         public static void RegisterItems(ModItemDirectory dir)
         {
@@ -440,9 +484,11 @@ namespace GunsmithExpansion
             // .22: 1 scrap -> 3 rounds, 1 cycle. 10mm: 2 scrap -> 4 rounds, 2 cycles (Metal Printing Module).
             dir.Add(PRESS_22, () => Press(PRESS_22, 260, 20, Ammo.AMMO_22_RELOAD, 3, 1, null));
             dir.Add(PRESS_10, () => Press(PRESS_10, 380, 30, Ammo.AMMO_10_RELOAD, 4, 2, Printing.METAL_MODULE_TAG));
-            // .45: 2 scrap -> 2 rounds (Metal Printing Module); 12 gauge: 1 spool + 2 scrap -> 2 shells.
-            dir.Add(PRESS_45, () => Press(PRESS_45, 400, 30, Ammo.AMMO_45, 2, 2, Printing.METAL_MODULE_TAG));
+            // .45: 4 scrap -> 3 rounds in 3 cycles (Metal Printing Module); 12 gauge: 1 spool + 2 scrap -> 2 shells.
+            dir.Add(PRESS_45, () => Press(PRESS_45, 400, 50, Ammo.AMMO_45, 3, 4, Printing.METAL_MODULE_TAG));
             dir.Add(PRESS_12, () => Press(PRESS_12, 400, 30, Ammo.AMMO_12, 2, 2, Printing.METAL_MODULE_TAG, plastic: 1));
+            // caseless: 1 spool + 2 scrap -> 4 rounds of ours (never its id: gone with that mod, it would print an empty item)
+            dir.Add(PRESS_CASELESS, () => Press(PRESS_CASELESS, 400, 30, Ammo.AMMO_220, 4, 2, Printing.METAL_MODULE_TAG, plastic: 1));
         }
 
         /// <summary>A printer chip drawn from the vanilla chip sprite at run time (no game file shipped).</summary>
@@ -473,6 +519,7 @@ namespace GunsmithExpansion
 
         private static bool Prefix(GameItem targetItem)
         {
+            if (targetItem != null && targetItem.IsTag(FriesSoul.DISK)) return false;   // the screwdriver takes her chip out instead
             if (!Workshop.IsModGun(targetItem))
             {
                 // A game gun in our locker or bench: unload its attachments to the store first, then the game strips it.
@@ -482,6 +529,12 @@ namespace GunsmithExpansion
                     catch (Exception e) { Gsx.Log.Error("Disassembly of " + targetItem.identifier + ": " + e); }
                 }
                 return true;
+            }
+            if (Fries.Is(targetItem))
+            {
+                // it cannot be taken apart: warnings, then its emergency beacon
+                FriesVoice.Safe("screwdriver", () => FriesTrouble.OnScrewdriver(targetItem));
+                return false;
             }
             try
             {
@@ -549,7 +602,9 @@ namespace GunsmithExpansion
                 // The mod's orders may need a size or caliber the player's guns lack: keep the game's order until
                 // the player owns a gun that meets the mandatory requirements.
                 EmporiumEntry shop = EmporiumEntry.Instance;
-                if (order == null || shop == null || !shop.GetAllOwnedItems().Any(item => item != null && item.IsTag("ADV_GUN_TAG") && !LessLethal.IsUnconverted(item)
+                bool training = Workshop.IsTrainingOrder(order);
+                if (order == null || shop == null || !shop.GetAllOwnedItems().Any(item => item != null && item.IsTag("ADV_GUN_TAG")
+                    && LessLethal.IsUnconverted(item) == training
                     && order.mandatoryRequirements.All(requirement => requirement.IsMet(item)))) return;
                 __result = order;
             }
@@ -574,8 +629,9 @@ namespace GunsmithExpansion
             {
                 if (__result == null || StoreStation.Instance == null || StoreStation.GetDayCounter() < 2) return;
                 GameItem attachment = Workshop.ShowcaseAttachment();
-                if (attachment != null && !__result.Exists(e => e.Item1 == Workshop.TINKERER_ID))
-                    __result.Add((Workshop.TINKERER_ID, Workshop.TINKERER_SHOWCASE_CHANCE, attachment.identifier));
+                int chance = Workshop.TinkererChance();
+                if (attachment != null && chance > 0 && !__result.Exists(e => e.Item1 == Workshop.TINKERER_ID))
+                    __result.Add((Workshop.TINKERER_ID, chance, attachment.identifier));
             }
             catch (System.Exception e)
             {

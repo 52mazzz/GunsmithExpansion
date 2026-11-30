@@ -89,7 +89,7 @@ namespace GunsmithExpansion
             return gun;
         }
 
-        public static bool Is(GameItem item) => item != null && item.identifier == ID;
+        public static bool Is(GameItem item) => FriesSoul.Is(item);   // her body, or any weapon holding her chip
 
         public static bool Awake => ModHelper.GetModDataBool(Gsx.MOD_ID, KEY_AWAKE, false);
 
@@ -98,7 +98,7 @@ namespace GunsmithExpansion
             if (ScreenOpen()) return null;
             foreach (System.WeakReference<GameItem> w in guns)
             {
-                if (w.TryGetTarget(out GameItem g) && g is GameItemElement e && IsShown(e) && GeneralHelper.IsItemOwned(e)) return e;
+                if (w.TryGetTarget(out GameItem g) && g is GameItemElement e && Is(e) && IsShown(e) && GeneralHelper.IsItemOwned(e)) return e;
             }
             return null;
         }
@@ -107,7 +107,7 @@ namespace GunsmithExpansion
         {
             foreach (System.WeakReference<GameItem> w in guns)
             {
-                if (w.TryGetTarget(out GameItem g) && g is GameItemElement e && !e.IsDestroyed() && e.handler != null && GeneralHelper.IsItemOwned(e)) yield return e;
+                if (w.TryGetTarget(out GameItem g) && g is GameItemElement e && !e.IsDestroyed() && e.handler != null && Is(e) && GeneralHelper.IsItemOwned(e)) yield return e;
             }
         }
 
@@ -300,6 +300,8 @@ namespace GunsmithExpansion
             int from = last < 0 ? SELLER_MIN_DAY : last + SELLER_RETURN_DAYS;
             if (day < from) return;
             if (last >= 0 && PlayerHasFries()) return;
+            if (FriesTrouble.RefundPending) return;   // the buyer may bring it back first
+            if (FriesStory.MarcoAway) return;          // it went back to the corpo: Marco is done with this shop
             if (!RNG.Roll(SELLER_CHANCE + SELLER_CHANCE_PER_DAY * (day - from))) return;
             // He only comes if the player can pay him (checked again when he walks in).
             int price = SellerPrice();
@@ -334,7 +336,8 @@ namespace GunsmithExpansion
         private static bool PlayerHasFries()
         {
             if (EmporiumEntry.Instance == null) return false;
-            return EmporiumEntry.Instance.GetAllItems().Exists(i => i != null && i.identifier == ID);
+            // a body (empty or not), her chip or a weapon holding it
+            return EmporiumEntry.Instance.GetAllItems().Exists(i => i != null && (i.identifier == ID || i.identifier == FriesStory.CHIP_ID || i.IsTag(FriesSoul.DISK)));
         }
 
         /// <summary>Marco with the stolen gun on the counter, built like the game's lucky scavenger. If the player spent the
@@ -648,6 +651,7 @@ namespace GunsmithExpansion
             else instance.canHush &= canHush;
             instance.speaker = gun;
             instance.anchor = anchor;
+            line = FriesTrouble.Muffle(gun, line);
             foreach (string part in line.Split('|'))
             {
                 if (part.Trim().Length > 0) instance.pending.Enqueue(part.Trim());
@@ -722,6 +726,7 @@ namespace GunsmithExpansion
         {
             if (animated != null && animated != gun) RestoreFace();
             if (gun == null || gun.IsDestroyed()) return;
+            if (gun.identifier != Fries.ID) return;   // her chip in another weapon: a voice, no face
             Sprite frame = Frame(face);
             if (frame == null)
             {
@@ -868,6 +873,9 @@ namespace GunsmithExpansion
         {
             if (__instance.IsDraggingItem) FriesVoice.Safe("pick-up", () => Fries.OnPickedUp(__instance.GetCurrentItem()));
         }
+
+        // before the drag takes a part off its gun
+        private static void Prefix() => FriesVoice.Safe("suppressor", FriesTrouble.NoteSuppressors);
     }
 
     /// <summary>EndDrag has a cancelled flag in some builds: patch whichever overload exists.
@@ -891,6 +899,7 @@ namespace GunsmithExpansion
         {
             bool cancelled = __args.Length > 0 && __args[0] is bool b && b;   // a cancelled drag puts it back where it was
             if (!cancelled) FriesVoice.Safe("drop", () => Fries.OnDropped(__state));
+            FriesVoice.Safe("suppressor", FriesTrouble.CheckSuppressors);
         }
     }
 

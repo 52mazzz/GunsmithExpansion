@@ -180,8 +180,8 @@ namespace GunsmithExpansion
                 if (!MachineHelper.CanPower(printer, parts.battery)) return;
                 GameItem chip = parts.chip.childItem;
                 if (chip == null) return;
-                MachinePrinter.SyncModuleTags(printer, parts.modules);   // the game does it first in its cycle, before CanStart
-                if (!MachineProgressHelper.CanStart(chip, printer)) return;
+                PrinterCycle.SyncModuleTags(printer, parts.modules);   // the game does it first in its cycle, before CanStart
+                if (!RareMaterials.CanStartBeforeLoading(chip, printer)) return;   // the perfect-ingot tag follows the grid
                 Pull(parts, chip);
             }
             catch (Exception e)
@@ -200,6 +200,7 @@ namespace GunsmithExpansion
             foreach (GameItem item in StoreItems())
             {
                 if (item?.identifier == null || !need.ContainsKey(item.identifier) || !Usable(item)) continue;
+                if (!RareMaterials.Counts(chip, item)) continue;   // a high-end chip takes perfect ingots only
                 if (!found.TryGetValue(item.identifier, out List<GameItem> list)) found[item.identifier] = list = new List<GameItem>();
                 list.Add(item);
             }
@@ -288,6 +289,7 @@ namespace GunsmithExpansion
             Dictionary<string, int> need = Required(chip);
             foreach (GameItem item in grid)
             {
+                if (!RareMaterials.Counts(chip, item)) continue;
                 if (item?.identifier != null && need.ContainsKey(item.identifier)) need[item.identifier]--;
             }
             var missing = new Dictionary<string, int>();

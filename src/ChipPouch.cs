@@ -76,7 +76,6 @@ namespace GunsmithExpansion
         public static void RegisterItems(ModItemDirectory dir)
         {
             dir.Add(ID, Create);
-            PrinterCycle.Apply();
         }
 
         public static bool Is(GameItem item) => item != null && item.identifier == ID;
@@ -189,9 +188,12 @@ namespace GunsmithExpansion
             return true;
         }
 
+        /// <summary>The pouch stays locked while its chosen chip prints. Its chip, not the machine's state: Extended 3D Printing's
+        /// ejector prints from its own chip slots while the pouch sits unused in the printer's.</summary>
         internal static void AfterCycle(GameItem machine, GameItem pouch)
         {
-            bool working = MachineProgressHelper.GetMachineState(machine) == "STATE_WORKING";
+            GameItem chip = Chosen(pouch, false);
+            bool working = MachineProgressHelper.GetMachineState(machine) == "STATE_WORKING" && chip != null && GeneralHelper.IsItemLocked(chip);
             if (working && !GeneralHelper.IsItemLocked(pouch)) GeneralHelper.LockItem(pouch);
             else if (!working && GeneralHelper.IsItemLocked(pouch)) GeneralHelper.UnlockItem(pouch);
         }
@@ -570,6 +572,7 @@ namespace GunsmithExpansion
                 foreach (GameItem item in Autoloader.StoreItems())
                 {
                     if (item?.identifier != null && Autoloader.Usable(item)) stock[item.identifier] = (stock.TryGetValue(item.identifier, out int n) ? n : 0) + 1;
+                    if (Autoloader.Usable(item) && RareMaterials.IsPerfect(item)) stock[RareMaterials.PERFECT_KEY] = (stock.TryGetValue(RareMaterials.PERFECT_KEY, out int k) ? k : 0) + 1;
                 }
             }
             if (p.parts.left?.childItems != null)
@@ -577,19 +580,25 @@ namespace GunsmithExpansion
                 foreach (GameItem item in p.parts.left.childItems)
                 {
                     if (item?.identifier != null) stock[item.identifier] = (stock.TryGetValue(item.identifier, out int n) ? n : 0) + 1;
+                    if (RareMaterials.IsPerfect(item)) stock[RareMaterials.PERFECT_KEY] = (stock.TryGetValue(RareMaterials.PERFECT_KEY, out int k) ? k : 0) + 1;
+                    else if (item != null && item.IsID(RareMaterials.INGOT)) stock[RareMaterials.LESSER_KEY] = 1;   // blocks a high-end print
                 }
             }
-            if (p.parts.modules != null) MachinePrinter.SyncModuleTags(p.printer, p.parts.modules);   // as the game's cycle does before CanStart
+            PrinterCycle.SyncModuleTags(p.printer, p.parts.modules);   // as the game's cycle does before CanStart
             return stock;
         }
 
         /// <summary>Printable now: the module it needs (MachineProgressHelper.CanStart) and all its materials in the store or the grid.</summary>
         private static bool Craftable(Picker p, GameItem chip, Dictionary<string, int> stock)
         {
-            if (!MachineProgressHelper.CanStart(chip, p.printer)) return false;
+            if (!RareMaterials.CanStartBeforeLoading(chip, p.printer)) return false;
+            bool perfect = RareMaterials.NeedsPerfect(chip);
+            if (perfect && stock.ContainsKey(RareMaterials.LESSER_KEY)) return false;
             foreach (KeyValuePair<string, int> need in Autoloader.Required(chip))
             {
-                if (!stock.TryGetValue(need.Key, out int have) || have < need.Value) return false;
+                string key = need.Key;
+                if (perfect && key == RareMaterials.INGOT) key = RareMaterials.PERFECT_KEY;
+                if (!stock.TryGetValue(key, out int have) || have < need.Value) return false;
             }
             return true;
         }
@@ -643,6 +652,8 @@ namespace GunsmithExpansion
                 string id = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
                 // A frame is "<gun>_frame" (the game's handmade_pistol_frame, the mod's Printing.FrameId): the gun's name.
                 if (id != null && id.EndsWith("_frame", StringComparison.Ordinal)) name = Named(id.Substring(0, id.Length - "_frame".Length));
+                // A frame for a game gun: "gsx_vframe_<gun>".
+                if (name == null && id != null && id.StartsWith(VanillaChips.FRAME_PREFIX, StringComparison.Ordinal)) name = Named(id.Substring(VanillaChips.FRAME_PREFIX.Length));
                 if (name == null && !string.IsNullOrEmpty(id)) name = GeneralHelper.GetDisplayNameFromID(id);   // the game's own name cache
                 if (chip.IsTag("PROGRESS_ITEM_TARGET_ITEM_COUNT_TAG")) count = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_COUNT_TAG").GetInt();
             }

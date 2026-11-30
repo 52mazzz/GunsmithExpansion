@@ -11,6 +11,9 @@ namespace GunsmithExpansion
         public const string COBRA = "cobra";
         public const string CASELESS_AMMO = "light_pistol_ammo_caseless";
         public const string C20R_MAGAZINE = "22mm_mag_smg";
+        public const string MINIBOMB = "minibomb";   // WEAPON + MUNITION like the game's explosives: Vex's explosives order takes it
+        public const string SYNDICATE_CRATE = "loot_crate_syndicate";   // its prebuilt crate, opened by its EMAG only
+        public const int SYNDICATE_CRATE_CHANCE = 1;   // % of our weapon crates at Vex's rank 3 (crate EV 209 -> 220)
 
         /// <summary>Vex's Syndicate stock night (VexEvents.SYNDICATE): id, Progression tier = its contraband level, price at
         /// her usual mark-ups (guns 1.75 x, attachments 1.4 x, rounds 1.3 x the value it gives them: 220, 310, 45, 24).</summary>
@@ -23,11 +26,7 @@ namespace GunsmithExpansion
         public const string CYBERSUN_PEN = "cybersun_pen";
         public const int VEX_LINE_CHANCE = 35;   // % of Vex's visits she mentions the C-20R, like her Brinewake line
 
-#if GSX_PN
         public static bool Enabled => ModLoader.IsModEnabled(MOD_ID);
-#else
-        public static bool Enabled => false;   // link not shipped yet
-#endif
 
         // Its guns in our weapon crate, as rare as the game's SMG there (weapon crate EV 209 -> 211, Vex price 450).
         private static readonly (string, int)[] CrateGuns = { (COBRA, 4), (C20R, 2) };
@@ -42,6 +41,22 @@ namespace GunsmithExpansion
                 if (Has(id)) all.Add((id, weight));
             }
             return all;
+        }
+
+        /// <summary>At rank 3, now and then, a weapon crate holds its Syndicate crate instead (null otherwise).</summary>
+        public static GameItem RollSyndicateCrate()
+        {
+            if (!Enabled || Progression.Tier < 3 || !RNG.Roll(SYNDICATE_CRATE_CHANCE)) return null;
+            return MakeSyndicateCrate();
+        }
+
+        internal static GameItem MakeSyndicateCrate()
+        {
+            try
+            {
+                return PreBuiltItemHelper.preBuiltItems.TryGetValue(SYNDICATE_CRATE, out System.Func<GameItem> make) && make != null ? make() : null;
+            }
+            catch (System.Exception e) { Gsx.Log.Error("Syndicate crate: " + e); return null; }
         }
 
         public static void Register() => ModHook.OnCreateTooltipLate += AddPenLine;

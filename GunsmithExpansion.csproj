@@ -10,12 +10,12 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 
     <!-- Keep in step with ModVersion in manifest.xml -->
-    <Version>2.1.1</Version>
+    <Version>3.0.0</Version>
     <Authors>mazz</Authors>
     <Company>mazz</Company>
-    <Product>Gunsmith Expansion</Product>
-    <AssemblyTitle>Gunsmith Expansion</AssemblyTitle>
-    <Description>Gunsmith Expansion, a mod for Probably Stolen: new guns, attachments, 3D printing and Vex's night armory.</Description>
+    <Product>Vanilla Overhaul - Gunsmith</Product>
+    <AssemblyTitle>Vanilla Overhaul - Gunsmith</AssemblyTitle>
+    <Description>Vanilla Overhaul - Gunsmith, the gun module of Vanilla Overhaul, a mod for Probably Stolen: new guns, attachments, 3D printing and Vex's night armory.</Description>
     <Copyright>Copyright © 2026 mazz</Copyright>
     <NeutralLanguage>en</NeutralLanguage>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -35,6 +35,14 @@
       <HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameManaged)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>$(GameManaged)\UnityEngine.JSONSerializeModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine">
       <HintPath>$(GameManaged)\UnityEngine.dll</HintPath>
       <Private>false</Private>
@@ -49,6 +57,10 @@
     </Reference>
     <Reference Include="Unity.TextMeshPro">
       <HintPath>$(GameManaged)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameManaged)\UnityEngine.UIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.UI">
@@ -69,6 +81,10 @@
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
       <HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreFontEngineModule">
+      <HintPath>$(GameManaged)\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.InputLegacyModule">
@@ -98,7 +114,7 @@
     <Copy SourceFiles="@(ModLocalization)" DestinationFolder="$(ModInstallDir)\Localization" />
     <Copy SourceFiles="@(ModRecipes)" DestinationFolder="$(ModInstallDir)\Recipes" />
     <Copy SourceFiles="@(ModSounds)" DestinationFolder="$(ModInstallDir)\Sounds" />
-    <Message Importance="high" Text="Gunsmith Expansion installed into $(ModInstallDir)" />
+    <Message Importance="high" Text="Vanilla Overhaul - Gunsmith installed into $(ModInstallDir)" />
   </Target>
 
 </Project>

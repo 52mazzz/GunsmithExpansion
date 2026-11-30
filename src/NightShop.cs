@@ -64,13 +64,15 @@ namespace GunsmithExpansion
             Sell(GunMods.POLISHED_SLIDE, 0, 110),
             Sell(GunMods.MAG_10_EXT, 0, 120),
             Sell(GunMods.SCOPE_2X, 1, 195),
-            Sell(GunMods.HEAVY_SUPPRESSOR, 1, 225),
+            Sell(GunMods.HEAVY_SUPPRESSOR, 2, 225),
             Sell(GunMods.FOLDING_STOCK, 1, 135),
             Sell(GunMods.MATCH_TRIGGER, 1, 155),
             Sell(GunMods.REINFORCED_FRAME, 1, 170),
-            Sell(GunMods.BAYONET, 2, 155),   // value 110 x 1.4
+            Sell(GunMods.BAYONET, 2, 140),
             Sell(GunMods.GOLD_INLAY, 3, 350),
             Sell(GunMods.OVERPRESSURE_KIT, 3, 210),
+            Sell(GunMods.MASTERKEY, 3, 210),
+            Sell(GunMods.TASER_MODULE, 2, 110),   // value 80 x 1.4
             // Conversion orders come at every rank, so the kit stays (LessLethal.cs).
             Sell(LessLethal.KIT, 0, 125),
             Sell(Caliber.KIT, 2, 105),   // 10mm caliber kit (Caliber.cs, fitted by the bench): value 75 x 1.4, tier of the 10mm guns
@@ -80,7 +82,18 @@ namespace GunsmithExpansion
             Sell(Ammo.AMMO_10_STEEL, 2, 44),
             Sell(Ammo.AMMO_45, 2, 47),   // the revolver's caliber (tier 2), x1.3
             Sell(Ammo.AMMO_12, 3, 52),   // the shotgun's (tier 3)
+            // charge capsules (ChemAmmo.cs): value 15 x 1.4, three a night
+            Sell(ChemAmmo.CAPSULE, 1, 21),
+            Sell(ChemAmmo.CAPSULE, 1, 21),
+            Sell(ChemAmmo.CAPSULE, 1, 21),
 
+            // ---- high-end guns, a page of their own after the guns (page 1 is full at rank 3) ----
+            // Guns, not their chips: the first one of each model taken apart gives its chip
+            // (RareMaterials.ChipFromFirstTeardown). Priced at the chip (x 1.2 its value), above any order's pay.
+            NextPage(),
+            Sell(Guns.LANCET, 3, 2400),
+            Sell(Guns.STAMPEDE, 3, 1560),
+            Sell(Guns.BASTION, 3, 1740),
             // ---- page 2: materials, about 1.3x their value ----
             // The vanilla seller brings about 0.6 plastic and 2 scrap a day. Several offers of one item = several units.
             NextPage(),
@@ -104,13 +117,16 @@ namespace GunsmithExpansion
             Sell("printer_plastic", 0, 16),
             SellUntil("printer_plastic", 0, 2, 16),
             SellUntil("printer_plastic", 0, 2, 16),
-            // 6 plastic before contract II: enough for 2 Vipers a night (3 filament each).
+            // 6 plastic: 2 Vipers a night (3 filament each). SellUntil's maxTier is ignored by the paged board: 6 at every rank.
             SellUntil("printer_plastic", 0, 1, 16),
             SellUntil("printer_plastic", 0, 1, 16),
             // Power for the printer and the bench (CreatePrinter gives no battery); Dr. Jackson stays the main source.
             // energy_credit is full: value 100 + base 10 = 110 (PowerHelper.GetPowerSourceItemValue), x1.3 like materials.
             Sell("energy_credit", 1, 145),
             Sell("energy_credit", 1, 145),
+            // High-end printing (RareMaterials.cs): Vex sells no perfect ingot in the open. Her tagged parcel is Security
+            // stock (4 perfect ingots, 4 electronic parts, value 732) at 1.3 x, and opening it is a Security crime.
+            Sell(RareMaterials.PARCEL, 3, 950),
 
             // ---- page 3: the workshop, bought once ----
             NextPage(),
@@ -129,6 +145,10 @@ namespace GunsmithExpansion
             // The game's module extractor (6 uses, value 100, x1.4): frees the stuck modules of the Clandestine start's old
             // printer. In vanilla it only drops at random from toolboxes.
             SellUntil("module_extractor", 0, 1, 140),
+            // Filament die (ChemFilament.cs): starch from the chemistry trade into filament. Value 100 x 1.4.
+            Sell(ChemFilament.DIE, 1, 140),
+            // Charge mold (Explosives.cs): reducer and acid into raw charges. Value 100 x 1.4.
+            Sell(Explosives.MOLD, 2, 140),
 
             // 3D printing: the two printer modules the carcasses need (vanilla: weekly Retired Gunsmith only), presses, chips.
             Sell("printer_module_metal", 2, 450),
@@ -147,6 +167,17 @@ namespace GunsmithExpansion
             Sell(Workshop.PRESS_10, 2, 480),
             Sell(Workshop.PRESS_45, 2, 510),
             Sell(Workshop.PRESS_12, 3, 510),
+            Sell(Workshop.PRESS_CASELESS, 2, 510),   // only while ProbablyNuclear is enabled (HangStock)
+            // Special-round presses (AmmoChips.cs), value x 1.27 like the presses above, at the rank of their round.
+            Sell(AmmoChips.PRESS_22_NL, 0, 280),
+            Sell(AmmoChips.PRESS_10_NL, 2, 380),
+            Sell(AmmoChips.PRESS_22_AP, 2, 430),
+            Sell(AmmoChips.PRESS_10_AP, 2, 530),
+            Sell(AmmoChips.PRESS_10_SUBSONIC, 2, 530),
+            Sell(AmmoChips.PRESS_12_FLECHETTE, 3, 660),
+            // Explosives chips (Explosives.cs), value x 1.27 like the presses, at the rank of their contraband level.
+            Sell(Explosives.CHIP_CHARGE, 2, 480),
+            Sell(Explosives.CHIP_C4, 3, 760),
             Sell(Printing.ChipId(Guns.POCKET_PISTOL), 1, 360),
             Sell(Printing.ChipId(Guns.SLUG_GUN), 2, 480),
             Sell(Printing.ChipId(Guns.SERVICE_10), 2, 600),
@@ -158,7 +189,12 @@ namespace GunsmithExpansion
             Sell(Printing.ChipId(PrintedParts.ID), 1, 250),      // printed gun parts, value 210 x 1.2
             // The game's Gun Part chip (1 ingot -> 3 parts, metal + CNC modules), value 300 x 1.2; vanilla: Retired Gunsmith only.
             Sell("printer_chip_gun_part", 2, 360),
+            Sell("printer_chip_combat_machete", 2, 576),
             SellUntil(Printing.ChipId(Guns.LL_PISTOL), 0, 2, 300),
+            // Cheap limited copies (LimitedChip.cs), value x 1.2 like the other chips, rank of the permanent chip, up to LimitedChip.LAST_TIER.
+            Sell(LimitedChip.IdOf(Printing.ChipId(Guns.LL_PISTOL)), 0, 150),
+            Sell(LimitedChip.IdOf(Printing.ChipId(Guns.POCKET_PISTOL)), 1, 180),
+            Sell(LimitedChip.IdOf(Production.AttachmentChipId(GunMods.MATCH_TRIGGER)), 1, 150),
             Sell(Production.AttachmentChipId(GunMods.MATCH_TRIGGER), 1, 300),
             Sell(Production.AttachmentChipId(GunMods.ANGLED_GRIP), 1, 265),
             Sell(Production.AttachmentChipId(GunMods.MUZZLE_BRAKE), 1, 310),
@@ -166,7 +202,39 @@ namespace GunsmithExpansion
             Sell(Production.AttachmentChipId(GunMods.MAG_10_EXT), 2, 420),
             Sell(Production.AttachmentChipId(GunMods.REINFORCED_FRAME), 2, 420),
             Sell(Production.AttachmentChipId(GunMods.HEAVY_SUPPRESSOR), 2, 480),
+            Sell(Production.AttachmentChipId(LessLethal.KIT), 1, 330),
+            Sell(Production.AttachmentChipId(GunMods.ALLOY_LINER), 3, 720),
+            Sell(Production.AttachmentChipId(GunMods.BALLISTIC_SIGHT), 3, 1080),
+            // Impulse weapon chips, value x 1.2, at the rank of the weapon they print (Impulse.cs).
+            Sell(Production.AttachmentChipId(Impulse.PROD), 1, 240),
+            Sell(Production.AttachmentChipId(Impulse.BATON), 2, 310),
+            Sell(Production.AttachmentChipId(Impulse.PISTOL), 3, 480),
+            Sell(Production.AttachmentChipId(Impulse.BATTERY), 2, 265),
+            Sell(Production.AttachmentChipId(Impulse.DELIMITER), 3, 310),
             Sell(VexPoster.ITEM_VEX, 0, VexPoster.PRICE),
+            // ---- page 4: chips for the game's attachments and guns (VanillaChips.cs), value x 1.2 like the other chips;
+            // rank of the game's seller of the item (low-level 1, mercenary or Retired Gunsmith 2), 3 for SMG / shotgun gear.
+            NextPage(),
+            Sell(VanillaChips.SHOTGUN, 3, 1020),
+            Sell(VanillaChips.SMG, 3, 900),
+            Sell(VanillaChips.GLOCK, 2, 600),
+            Sell(VanillaChips.INTERNAL_SPRINGS, 1, 240),
+            Sell(VanillaChips.TRIGGER_GROUP, 1, 300),
+            Sell(VanillaChips.PISTOL_SWITCH, 2, 300),
+            Sell(VanillaChips.MATCH_BARREL, 2, 420),
+            Sell(VanillaChips.AMMO_DISPLAY, 2, 420),
+            Sell(VanillaChips.GRIP_GEL, 2, 360),
+            Sell(VanillaChips.SILENCER2, 2, 480),
+            Sell(VanillaChips.COMPENSATOR, 2, 360),
+            Sell(VanillaChips.LASER2, 2, 480),
+            Sell(VanillaChips.MAG_SMG, 3, 360),
+            Sell(VanillaChips.MAG_SMG_HIGH, 3, 420),
+            Sell(VanillaChips.MAG_SMG_BOX, 3, 480),
+            Sell(VanillaChips.BIPOD, 3, 300),
+            Sell(VanillaChips.GL, 3, 600),
+            Sell(VanillaChips.GRIP, 3, 300),
+            Sell(VanillaChips.STOCK, 3, 300),
+            Sell(VanillaChips.SHORT_STOCK, 3, 300),
         };
 
         private const string PRINTER = "printer";
@@ -203,71 +271,27 @@ namespace GunsmithExpansion
                 loc.frontCounterPosition = (w, h) => VexBoard.Position(w, h);
                 loc.backCounterPosition = (w, h) => new Vector2((float)(w / 2) - (float)(w / 100) * 18f, 0f - (float)(h / 100) * 55f);
             }
-            ModHook.OnAfterhourLeaveLate += BagHome;
+            ModHook.OnAfterhourLeaveLate += ReturnNotice;
+            ModHook.OnShutterOpenedEarly += VexReturns.Deliver;
+            ModHook.OnGoingSleepLate += VexReturns.Deliver;
         }
 
-        public static void Unregister() => ModHook.OnAfterhourLeaveLate -= BagHome;
-
-        /// <summary>
-        /// After the game's return (MapUIManager.OnReturning): EmporiumEntry.TransferAfterhourToInv puts the backpack and pockets
-        /// back with TryAddToPlayerInv, which gives up when the back storage, main storage and showcase are full, as after a
-        /// big buy here. What it left in the bag slots is not saved: it goes to the front counter instead, with a notice.
-        /// </summary>
-        private static void BagHome(string locationId)
+        public static void Unregister()
         {
-            if (locationId != LOCATION_ID) return;
-            try
-            {
-                EmporiumEntry e = EmporiumEntry.Instance;
-                if (e == null) return;
-                foreach (GameSlotInventory slot in new[] { e.afterhourPocketSlotInvBackpack, e.afterhourPocketSlotInvLeft, e.afterhourPocketSlotInvRight })
-                {
-                    GameItem item = slot?.childItem;
-                    if (item == null) continue;
-                    GameInventory home = null;
-                    foreach (GameInventory inv in new GameInventory[] { e.backInvinvElement, e.invElement, e.showcaseElement, e.frontInvinvElement })
-                    {
-                        if (inv == null || !GraphUtils.CanAccept(inv, item)) continue;
-                        GraphUtils.TryAcceptAll(inv, item);
-                        // Out of the slot: moved whole, or merged into a stack already there. A part left: try the next place.
-                        if (slot.childItem != item || item.parentInventory == inv)
-                        {
-                            home = inv;
-                            break;
-                        }
-                    }
-                    if (home == null)
-                    {
-                        Gsx.Log.Warning(item.identifier + " found no room in the Store after Vex's Armory.");
-                    }
-                    else if (home == e.frontInvinvElement)
-                    {
-                        Gsx.Log.Log(item.identifier + " put on the front counter after Vex's Armory: no room elsewhere.");
-                        StoreUIManager.Instance?.Notify(Gsx.L("shop_bag_on_counter", item.GetDisplayName()));
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Gsx.Log.Error("Bringing the bag home from Vex's Armory: " + ex);
-            }
+            ModHook.OnAfterhourLeaveLate -= ReturnNotice;
+            ModHook.OnShutterOpenedEarly -= VexReturns.Deliver;
+            ModHook.OnGoingSleepLate -= VexReturns.Deliver;
+        }
+
+        private static void ReturnNotice(string locationId)
+        {
+            if (locationId == LOCATION_ID) VexReturns.NotifyPending();
         }
 
         // ---- prices ----------------------------------------------------------
 
-        /// <summary>Vex's price for a base price: lasting discounts (order book, perk; cap 0.75, none under 1.2 x value), then her
-        /// discount nights (VexEvents). Market events of the game are not included: they apply on the item itself.
-        /// Also used by her range (Range).</summary>
-        internal static int PriceFor(int basePrice, GameItem item)
-        {
-            LastingLines(basePrice, item, out double factor);
-            double price = basePrice * factor;
-            price *= 1f + VexEvents.PriceModifier / 100f;   // discount nights, after the floors
-            int result = Math.Max(1, (int)Math.Round(price));
-            if (VexEvents.PriceModifier != 0f)   // log discount-night prices
-                Gsx.Log.Log("Vex price " + (item != null ? item.identifier : "?") + ": base " + basePrice + ", event " + VexEvents.PriceModifier + "% -> " + result);
-            return result;
-        }
+        /// <summary>Base price of an item on her board, 0 when she does not sell it at this tier.</summary>
+        internal static int BasePrice(string id) => Stock.Find(o => o != null && o.id == id && o.tier <= Progression.Tier)?.basePrice ?? 0;
 
         /// <summary>One percentage line of a hung item: category, text key, percent.</summary>
         private struct Line
@@ -449,11 +473,7 @@ namespace GunsmithExpansion
             }
             // Two short lines in turn, each fading on its own: one long bubble covered the board. Her first night with the
             // range (Range.cs) she offers it instead.
-#if GSX_RANGE
             if (!Range.Arrive()) SayInTurn(StatusLines());
-#else
-            SayInTurn(StatusLines());
-#endif
         }
 
         private static StoreClient VexClient()
@@ -499,8 +519,11 @@ namespace GunsmithExpansion
             return false;
         }
 
+        private static GameItem parcelHung;   // tonight's parcel: bought if owned when she leaves
+
         private static void HangStock()
         {
+            parcelHung = null;
             int tier = Progression.Tier;
             var stock = new List<Offer>(Stock);
             var sections = new List<List<(GameItem item, int basePrice)>> { new List<(GameItem, int)>() };
@@ -533,6 +556,9 @@ namespace GunsmithExpansion
                 if (offer.id == VexPoster.ITEM_VEX && !VexPoster.ForSale()) continue;
                 if (offer.id == Guide.ITEM_ID && PlayerOwns(Guide.ITEM_ID)) continue;   // one is enough
                 if (offer.id == STORAGE_BAY && PlayerOwns(STORAGE_BAY)) continue;
+                if (offer.id == Workshop.PRESS_CASELESS && !ProbablyNuclear.Enabled) continue;
+                if (offer.id == RareMaterials.PARCEL && !RareMaterials.ParcelForSale()) continue;   // one a week
+                if (LimitedChip.Is(offer.id) && tier > LimitedChip.LAST_TIER) continue;   // early-game copies only
                 // The printer comes with its instruction note, like the vanilla ones. One item that fails is left out, not the board.
                 GameItem item = null;
                 try
@@ -548,6 +574,7 @@ namespace GunsmithExpansion
                     Gsx.Log.Error("Unknown item in Vex's stock: " + offer.id);
                     continue;
                 }
+                if (offer.id == RareMaterials.PARCEL) parcelHung = item;
                 queue.Add((item, offer.basePrice));
             }
             // each section starts a page of the board (VexBoard); nothing is left out.
@@ -566,19 +593,19 @@ namespace GunsmithExpansion
             interactable.isControlable = false;
             interactable.doNotOutline = true;
             priceSheet.AddComponent<StoreTablet>();
-            priceSheet.AddComponent<TooltipContainer>().content = Gsx.L("shop_sheet_note");
+            priceSheet.AddComponent<TooltipContainer>().content = OrderBookLine() + "\n" + Gsx.L("shop_sheet_note");
         }
 
         private static void Leave()
         {
+            if (parcelHung != null && GeneralHelper.IsItemOwned(parcelHung)) RareMaterials.ParcelBought();
+            parcelHung = null;
             EmporiumEntry shop = EmporiumEntry.Instance;
             MapUIManager map = MapUIManager.Instance;
             if (shop == null || map == null) return;
 
             StopTalking();
-#if GSX_RANGE
             Range.OnLeave();
-#endif
             if (NegociationUIManager.Instance != null) NegociationUIManager.Instance.CloseUI();
 
             List<GameItem> owned = new List<GameItem>();
@@ -599,14 +626,12 @@ namespace GunsmithExpansion
             shop.ClearFrontInv();   // Vex's unsold stock
             shop.ClearBackInv();
             map.TransferCounterToBackInv();
-            foreach (GameItem item in owned)
-            {
-                GraphUtils.EmporiumTryAdd(shop.backInvWindow, item);
-            }
+            // The game clears loose outing items after this callback. Return the filled bag first.
+            foreach (GameSlotInventory slot in new[] { shop.afterhourPocketSlotInvBackpack, shop.afterhourPocketSlotInvLeft, shop.afterhourPocketSlotInvRight })
+                VexReturns.BringHome(slot?.childItem, shop);
+            foreach (GameItem item in owned) VexReturns.BringHome(item, shop);
             foreach (GameItem item in new List<GameItem>(shop.afterhourInventory.childItems))
-            {
-                GraphUtils.EmporiumTryAdd(shop.backInvWindow, item);
-            }
+                VexReturns.BringHome(item, shop);
 
             map.ResetCreditDisplayPosition();
             map.DeactivateClientOutsideStore();
@@ -644,13 +669,14 @@ namespace GunsmithExpansion
         /// <summary>Seconds a line stays up: 3 s + about 4 s per 100 characters, at most 9 s.</summary>
         private static float ReadingTime(string text) => Math.Min(9f, 3f + text.Length * 0.04f);
 
-        internal static void SayInTurn(List<string> lines)
+        /// <summary>onLast runs as the last line shows, unless she was cut off or the player left.</summary>
+        internal static void SayInTurn(List<string> lines, Action onLast = null)
         {
             int token = ++talkToken;
-            SayNext(lines, 0, token);
+            SayNext(lines, 0, token, onLast);
         }
 
-        private static void SayNext(List<string> lines, int index, int token)
+        private static void SayNext(List<string> lines, int index, int token, Action onLast)
         {
             DialogUIManager ui = DialogUIManager.Instance;
             if (token != talkToken || ui == null) return;
@@ -664,7 +690,8 @@ namespace GunsmithExpansion
                 if (PlayerStore.Instance?.currentClientInstance == null) return;
                 ui.SetClientBubbleColor();   // Vex's neon colors (VexBubble)
                 ui.PlayClientSingleText(lines[index]);
-                QueueNext(ReadingTime(lines[index]), () => SayNext(lines, index + 1, token));
+                QueueNext(ReadingTime(lines[index]), () => SayNext(lines, index + 1, token, onLast));
+                if (index == lines.Count - 1) onLast?.Invoke();
             }
             catch (Exception e)
             {
@@ -711,6 +738,7 @@ namespace GunsmithExpansion
                 VexPhone.GiveCard(atStore: false);   // on her counter (the back counter), like at the store
                 lines.Add(Gsx.L("shop_vex_card", VexPhone.NUMBER));
             }
+            FriesStory.VexLine(lines);   // the maker's claimant asked her about FR1-ES
             if (VexEvents.IsActive(VexEvents.SPECIAL) && tier >= 2) lines.Add(Gsx.L("shop_vex_event_special"));
             else if (VexEvents.IsActive(VexEvents.SYNDICATE) && ProbablyNuclear.Enabled) lines.Add(Gsx.L("shop_vex_event_syndicate"));
             else if (VexEvents.IsActive(VexEvents.DISCOUNT)) lines.Add(Gsx.L("shop_vex_event_discount", VexEvents.DISCOUNT_PERCENT));
@@ -737,12 +765,21 @@ namespace GunsmithExpansion
             {
                 lines.Add(Gsx.L("shop_vex_status_shady"));   // black market route: her buyers, the risk
             }
-            lines.Add(Progression.Discount >= Progression.MAX_DISCOUNT
+            else if (VexPapers.AnyBothStreams())
+            {
+                lines.Add(Gsx.L("shop_vex_status_papers"));  // permit route: her buyers still come, without papers
+            }
+            lines.Add(OrderBookLine());
+            return lines;
+        }
+
+        private static string OrderBookLine()
+        {
+            return Progression.Discount >= Progression.MAX_DISCOUNT
                 ? Gsx.L("shop_vex_book_max", Progression.OrderPoints, Progression.Discount)
                 : Progression.Discount <= 0   // no "up to 0% off" before the first step
                 ? Gsx.L("shop_vex_book_none", Progression.OrderPoints, Progression.PointsToNextStep)
-                : Gsx.L("shop_vex_book", Progression.OrderPoints, Progression.Discount, Progression.PointsToNextStep));
-            return lines;
+                : Gsx.L("shop_vex_book", Progression.OrderPoints, Progression.Discount, Progression.PointsToNextStep);
         }
     }
 }

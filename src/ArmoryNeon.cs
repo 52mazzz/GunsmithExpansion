@@ -62,21 +62,15 @@ namespace GunsmithExpansion
             sr.sortingOrder = SORTING_ORDER;
             sr.color = new Color(1f, 1f, 1f, 0f);          // lit: the background shows it lit
 
-            AudioClip clip = Clip("neon_loop");
-            if (clip != null)
-            {
-                AudioSource src = sign.AddComponent<AudioSource>();
-                AudioSource template = AudioManager.Instance != null ? AudioManager.Instance.audioSource2 : null;
-                if (template != null) src.outputAudioMixerGroup = template.outputAudioMixerGroup;
-                src.clip = clip;
-                src.loop = true;
-                src.playOnAwake = false;
-                src.spatialBlend = 0f;
-                src.volume = (template != null ? template.volume : 1f) * NEON_VOLUME;
-                src.Play();
-                src.timeSamples = Random.Range(0, clip.samples);   // a different stretch each visit
-            }
+            AddLoop(sign, "neon_loop", NEON_VOLUME);
             sign.AddComponent<NeonFlicker>().Init(Track());
+        }
+
+        /// <summary>Mutes the buzz while another sound takes over (the shooting range).</summary>
+        public static void Quiet(bool quiet)
+        {
+            AudioSource src = sign != null ? sign.GetComponent<AudioSource>() : null;
+            if (src != null) src.mute = quiet;
         }
 
         public static void Hide()
@@ -93,11 +87,29 @@ namespace GunsmithExpansion
                 loc.ambienceId = AMBIENCE_ID;
         }
 
+        /// <summary>A looping sound on the sound effects mixer at volume (x the game's), started at a random point.</summary>
+        internal static AudioSource AddLoop(GameObject go, string key, float volume)
+        {
+            AudioClip clip = Clip(key);
+            if (clip == null) return null;
+            AudioSource src = go.AddComponent<AudioSource>();
+            AudioSource template = AudioManager.Instance != null ? AudioManager.Instance.audioSource2 : null;
+            if (template != null) src.outputAudioMixerGroup = template.outputAudioMixerGroup;
+            src.clip = clip;
+            src.loop = true;
+            src.playOnAwake = false;
+            src.spatialBlend = 0f;
+            src.volume = (template != null ? template.volume : 1f) * volume;
+            src.Play();
+            src.timeSamples = Random.Range(0, clip.samples);   // a different stretch each visit
+            return src;
+        }
+
         private static AudioClip Clip(string key)
         {
             LoadedMod mod = Gsx.Mod;
             if (mod != null && mod.Sounds.TryGetValue(key, out AudioClip clip) && clip != null) return clip;
-            Gsx.Log.Warning("Sound " + key + " is not loaded; the neon flickers silently.");
+            Gsx.Log.Warning("Sound " + key + " is not loaded.");
             return null;
         }
 

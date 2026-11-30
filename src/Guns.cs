@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace GunsmithExpansion
 {
@@ -27,6 +28,11 @@ namespace GunsmithExpansion
         public const string FRIES = "gsx_fries";
         /// <summary>Five-Seven: Vanta Armory's high-velocity .22 pistol, modelled on the FN Five-seveN. Rank 2, 20 rounds.</summary>
         public const string FIVE_SEVEN = "gsx_five_seven";
+        /// <summary>High-end rank-3 guns, printed from Perfect Purity metal ingots (RareMaterials.cs).
+        /// Their own magazine: no magazine slot. Drawn without a stock: the game's stocks fit (ReservedMods).</summary>
+        public const string LANCET = "gsx_lancet";
+        public const string STAMPEDE = "gsx_stampede";
+        public const string BASTION = "gsx_bastion";
 
         /// <summary>.22 guns with a detachable magazine under the frame (not the derringer or the PDW).</summary>
         public static readonly string[] CALIBER_22 = { "printed_gun", "handmade_pistol", FIVE_SEVEN };
@@ -34,10 +40,14 @@ namespace GunsmithExpansion
         /// <summary>10mm guns with a magazine well for the extended magazine (not revolvers, broomhandle, double barrel).</summary>
         public static readonly string[] MAGAZINE_10 = { "heavy_handmade_pistol", "glock_receiver", "smg", CARBINE, FRIES };
 
-        public static readonly string[] GRIP_GUNS = { "smg", "shotgun", CARBINE };
+        /// <summary>Guns with a handguard or pump that takes a foregrip. Not the Bastion: its magazine is right behind a
+        /// 20 px handguard.</summary>
+        public static readonly string[] GRIP_GUNS = { "smg", "shotgun", CARBINE,
+            LANCET, STAMPEDE,
+        };
 
         /// <summary>Guns with a stock socket (the bullpup and PDW have their own, the sawn-off a pistol grip).</summary>
-        public static readonly string[] STOCK_GUNS = { "smg", "shotgun" };
+        public static readonly string[] STOCK_GUNS = { "smg", "shotgun", LANCET, STAMPEDE };   // Bastion: moulded stock, drawn
 
         /// <summary>Guns with a slide, the only ones the polished slide fits: the game's pistols, mod semi-autos, Hornet.</summary>
         public static readonly string[] SLIDE_GUNS = { "printed_gun", "handmade_pistol", "heavy_handmade_pistol", "glock_receiver",
@@ -45,7 +55,9 @@ namespace GunsmithExpansion
             FIVE_SEVEN,
         };
 
-        public static readonly string[] BAYONET_GUNS = { "smg", "shotgun", CARBINE };
+        public static readonly string[] BAYONET_GUNS = { "smg", "shotgun", CARBINE,
+            LANCET, BASTION, STAMPEDE,
+        };
 
         /// <summary>Revolvers: gas escapes at the cylinder gap, so suppressors do next to nothing (only gas-seal revolvers
         /// like the Nagant M1895 can take one). Muzzles take brakes and compensators. Saves keep a mounted suppressor:
@@ -57,9 +69,22 @@ namespace GunsmithExpansion
         /// off what older versions let in.</summary>
         public static readonly string[] BUILT_IN_UNDERBARREL = { FRIES, MALORIAN, COMPACT_SMG };
 
+        /// <summary>Over-under derringers: no threaded muzzles, the two bores too close for a device each, and gas vented
+        /// into the upper barrel. The barrel slot stays (saves keep slot order) but takes nothing; ReservedMods.ReturnUnfit
+        /// takes off what older versions let in.</summary>
+        public static readonly string[] NO_MUZZLE = { POCKET_PISTOL };
+
+        /// <summary>Long guns with room under the handguard for an underbarrel shotgun or taser module.</summary>
+        public static readonly string[] LONG_UNDERBARREL_GUNS = { "smg", CARBINE,
+            LANCET,
+        };
+
+        public static readonly string[] MASTERKEY_GUNS = LONG_UNDERBARREL_GUNS;   // declared after it: static init order
+
         public static readonly string[] METAL_PRINTED = { SLUG_GUN, HAND_CANNON, SERVICE_10, CARBINE, SNUB_REVOLVER, FIVE_SEVEN };
 
-        public static readonly string[] PLASTIC_PRINTED = { POCKET_PISTOL, COMPACT_SMG };
+        public static readonly string[] PLASTIC_PRINTED = { POCKET_PISTOL, COMPACT_SMG,
+        };
 
         /// <summary>Type of the Blunderpipe and the Hornet: LOWTECH like the game's handmade pistols, so the private
         /// contractor takes them (StoreClientListTierWeapon refuses MAKESHIFT). The Viper stays MAKESHIFT like the game's
@@ -68,11 +93,14 @@ namespace GunsmithExpansion
 
         public static bool IsPlastic(string id) => id == "printed_gun" || Array.IndexOf(PLASTIC_PRINTED, id) >= 0;
 
-        private static readonly HashSet<string> NO_RAIL = new HashSet<string> { CARBINE };
+        /// <summary>Set on every Longsight built with its rail slot. A saved one without it predates the slot: its parts'
+        /// slot numbers are moved on load (SavedShapes, RailSlot).</summary>
+        public const string RAIL_TAG = "GSX_CARBINE_RAIL_TAG";
 
-        /// <summary>The game's corporation behind each gun (tooltip, CorporateSheet): Spacer prints in plastic, Frontier
-        /// Arms makes revolvers and shotguns, Echelon Tactical Systems modern 10mm guns, Blue Shield the less-lethal
-        /// ones, and Vanta Armory (Makers.cs) is the mod's own maker of small, fast armor-piercing calibers.</summary>
+        private static readonly HashSet<string> NO_RAIL = new HashSet<string> {
+        };
+
+        /// <summary>Manufacturer tags used by the tooltip and collector orders.</summary>
         public static string Maker(string id)
         {
             if (LessLethal.IsLessLethal(id)) return "blueshield";
@@ -80,17 +108,25 @@ namespace GunsmithExpansion
             {
                 case FIVE_SEVEN: return Makers.VANTA;
                 case POCKET_PISTOL: case COMPACT_SMG: return "spacer";
-                case HAND_CANNON: case SNUB_REVOLVER: case SLUG_GUN: case GILDED_PISTOL: return "frontier";
+                case HAND_CANNON: case SNUB_REVOLVER: case SLUG_GUN: case GILDED_PISTOL: return Makers.REDBRIAR;
                 case SERVICE_10: case CARBINE: return "echelon";
+                case LANCET: return Makers.VANTA;
+                case STAMPEDE: return Makers.REDBRIAR;
+                case BASTION: return "echelon";
                 default: return "meridian";   // Malorian, FR1-ES
             }
         }
+
+        // Viper base stats. Printed New (+30%), the old 40 / 60 / 70 filled tier-2 reliability orders like a Glock and, with
+        // the 10mm caliber kit, tier-3 handling orders above the game's SMG. Saved Vipers are updated by Rebalance.
+        public const int VIPER_FIREPOWER = 18, VIPER_STYLE = 15, VIPER_RELIABILITY = 35, VIPER_RECOIL = 55, VIPER_ERGONOMICS = 50, VIPER_ACCURACY = 15;
 
         public static void RegisterItems(ModItemDirectory dir)
         {
             // Viper 120 like the vanilla Nestfire, Hornet 250 under the vanilla SMG (280); filament cost in Printing.Plastic.
             dir.Add(POCKET_PISTOL, () => Gun(POCKET_PISTOL, "MAKESHIFT", 120, 1, Sound.Pistol, "pistol_reload_light",
-                firepower: 18, style: 20, reliability: 40, recoil: 60, ergonomics: 70, accuracy: 30, caliber: 22, repair: 100)); // at 25 it would meet every rank 1 style bonus alone
+                firepower: VIPER_FIREPOWER, style: VIPER_STYLE, reliability: VIPER_RELIABILITY, recoil: VIPER_RECOIL, ergonomics: VIPER_ERGONOMICS, accuracy: VIPER_ACCURACY,
+                caliber: 22, repair: 100)); // a derringer: no sights, short bores; at 15 accuracy New it misses the general rank 1 order
             // Contraband 2 (permit II), the firepower pick of tier 2: in Good condition it meets every tier-2 firepower bonus
             // (max 38) but not the tier-3 minimum (59). The shotguns take 12 gauge and the long revolver .45 AFP like the
             // game's own (Ammo.cs sells the rounds), so they do not fill 10mm orders.
@@ -120,6 +156,19 @@ namespace GunsmithExpansion
             // handling bonus, but under every rank 3 minimum (firepower 57-59, reliability 59).
             dir.Add(FIVE_SEVEN, () => Gun(FIVE_SEVEN, "MIDLINE", 260, 2, Sound.Pistol, "pistol_reload_light",
                 firepower: 30, style: 36, reliability: 46, recoil: 58, ergonomics: 52, accuracy: 44, caliber: 22, repair: 65));
+            // High-end rank 3: in Good condition each meets the rank 3 minimums (firepower 59, reliability 59). Values are
+            // 2.5 to 3.2 x their materials (Printing.Metal): perfect ingot 150, electronic parts 33. Lancet and Stampede:
+            // style and recoil set so that the game's full stock brings back their old fixed-stock values.
+            dir.Add(LANCET, () => Animated(Gun(LANCET, "MIDLINE", 1100, 3, Sound.Gun, null,
+                firepower: 60, style: 48, reliability: 72, recoil: 35, ergonomics: 46, accuracy: 88, caliber: 22, repair: 35),
+                90, Hold(LANCET, 25), Frames(LANCET + "_lock", 13)));
+            dir.Add(STAMPEDE, () => Animated(Gun(STAMPEDE, "MIDLINE", 720, 3, Sound.Heavy, null,
+                firepower: 95, style: 52, reliability: 62, recoil: 20, ergonomics: 42, accuracy: 48, caliber: 12, repair: 45),
+                60, Hold(STAMPEDE, 25), Frames(STAMPEDE + "_cycle", 3), Hold(STAMPEDE, 1), Frames(STAMPEDE + "_cycle", 3),
+                Hold(STAMPEDE, 4), Frames(STAMPEDE + "_glint", 13)));
+            dir.Add(BASTION, () => Animated(Gun(BASTION, "MIDLINE", 800, 3, Sound.Heavy, null,
+                firepower: 80, style: 60, reliability: 78, recoil: 36, ergonomics: 44, accuracy: 66, caliber: 45, repair: 40),
+                80, Hold(BASTION, 20), Frames(BASTION + "_pulse", 21)));
             // Less-lethal: firepower under every gun order's minimum, so they sell to display case buyers, not to gun orders.
             dir.Add(LL_PISTOL, () => Gun(LL_PISTOL, "MIDLINE", 100, 0, Sound.Pistol, null,
                 firepower: 7, style: 30, reliability: 55, recoil: 60, ergonomics: 60, accuracy: 40, caliber: 10, repair: 80));
@@ -146,6 +195,26 @@ namespace GunsmithExpansion
         {
             underbarrel.mayInventoryAddItemFunc = (mod, inv) => false;
         }
+
+        /// <summary>Takes nothing, as NoUnderbarrel.</summary>
+        private static void NoMuzzle(GameSlotInventory barrel)
+        {
+            barrel.mayInventoryAddItemFunc = (mod, inv) => false;
+        }
+
+        // Animated rare guns (the game's SpriteAnimationHelper): Bastion, a pulse runs along its veins; Lancet, its sight
+        // locks on; Stampede, the bolt cycles twice then a glint runs over the metal. The frame names are saved on each
+        // gun: never rename or remove these Textures/Items PNGs.
+        private static GameItem Animated(GameItem gun, int ms, params IEnumerable<string>[] parts)
+        {
+            if (gun == null) return null;
+            SpriteAnimationHelper.InitSpriteAnimation(gun, parts.SelectMany(p => p).ToList(), ms);
+            return gun;
+        }
+
+        private static IEnumerable<string> Hold(string name, int count) => Enumerable.Repeat(name, count);
+
+        private static IEnumerable<string> Frames(string name, int count) => Enumerable.Range(0, count).Select(i => name + "_" + i);
 
         private static GameItem Gun(string id, string tier, long value, int contraband, Sound sound, string reloadSound,
             int firepower, int style, int reliability, int recoil, int ergonomics, int accuracy, int caliber, int repair)
@@ -180,6 +249,7 @@ namespace GunsmithExpansion
             item.name = Gsx.L(id + "_name");
             item.shortDescription = Gsx.L(id + "_desc");
             item.flavorText = Gsx.L(id + "_flavor");
+            if (id == CARBINE) item.EnableTag(RAIL_TAG, skipValidate: true);
             item.EnableManufacturer(Maker(id));
             item.SetGameItemType("WEAPON");
             item.SetGameItemType("FIREARM");
@@ -203,6 +273,7 @@ namespace GunsmithExpansion
             if (magazine != null) GunModHelper.EnableMagazineSlot(magazine, reloadSound);
             GunModHelper.EnableBarrelSlot(barrel);
             if (Array.IndexOf(REVOLVERS, id) >= 0) NoSuppressor(barrel);
+            if (Array.IndexOf(NO_MUZZLE, id) >= 0) NoMuzzle(barrel);
             GunModHelper.EnableUnderbarrelSlot(underbarrel);
             if (Array.IndexOf(BUILT_IN_UNDERBARREL, id) >= 0) NoUnderbarrel(underbarrel);
             GunModHelper.EnableSpecialSlot(special1);

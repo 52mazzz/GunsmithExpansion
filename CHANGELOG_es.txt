@@ -1,3 +1,78 @@
+3.0.0
+
+Novedades
+El Mecenas
+* El Mecenas, coleccionista supranivelense, pasa cuando el local es tuyo. Completa sus cuatro círculos de colección para conseguir reputación, una caja de coleccionista y compradores supranivelenses habituales.
+Galería de tiro de Vex
+* Galería de tiro de Vex (red Wild, tras el Contrato II): prueba un arma en su galería para conseguir un sello que aumenta su valor.
+Armas y equipo
+* Armas de gama alta impresas con lingotes de metal de pureza perfecta: Lancet, Stampede y Bastion (Vex, contrato III), con dos accesorios propios.
+* Tres armas de impulsos impresas con los chips de Vex: Picana eléctrica improvisada, Porra de impulsos y Pistola de impulsos, más dos piezas para mejorarlas.
+* Táser bajo el cañón y Escopeta bajo el cañón (calibre 12). El lanzagranadas de 25 mm se monta en el Lancet.
+* Dos armas nuevas: el Fusil de chatarra, un .22 artesanal, y el Filo de la Liberación, una katana que quiere la Revolución. Dibujos de Samm (https://discord.com/users/1576372081350934740).
+Acabados
+* Acabados para cada arma, solo estéticos: clic derecho y luego Configurar. Vende un modelo para desbloquear sus acabados.
+Munición y explosivos
+* Prensas de munición especial: la munición no letal y perforante del juego, más munición del calibre 10 (subsónica) y del calibre 12 (dardos).
+* Munición química: carga una mezcla en tu munición para rasgos como tóxica o incendiaria.
+* Filamento de impresión y explosivos (Carga casera, Explosivo plástico), con compradores de explosivos desde el contrato III.
+Chips e impresión
+* Chips para los accesorios y armazones del juego que no tenían.
+* Copias limitadas de tres chips de inicio a mitad de precio, hasta el contrato II.
+* Chip del Kit de conversión letal.
+* Una mejor impresión da un arma mejor: la «Calidad de impresión» añade valor.
+* Al pasar el ratón por un chip se ve lo que imprime.
+* La Bolsa de chips y el Kit de suministros funcionan en las impresoras 3D de otros mods.
+Clientes y pedidos
+* Lotes de armas para facciones en tu PC desde el día 10: Revolución, Seguridad y Mercado negro.
+* Revólveres antiguos para tasar en el rango de maestro tasador.
+* Pedidos de entrenamiento para armas no letales.
+* Ajuste en el menú de mods para la frecuencia de las visitas del Manitas de armas.
+FR1-ES
+* FR1-ES habla, delata a cíbers disfrazados y delincuentes buscados, y tiene una pequeña historia con decisiones.
+Vex
+* Los Contratos de Vex I y III dan un neón, como las Licencias de armas de categoría 1.ª y 3.ª.
+ProbablyNuclear
+* Con ProbablyNuclear: accesorios en el C20-R, un chip de prensa de .22 sin casquillo, cajas de armamento del Sindicato y una página del Manual.
+Manual del armero
+* Páginas nuevas para todo lo anterior.
+
+Cambios
+General
+* El mod se llama ahora Vanilla Overhaul - Gunsmith. Las partidas, los ajustes y el artículo del Workshop no cambian.
+* Las frases de Vex en chino, reescritas.
+Armas
+* Redbriar Arms fabrica ahora cinco armas de Gunsmith.
+* La Viper .22 pasa a ser un derringer, con valores más bajos.
+* Nuevos dibujos más cercanos a las armas del juego: Viper .22, Sentinel 10, Warden-10, Longsight, Aurora, Pile Driver, Malorian Arms 3516 y armazones impresos. Las armas de una partida guardada toman su nuevo tamaño al cargarla.
+* La Longsight muestra el cargador que lleva puesto y admite miras de riel.
+Accesorios
+* Accesorios y precios reajustados.
+* La Viper .22 no admite nada en la boca del cañón, y el kit de calibre 10 mm limita el control del retroceso a 40.
+Impresión 3D y máquinas
+* Los chips de accesorios de este mod imprimen 2 piezas, como los del juego.
+* La prensa de recarga .45 AFP hace 3 cartuchos, y cada módulo de recarga en serie añade una caja por impresión.
+* El banco de renovación cuenta los lingotes según su pureza.
+Pedidos y clientes
+* Un encargo de arma nunca paga menos de lo que vale el arma.
+* Los pedidos de arma de bolsillo llegan con el Contrato II de Vex o el Permiso de armas II.
+* El Manitas de armas solo viene si hay un accesorio en el expositor.
+* Los compradores de Vex siguen viniendo cuando tienes un permiso de armas, con menos frecuencia.
+Vex
+* Vex guarda las compras que no caben hasta que haya sitio. Chip de machete de combate. Textos en alemán.
+* Vex te visita antes tras desbloquear al armero jubilado o aceptar tu primer encargo de armas.
+Inicios de partida
+* El Armero clandestino empieza con el chip de la Warden-10 y una Warden-10 en vez del chip de la Viper (partidas nuevas).
+* Extorsión y Proveedor generoso reequilibrados.
+
+Correcciones de errores
+* Corregido un fallo al cargar la partida que podía dejar vacío el inventario de la tienda.
+* El Módulo CNC en serie y el Módulo de recarga en serie vuelven a ocupar 4 casillas y funcionan con las impresoras y mejoras de otros mods.
+* El Depósito de almacenaje (armas) acepta la Pieza de arma de plástico.
+* La caja del Proveedor generoso y el pago de la Extorsión se guardan ahora en la partida.
+* Corregidas las posiciones y los huecos de los accesorios en muchas armas.
+* El Manual del armero ya no llena Player.log de errores, y la página Primeros días cabe en la página.
+
 2.1.1 (2026-11-15)
 - Cambiado: textos en chino revisados: las frases de Vex, los textos de ambiente de los objetos y el Manual del armero suenan más naturales, y se usan las mismas palabras en todas partes.
 - Cambiado: el chip del Cargador extendido del calibre 10 imprime ahora con 2 Filamentos 3D y 1 Ferralla en cualquier impresora, sin el Módulo de impresión de metales (antes: 3 Ferrallas). Los chips que ya tienes se actualizan al cargar la partida.

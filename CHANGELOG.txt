@@ -1,3 +1,78 @@
+3.0.0
+
+New
+The Patron
+* The Patron, an Upper Level collector, calls once you own the store. Complete his four collection circles for reputation, a Collector's Crate and regular Upper Level buyers.
+Vex's Shooting Range
+* Vex's Shooting Range (Wild network, after Contract II): test a gun on her lane for a proof mark that raises its value.
+Guns and gear
+* High-end guns printed from Perfect Purity Metal Ingots: Lancet, Stampede and Bastion (Vex, contract III), with two attachments of their own.
+* Three impulse weapons printed from Vex's chips: Improvised Stun Prod, Shock Baton and Pulse Pistol, plus two parts to upgrade them.
+* Underbarrel Taser and Underbarrel 12 Gauge Shotgun. The Underbarrel 25mm Grenade Launcher fits the Lancet.
+* Two new weapons: the Pipe Gun, a handmade .22, and the Liberation Edge, a katana the Revolution wants. Sprites by Samm (https://discord.com/users/1576372081350934740).
+Finishes
+* Finishes for every weapon, for looks only: right-click it, then Configure. Sell a model to unlock its finishes.
+Ammo and explosives
+* Special-round presses: the game's non-lethal and AP rounds, plus subsonic 10mm and flechette 12 gauge.
+* Chemical ammo: load a mix into your rounds for traits such as Toxic or Incendiary.
+* Printing filament and explosives (Improvised Charge, Plastic Explosive), with explosives buyers from contract III.
+Chips and printing
+* Chips for the game's attachments and frames that had none.
+* Limited copies of three early chips at half price, until contract II.
+* Lethal Conversion Kit chip.
+* Better prints make better guns: "Print quality" adds value.
+* A chip's tooltip shows what it prints.
+* The Chip Pouch and the Supply Kit work in other mods' 3D printers.
+Customers and orders
+* Faction gun lots on your PC from day 10: Revolution, Security and Black Market.
+* Antique revolvers to appraise at Master Appraiser rank.
+* Training orders for less-lethal guns.
+* Mods menu setting for how often the Gun Tinkerer comes.
+FR1-ES
+* FR1-ES talks, calls out disguised Augs and wanted criminals, and has a short story with choices.
+Vex
+* Vex Contracts I and III give a neon sign, like Weapon Permits I and III.
+ProbablyNuclear
+* With ProbablyNuclear: attachments on the C20-R, a Caseless .22 Press chip, Syndicate Armory Crates and a Manual page.
+Gunsmith's Manual
+* New pages for all of the above.
+
+Changes
+General
+* The mod is now called Vanilla Overhaul - Gunsmith. Saves, settings and the Workshop item stay the same.
+* Vex's Chinese lines rewritten.
+Guns
+* Redbriar Arms now makes five Gunsmith weapons.
+* The Viper .22 is now a derringer, with lower stats.
+* New drawings closer to the game's guns: Viper .22, Sentinel 10, Warden-10, Longsight, Aurora, Pile Driver, Malorian Arms 3516 and printed frames. Guns in a save get their new size on load.
+* The Longsight shows the magazine fitted to it and takes rail sights.
+Attachments
+* Rebalanced attachments and their prices.
+* The Viper .22 takes no muzzle parts, and the 10mm caliber kit caps recoil control at 40.
+3D printing and machines
+* This mod's attachment chips print 2 parts, like the game's.
+* The .45 AFP Reloading Press makes 3 rounds, and each Serial Reloading Module adds a box per print.
+* The Refurbishing Bench counts ingots by purity.
+Orders and customers
+* A gun order never pays less than the gun is worth.
+* Pocket gun orders come from Vex Contract II or Weapon Permit II.
+* The Gun Tinkerer comes only when an attachment is in your display case.
+* Vex's buyers keep coming once you hold a gun permit, less often.
+Vex
+* Vex keeps overflow purchases until there is room. Combat Machete chip. German text.
+* Vex visits sooner after you unlock the Retired Gunsmith or accept your first gun order.
+Starts
+* The Clandestine Gunsmith starts with the Warden-10 chip and a Warden-10 instead of the Viper chip (new games).
+* Protection Racket and Generous Supplier rebalanced.
+
+Bug Fixes
+* Fixed a save-load failure that could leave the shop inventory empty.
+* The Serial CNC and Serial Reloading Modules take 4 cells again and work with other mods' printers and upgrades.
+* The Gunsmith Storage Bay takes the Plastic Gun Part.
+* The Generous Supplier's crate and the Protection Racket's fee are now saved.
+* Fixed attachment positions and gaps on many guns.
+* The Gunsmith's Manual no longer floods Player.log with errors, and the First Days page fits.
+
 2.1.1 (2026-11-15)
 - Changed: Chinese texts reread: Vex's lines, item flavor texts and the Gunsmith's Manual sound more natural, and the same words are used everywhere (module, courier, condition, Gun Tinkerer).
 - Changed: the Extended 10mm Magazine chip now prints from 2 3D Printing Filament and 1 Scrap Metal on any printer, without the Metal Printer Module (it was 3 Scrap Metal). Chips you already own are updated when the save loads.

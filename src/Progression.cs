@@ -40,6 +40,7 @@ namespace GunsmithExpansion
             ModHook.OnNewGameStarted += OnNewGame;
             ModHook.OnGameLoadedLate += MigrateLoyaltyCard;
             ModHook.OnGameLoadedLate += SyncContractPrerequisites;
+            ModHook.OnShutterOpenedLate += GiveMissingSigns;
             ModHook.OnGenerateCustomerNormal += AddScenarioBuyers;
             ModHook.OnHandlingNightlyServicesLate += PlanShadyBuyer;
             RegisterExtraBuyers(true);
@@ -53,6 +54,7 @@ namespace GunsmithExpansion
             ModHook.OnNewGameStarted -= OnNewGame;
             ModHook.OnGameLoadedLate -= MigrateLoyaltyCard;
             ModHook.OnGameLoadedLate -= SyncContractPrerequisites;
+            ModHook.OnShutterOpenedLate -= GiveMissingSigns;
             ModHook.OnGenerateCustomerNormal -= AddScenarioBuyers;
             ModHook.OnHandlingNightlyServicesLate -= PlanShadyBuyer;
             RegisterExtraBuyers(false);
@@ -94,6 +96,7 @@ namespace GunsmithExpansion
                     prerequisites: prerequisites,
                     alreadyBought: Gsx.Localized("contract_" + level + "_bought"));
             }
+            Perks.RegisterSupply();
         }
 
         public static bool IsSigned(int n) => n <= 0 || ModHelper.IsNetworkUpgradeUnlocked(ContractId(n));
@@ -204,6 +207,47 @@ namespace GunsmithExpansion
         {
             VexIntro.MarkIntroduced();
             Gsx.Log.Log("Vex contract " + n + " signed.");
+            GiveSign(n);
+        }
+
+        // ---- firearm signs, like the game's Weapon Permits I and III (NetworkUpgradeList: GUN_PERMIT_I / _III) ----
+        private static readonly string[] CONTRACT_SIGN = { null, "sign_firearm", null, "sign_firearm_heavy" };
+        private static readonly string[] SAME_LEVEL_PERMIT = { null, "GUN_PERMIT_I", null, "GUN_PERMIT_III" };
+
+        private static string SignKey(int n) => "contract_sign_" + n;
+
+        /// <summary>Contract n's sign, once, on the back counter. None if the game's permit of that level already gave
+        /// it, nor for contract I in the Clandestine start (the start gives that sign).</summary>
+        private static void GiveSign(int n)
+        {
+            try
+            {
+                if (n < 1 || n > 3 || CONTRACT_SIGN[n] == null || EmporiumEntry.Instance == null) return;
+                if (ModHelper.GetModDataBool(Gsx.MOD_ID, SignKey(n), false)) return;
+                if (ModHelper.IsNetworkUpgradeUnlocked(SAME_LEVEL_PERMIT[n])
+                    || (n == 1 && ModHelper.IsStartingScenario(Perks.SCENARIO)))
+                {
+                    ModHelper.SetModDataBool(Gsx.MOD_ID, SignKey(n), true);
+                    return;
+                }
+                GameItem sign = Gsx.Make(CONTRACT_SIGN[n]);
+                GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.backInvinvElement, sign);
+                // A full store destroys the sign: retry at the next shutter opening.
+                if (sign == null || sign.parentInventory == null) return;
+                ModHelper.SetModDataBool(Gsx.MOD_ID, SignKey(n), true);
+                Gsx.Log.Log("Vex contract " + n + ": " + CONTRACT_SIGN[n] + " given.");
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Contract sign: " + e);
+            }
+        }
+
+        /// <summary>Contracts signed before the signs came with them, or granted (start, old saves): at opening time.</summary>
+        private static void GiveMissingSigns()
+        {
+            for (int n = 1; n <= 3; n++)
+                if (IsSigned(n)) GiveSign(n);
         }
 
         /// <summary>Saves from before the contracts: the loyalty card tier becomes that many contracts, once.</summary>
@@ -276,7 +320,9 @@ namespace GunsmithExpansion
         /// times the gun market like the game's buyers (ShowcaseHelper.GetGunBuyerChance; weapons -35%: 50 -> 32%).</summary>
         public static int ShadyBuyerChance(int n)
         {
-            int chance = Math.Min(100, SHADY_BASE_CHANCE[ClampTier(n)] * (2 + ShadyMissed(n)) / 2);
+            int baseChance = SHADY_BASE_CHANCE[ClampTier(n)];
+            if (HasPermit(n)) baseChance = VexPapers.PermitBase(baseChance);   // next to the game's legal buyer
+            int chance = Math.Min(100, baseChance * (2 + ShadyMissed(n)) / 2);
             float market = Math.Max(0f, 1f + GunOrderData.GetMarketModifierPercent() / 100f);
             return Math.Max(0, Math.Min(100, (int)Math.Round((double)(chance * market))));   // Mathf.RoundToInt = Math.Round
         }
@@ -285,7 +331,7 @@ namespace GunsmithExpansion
         /// which have their scripted buyer. Day 2 (the scripted seller, who buys nothing) is open.</summary>
         internal static bool ShadyDayAllowed(int day)
         {
-            if (ShadyTier <= 0) return false;
+            if (ShadyTier <= 0 && !VexPapers.AnyBothStreams()) return false;
             return !(ModHelper.IsStartingScenario(Perks.SCENARIO) && (day == 1 || IsScenarioBuyerDay(day)));
         }
 
@@ -390,6 +436,7 @@ namespace GunsmithExpansion
         {
             switch (gunId)
             {
+                case SammWeapons.PIPE:
                 case Guns.POCKET_PISTOL: return 1;
                 case Guns.SERVICE_10:
                 case Guns.SLUG_GUN:
@@ -401,7 +448,8 @@ namespace GunsmithExpansion
                 case Guns.CARBINE:
                 case Guns.MALORIAN:
                 case Guns.SNUB_REVOLVER: return 3;
-                default: return 0;
+                // Uncapped guns: none, they are not for orders (owning one must not cut the service orders)
+                default: return RareMaterials.IsRareGun(gunId) ? 3 : 0;
             }
         }
     }
@@ -415,7 +463,10 @@ namespace GunsmithExpansion
         {
             try
             {
+                VexPapers.OnDelivered(__instance);   // first, own try: counted even if a later step fails
                 Commission.OnDelivered(__instance);
+                Patron.OnDelivered(__instance);   // own try
+                FriesStory.OnOrderDelivered();
                 int before = Progression.Discount;
                 int points = Progression.PointsFor(__instance, GunOrderData.ResolveOrderGun());
                 Progression.AddOrderPoints(points);
@@ -438,13 +489,16 @@ namespace GunsmithExpansion
         }
     }
 
-    /// <summary>Vex's buyers pay a risk premium on the whole order (shown in the order screen too).</summary>
+    /// <summary>Vex's buyers pay a risk premium on the whole order. Then an order never pays less than the delivered gun's
+    /// own worth (base, condition and attachments; no contraband, event or retail markup), so a good gun is not sold at a
+    /// loss, while buying a gun from Vex (1.4x its value at best) to deliver it still earns nothing. Service and "best"
+    /// orders keep the game's pay. Shown in the order screen too.</summary>
     [HarmonyPatch(typeof(GunOrderData), nameof(GunOrderData.GetTotalReward), new[] { typeof(GameItem) })]
     internal static class ShadyPremiumPatch
     {
         private static Exception Cleanup(Exception error) => PatchGuard.Skip(error, nameof(ShadyPremiumPatch));
 
-        private static void Postfix(ref int __result)
+        private static void Postfix(GunOrderData __instance, GameItem gun, ref int __result)
         {
             try
             {
@@ -452,11 +506,24 @@ namespace GunsmithExpansion
                 {
                     __result = (int)Math.Round(__result * (100 + Progression.SHADY_PREMIUM_PERCENT) / 100.0);
                 }
+                if (gun != null && __result > 0 && !__instance.isServiceOrder && !__instance.isBestOrder)
+                    __result = Math.Max(__result, OwnWorth(gun));
             }
             catch (System.Exception e)
             {
                 PatchGuard.Fail(nameof(ShadyPremiumPatch), e);
             }
+        }
+
+        /// <summary>GameItem.GetCurrentValue with innate features only (condition, print quality), like ComposeStagedValue.</summary>
+        internal static int OwnWorth(GameItem gun)
+        {
+            long innate = 0;
+            if (gun.itemFeatures != null)
+                foreach (ItemFeature f in gun.itemFeatures)
+                    if (f != null && !f.isDisabled && f.GetValueStage() == ItemFeature.ValueStage.Innate) innate += f.GetCurrentValueMod();
+            double own = (gun.unitValue + gun.GetComplexeItemValue()) * Math.Max(0.0, 1.0 + innate / 100.0);
+            return (int)Math.Round(own) + gun.GetItemMiscValue(useMarkup: false, withChild: true, includeEvents: false, forceMarkup: false, inheritClientMods: false);
         }
     }
 

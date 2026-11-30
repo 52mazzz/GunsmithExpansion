@@ -1,3 +1,78 @@
+3.0.0
+
+Nouveautés
+Le Mécène
+* Le Mécène, collectionneur des strates supérieures, passe une fois le local à vous. Complétez les quatre cercles de sa collection pour de la réputation, une caisse de collectionneur et des acheteurs réguliers des strates supérieures.
+Stand de tir de Vex
+* Stand de tir de Vex (réseau Wild, après le contrat II) : éprouvez une arme sur son stand pour un poinçon qui augmente sa valeur.
+Armes et équipement
+* Armes haut de gamme imprimées avec des lingots de métal de pureté parfaite : Lancette, Ruée et Bastion (Vex, contrat III), avec deux accessoires à elles.
+* Trois armes à impulsion imprimées avec les puces de Vex : Aiguillon électrique bricolé, Matraque à impulsion et Pistolet à impulsion, plus deux pièces pour les améliorer.
+* Taser sous canon et Fusil à pompe sous canon (calibre .12). Le lance-grenades sous canon (25 mm) se monte sur la Lancette.
+* Deux nouvelles armes : le Fusil de récup’, un .22 artisanal, et la Lame de la Libération, un katana que la Révolution réclame. Sprites de Samm (https://discord.com/users/1576372081350934740).
+Finitions
+* Des finitions pour chaque arme, purement visuelles : clic droit, puis Configurer. Vendez un modèle pour débloquer ses finitions.
+Munitions et explosifs
+* Presses à munitions spéciales : les munitions non létales et perforantes du jeu, plus le 10 mm subsonique et le calibre 12 à fléchettes.
+* Munitions chimiques : chargez un mélange dans vos munitions pour des traits comme toxique ou incendiaire.
+* Filament d'impression et explosifs (Charge artisanale, Explosif plastique), avec des acheteurs d'explosifs dès le contrat III.
+Puces et impression
+* Puces pour les accessoires et carcasses du jeu qui n'en avaient pas.
+* Copies limitées de trois puces de début de partie à moitié prix, jusqu'au contrat II.
+* Puce du Kit de conversion létale.
+* Une meilleure impression donne une meilleure arme : la « Qualité d'impression » ajoute de la valeur.
+* L'infobulle d'une puce montre ce qu'elle imprime.
+* La Pochette à puces et le Kit d'approvisionnement marchent dans les imprimantes 3D des autres mods.
+Clients et commandes
+* Lots d'armes de faction sur votre PC dès le jour 10 : Révolution, service de sécurité et marché noir.
+* Revolvers anciens à expertiser au rang d'analyste en chef.
+* Commandes d'entraînement pour des armes non létales.
+* Réglage dans le menu des mods pour la fréquence des visites du Bricoleur d'armes.
+FR1-ES
+* FR1-T3 parle, signale les Augs déguisés et les individus recherchés, et a une courte histoire à choix.
+Vex
+* Les Contrats Vex I et III donnent une enseigne néon, comme les permis de vente d'armes I et III.
+ProbablyNuclear
+* Avec ProbablyNuclear : accessoires sur le C20-R, puce de presse .22 sans étui, caisses d'armement du Syndicat et une page du Manuel.
+Manuel de l'armurier
+* Nouvelles pages pour tout ce qui précède.
+
+Changements
+Général
+* Le mod s'appelle maintenant Vanilla Overhaul - Gunsmith. Sauvegardes, réglages et article Workshop restent les mêmes.
+* Répliques chinoises de Vex réécrites.
+Armes
+* Redbriar Arms fabrique maintenant cinq armes de Gunsmith.
+* La Vipère .22 devient un derringer, aux stats plus basses.
+* Nouveaux dessins plus proches des armes du jeu : Vipère .22, Sentinelle 10, Gardien-10, Longue-Vue, Aurore, Marteau-Pilon, Malorian Arms 3516 et carcasses imprimées. Les armes d'une sauvegarde prennent leur nouvelle taille au chargement.
+* La Longue-Vue montre le chargeur qu'on y met et prend les viseurs de rail.
+Accessoires
+* Rééquilibrage des accessoires et de leurs prix.
+* La Vipère .22 ne prend plus rien au bout du canon, et le kit de calibre 10mm plafonne la stabilité du tir à 40.
+Impression 3D et machines
+* Les puces d'accessoires de ce mod impriment 2 pièces, comme celles du jeu.
+* La presse .45 AFP fait 3 munitions, et chaque module de rechargement en série ajoute une boîte par impression.
+* Le banc de remise à neuf compte les lingots selon leur pureté.
+Commandes et clients
+* Une commande d'arme ne paie jamais moins que ce que vaut l'arme.
+* Les commandes d'arme de poche viennent avec le contrat II de Vex ou le permis de vente d'armes II.
+* Le Bricoleur d'armes ne vient que si un accessoire est en vitrine.
+* Les clients de Vex viennent encore avec un permis d'armes, moins souvent.
+Vex
+* Vex garde les achats qui ne tiennent pas dans votre boutique. Puce de machette de combat. Texte allemand.
+* Vex passe plus tôt après le déblocage de l'armurier retraité ou votre première commande d'arme acceptée.
+Débuts de partie
+* L'Armurier clandestin commence avec la puce du Gardien-10 et un Gardien-10 au lieu de la puce de la Vipère (nouvelles parties).
+* Racket et Fournisseur généreux rééquilibrés.
+
+Corrections de bugs
+* Le chargement pouvait laisser l'inventaire de la boutique vide.
+* Le Module CNC de série et le Module de rechargement en série occupent de nouveau 4 cases et marchent avec les imprimantes et améliorations des autres mods.
+* Le Casier d'armurier prend la Pièce d'arme en plastique.
+* La caisse du Fournisseur généreux et le paiement du Racket restent maintenant dans la sauvegarde.
+* Positions et trous des accessoires corrigés sur beaucoup d'armes.
+* Le Manuel de l'armurier ne remplit plus Player.log d'erreurs, et la page Premiers jours tient sur la page.
+
 2.1.1 (2026-11-15)
 - Modifié : textes chinois relus : répliques de Vex, textes d'ambiance des objets et Manuel de l'armurier plus naturels, et mêmes mots partout (module, coursier, état, bricoleur d'armes).
 - Modifié : la puce du Chargeur 10 mm allongé imprime maintenant avec 2 Filaments d'impression 3D et 1 Ferraille sur n'importe quelle imprimante, sans Module d'impression métallique (avant : 3 Ferrailles). Les puces déjà possédées sont mises à jour au chargement de la partie.

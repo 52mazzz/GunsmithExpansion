@@ -5,14 +5,14 @@ namespace GunsmithExpansion
     /// <summary>
     /// What the Chip Pouch and the Autoloader do around the 3D printer's cycle. No hook runs before a printer's cycle, and its
     /// cycle function (onCycleEndSlotItemFunc) stays untouched because other mods (ChipSlotExpansion) read it. We use the printer's onCycleEndEarlySlotItemFunc instead, which the game calls right before the cycle
-    /// at night (PlayerStore.EndNight) and for a Turbo Booster, and put things back afterwards. The "printer" factory is wrapped
-    /// to fit each printer; grids are found by window panel role, and stay off (logged once) if a game update moves them.
+    /// at night (PlayerStore.EndNight) and for a Turbo Booster, and put things back afterwards. Each printer is fitted after creation; grids are found by window panel role, and stay off (logged once) if a game update moves them.
+    /// Other mods' printers (PRINTER_TAG, which only MachinePrinter.Printer sets: Extended 3D Printing's premium and
+    /// industrial) are fitted by the sweeps and when a kit is used on them.
     /// </summary>
     internal static class PrinterCycle
     {
         private const string PRINTER = "printer";
-        private static object wrappedDict;   // the factory dictionary we wrapped "printer" in (one per directory instance)
-        private static bool warned, movedWarned;
+        private static bool warned;
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameItem, Parts> fitted =
             new System.Runtime.CompilerServices.ConditionalWeakTable<GameItem, Parts>();
 
@@ -37,8 +37,6 @@ namespace GunsmithExpansion
 
         public static void Register()
         {
-            ModHook.OnGameLoadedInit += Apply;   // before a save's printers are made
-            ModHook.OnNewGameStarted += OnNewGame;
             ModHook.OnGameLoadedLate += Sweep;
             ModHook.OnShutterOpenedLate += Sweep;    // a printer bought the day before, made by another mod's factory
             ModHook.OnHandlingNightlyServicesLate += BeforeNight;   // printers fitted after the night's Early loop
@@ -49,8 +47,6 @@ namespace GunsmithExpansion
         public static void Unregister()
         {
             Restore();
-            ModHook.OnGameLoadedInit -= Apply;
-            ModHook.OnNewGameStarted -= OnNewGame;
             ModHook.OnGameLoadedLate -= Sweep;
             ModHook.OnShutterOpenedLate -= Sweep;
             ModHook.OnHandlingNightlyServicesLate -= BeforeNight;
@@ -58,26 +54,7 @@ namespace GunsmithExpansion
             ModHook.OnWakingUpEarly -= Restore;
         }
 
-        private static void OnNewGame(string _) => Apply();
-
-        /// <summary>Wraps the printer factory once per factory dictionary; re-wrapping whenever the chain top is not ours would make chains grow at each load.</summary>
-        public static void Apply()
-        {
-            FurnitureItemDirectory dir = UnityEngine.Object.FindObjectOfType<FurnitureItemDirectory>();
-            if (dir?.factoryDictionary == null || !dir.factoryDictionary.TryGetValue(PRINTER, out Func<GameItem> factory))
-            {
-                // Another mod's Set("printer") moves the entry to its own directory (Directory.Set calls DirectoryMaster.Remove).
-                if (!movedWarned && DirectoryMaster.GetFactory<GameItem>(PRINTER) != null)
-                    Gsx.Log.Log("Printer cycle: another mod replaced the 3D printer; its printers get the Chip Pouch and the Autoloader at load, when the store opens and before each night.");
-                movedWarned = true;
-                return;
-            }
-            if (factory == null || ReferenceEquals(dir.factoryDictionary, wrappedDict)) return;
-            wrappedDict = dir.factoryDictionary;
-            dir.factoryDictionary[PRINTER] = Gsx.GameFactory(() => Fit(factory()));
-        }
-
-        /// <summary>Printers our wrapper did not make (another mod replaced the factory): fitted here at load and before each night.</summary>
+        /// <summary>Fit printers supplied by other mods after their inventories are ready.</summary>
         private static void Sweep()
         {
             try
@@ -85,7 +62,7 @@ namespace GunsmithExpansion
                 if (!PlayerStore.HasInstance || EmporiumEntry.Instance == null) return;
                 foreach (GameItem item in PlayerStore.Instance.FindAllItem(false))
                 {
-                    if (item != null && item.identifier == PRINTER && !fitted.TryGetValue(item, out _)) Fit(item);
+                    if (IsPrinter(item) && !fitted.TryGetValue(item, out _)) Fit(item);
                 }
             }
             catch (Exception e)
@@ -97,9 +74,20 @@ namespace GunsmithExpansion
         /// <summary>A printer not fitted yet (another mod's factory made it), fitted now (the kit asks before it is used).</summary>
         internal static bool FitNow(GameItem printer)
         {
-            if (printer == null || printer.identifier != PRINTER) return false;
+            if (!IsPrinter(printer)) return false;
             if (!fitted.TryGetValue(printer, out _)) Fit(printer);
             return true;
+        }
+
+        private static bool IsPrinter(GameItem item) => item != null && item.IsTag("PRINTER_TAG");
+
+        /// <summary>
+        /// What the game's own cycle does before CanStart, for the game's printer only. Another mod's printer runs its own
+        /// cycle: Extended 3D Printing's industrial has the metal and CNC tags built in with no module, which this would clear.
+        /// </summary>
+        internal static void SyncModuleTags(GameItem printer, GameGridInventory modules)
+        {
+            if (printer?.identifier == PRINTER && modules != null) MachinePrinter.SyncModuleTags(printer, modules);
         }
 
         private static void BeforeNight()
@@ -176,6 +164,10 @@ namespace GunsmithExpansion
             catch (Exception e)
             {
                 Gsx.Log.Error("Printer cycle (Autoloader): " + e);
+            }
+            finally
+            {
+                RareMaterials.SyncTag(machine, parts?.left);   // last, once the grid is final for this cycle
             }
         }
 
@@ -304,7 +296,7 @@ namespace GunsmithExpansion
         /// <summary>The inventory of a window panel (roles "power", "module", "input", "chip", "output"; MachineHelper.WrapInIntake).
         /// A mod may stack its own parts with the game's inventory in the panel (Vanilla Gun Expansion's chip rack): then the first
         /// inventory of that type inside it, as the game collects a panel's storage.</summary>
-        private static T Inv<T>(MachineryPanelRow row, string role) where T : GameInventory
+        internal static T Inv<T>(MachineryPanelRow row, string role) where T : GameInventory
         {
             PixelElement content = row?.GetPanel(role)?.content;
             if (content is MachineryIntake intake && intake.content is T inner) return inner;

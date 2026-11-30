@@ -49,7 +49,10 @@ namespace GunsmithExpansion
             if (!string.IsNullOrEmpty(texts.name)) item.name = texts.name;
             item.shortDescription = texts.desc;
             item.flavorText = texts.flavor;
+            if (id == Production.AMMO_BATCH)
+                item.ModifyTag("ADDITIONAL_EFFECT_STRING", state => state.Enable().SetString(Production.AmmoBatchEffect()));
             Caliber.Rename(item);   // "(10mm)" after the name of a converted gun
+            ChemAmmo.Rename(item);   // a chemical round's traits after its name
         }
     }
 }
