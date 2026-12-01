@@ -133,7 +133,9 @@ namespace GunsmithExpansion
         private static GameItem CreateChip(Chip spec)
         {
             GameItem chip = ItemDirectory.CreateEmptyItem(spec.id).SetSpriteAndShape("Items/items_tool", "printer_chip2");
-            chip.name = Gsx.L("attachment_chip_name", OutputName(spec.output));
+            chip.name = spec.count > 1
+                ? Gsx.L("attachment_chip_count_name", OutputName(spec.output), spec.count)
+                : Gsx.L("attachment_chip_name", OutputName(spec.output));
             chip.shortDescription = LocHelper.GetLocalizedItem("item_printer_chip_desc");
             chip.unitValue = spec.value;
             chip.EnableTag("PRINTER_CHIP_TAG");

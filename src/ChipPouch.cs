@@ -170,7 +170,7 @@ namespace GunsmithExpansion
             }
             Func<GameItem, GameInventory, bool> accepts = chipInv.mayInventoryAddItemFunc;
             chipInv.mayInventoryAddItemFunc = (GameItem item, GameInventory inv) =>
-                Is(item) ? GeneralHelper.IsItemOwned(item) : accepts == null || accepts(item, inv);
+                Is(item) ? GeneralHelper.IsItemOwned(item) : accepts == null || accepts.InvokeAllReduce(item, inv, InvokeFuncExtensions.BoolReduceOR);
             return true;
         }
 

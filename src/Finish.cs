@@ -222,15 +222,39 @@ namespace GunsmithExpansion
 
         public static void Register()
         {
+            ModHook.OnGameLoadedLate += RestoreMenuTags;
             ModHook.OnGenerateCustomerVeryLate += WireClients;
             ModHook.OnShutterOpenedLate += WireClients;   // also after a load
         }
 
         public static void Unregister()
         {
+            ModHook.OnGameLoadedLate -= RestoreMenuTags;
             ModHook.OnGenerateCustomerVeryLate -= WireClients;
             ModHook.OnShutterOpenedLate -= WireClients;
             End();
+        }
+
+        /// <summary>DecodeNodesInternal overwrites itemState with the save's, clearing CONFIGURE_TAG added at creation on pre-3.0 guns.</summary>
+        private static void RestoreMenuTags()
+        {
+            try
+            {
+                EmporiumEntry store = EmporiumEntry.Instance;
+                if (store == null) return;
+                foreach (GameItem item in store.GetAllItems())
+                {
+                    if (item != null && Paintable(item) && item.onConfigureSlotItemFunc != null
+                        && !item.IsTag("SPRITE_ANIMATION_TAG") && !item.IsTag(GeneralHelper.CONFIGURE_TAG))
+                    {
+                        item.EnableTag(GeneralHelper.CONFIGURE_TAG, skipValidate: true);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Finish (restore configure menu): " + e);
+            }
         }
 
         private static void WireClients(StoreClientManager _) => WireClients();
@@ -348,7 +372,11 @@ namespace GunsmithExpansion
                 notice.Close();
             }
             notice = null;
-            if (notices.Count == 0) return;
+            if (notices.Count == 0)
+            {
+                burstPinged = false;
+                return;
+            }
             KeyValuePair<Def, string> n = notices.Dequeue();
             CustomUIManager ui = CustomUIManager.Instance;
             if (ui == null) return;
@@ -369,8 +397,13 @@ namespace GunsmithExpansion
                 noticeRest = (root != null ? root.rect.height / 2f : 300f) - NOTICE_H / 2f - 16f;
                 noticeAt = Time.unscaledTime;
                 notice.SetPosition(new Vector2(0f, noticeRest + NOTICE_H + 24f));
-                AudioManager.Instance?.Play2("PING_SONAR");    // C4 held under a C5 ping
-                AudioManager.Instance?.Play3("PING_SONAR2");
+                if (!burstPinged && Time.unscaledTime - lastPingAt >= 4f)
+                {
+                    burstPinged = true;
+                    lastPingAt = Time.unscaledTime;
+                    AudioManager.Instance?.Play2("PING_SONAR");    // C4 held under a C5 ping
+                    AudioManager.Instance?.Play3("PING_SONAR2");
+                }
             }
             catch (Exception e)
             {
@@ -505,10 +538,15 @@ namespace GunsmithExpansion
             ticker = go.AddComponent<Finish>();
         }
 
+        private static float lastPingAt = -99f;
+        private static bool burstPinged;
+
         private static void End()
         {
             playing.Clear();
             notices.Clear();
+            burstPinged = false;
+            lastPingAt = -99f;
             if (notice != null && notice.IsAlive) notice.Close();
             notice = null;
             if (ticker != null) Destroy(ticker.gameObject);
@@ -517,7 +555,9 @@ namespace GunsmithExpansion
 
         private void Update()
         {
+            if (notices.Count == 0 && notice == null && playing.Count == 0) return;
             ShowNotices();
+            if (playing.Count == 0) return;
             double ms = Time.unscaledTimeAsDouble * 1000.0;
             foreach (KeyValuePair<GameItemElement, Sprite[]> p in playing)
             {

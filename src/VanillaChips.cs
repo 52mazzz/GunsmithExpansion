@@ -66,8 +66,8 @@ namespace GunsmithExpansion
             new Mod { item = "compensator", input = new[] { ("scrap_metal", 4) }, progress = 24, count = 2, value = 300, metal = true },
             new Mod { item = "laser2", input = new[] { ("scrap_metal", 1), ("common_electronic", 2) }, progress = 36, count = 2, value = 400 },
             new Mod { item = "mag_10mm_smg", input = new[] { ("scrap_metal", 4) }, progress = 36, count = 2, value = 300, metal = true },
-            new Mod { item = "mag_10mm_smg_high", input = new[] { ("scrap_metal", 5) }, progress = 48, count = 2, value = 350, metal = true },
-            new Mod { item = "mag_10mm_smg_box", input = new[] { ("scrap_metal", 6) }, progress = 60, count = 2, value = 400, metal = true },
+            new Mod { item = "mag_10mm_smg_high", input = new[] { ("metal_ingot", 1) }, progress = 48, count = 2, value = 350, metal = true },
+            new Mod { item = "mag_10mm_smg_box", input = new[] { ("metal_ingot", 1), ("scrap_metal", 1) }, progress = 60, count = 2, value = 400, metal = true },
             new Mod { item = "bipod", input = new[] { ("scrap_metal", 3) }, progress = 24, count = 2, value = 250 },
             new Mod { item = "gl", input = new[] { ("metal_ingot", 2), ("scrap_metal", 2) }, progress = 60, count = 2, value = 500, metal = true },
             new Mod { item = "grip", input = new[] { ("printer_plastic", 2) }, progress = 24, count = 2, value = 250 },
@@ -130,7 +130,9 @@ namespace GunsmithExpansion
         {
             GameItem chip = ItemDirectory.CreateEmptyItem(PREFIX + spec.item)
                 .SetSpriteAndShape("Items/items_tool", spec.metal ? "printer_chip4" : "printer_chip2");
-            chip.name = Gsx.L("attachment_chip_name", GameName(spec.item));
+            chip.name = spec.count > 1
+                ? Gsx.L("attachment_chip_count_name", GameName(spec.item), spec.count)
+                : Gsx.L("attachment_chip_name", GameName(spec.item));
             chip.shortDescription = LocHelper.GetLocalizedItem("item_printer_chip_desc");
             chip.unitValue = spec.value;
             chip.EnableTag("PRINTER_CHIP_TAG");

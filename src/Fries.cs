@@ -280,6 +280,12 @@ namespace GunsmithExpansion
             Gsx.Log.Log("FR1-ES woke up.");
         }
 
+        internal static bool AnyOwned()
+        {
+            foreach (GameItemElement _ in Owned()) return true;
+            return false;
+        }
+
         /// <summary>A quip under the item's tooltip, the same for a few seconds (the tooltip is rebuilt often).</summary>
         private static void AddHoverLine(RichTextBuilder builder, GameItem item)
         {
@@ -699,6 +705,8 @@ namespace GunsmithExpansion
             text.SetRichText(b.Build(), BUBBLE_WIDTH);
             window.Validate();
             Place(force: true);
+            if (DialogUIManager.Instance != null && PlayerStore.HasInstance && PlayerStore.Instance.dialogHistory != null)
+                DialogUIManager.Instance.UpdateDialogHistory("<b>" + Gsx.L("fries_bubble_name") + ":</b> " + line);
             lineAt = Time.realtimeSinceStartup;
             hideAt = lineAt + SECONDS_BASE + SECONDS_PER_CHAR * line.Length;
         }
@@ -797,6 +805,7 @@ namespace GunsmithExpansion
                 return;
             }
             float now = Time.realtimeSinceStartup;
+            if (!Talking && held <= 0f && pending.Count == 0 && !Fries.AnyOwned()) return;
 
             if (!Fries.Awake) LogWakeWait();
             if (Fries.ScreenOpen())

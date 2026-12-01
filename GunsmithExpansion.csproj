@@ -10,7 +10,7 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 
     <!-- Keep in step with ModVersion in manifest.xml -->
-    <Version>3.0.0</Version>
+    <Version>3.0.1</Version>
     <Authors>mazz</Authors>
     <Company>mazz</Company>
     <Product>Vanilla Overhaul - Gunsmith</Product>

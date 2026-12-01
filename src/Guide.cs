@@ -227,22 +227,33 @@ namespace GunsmithExpansion
             }),
         };
 
-        /// <summary>Last page while ProbablyNuclear is enabled: its gear and what this mod does with it.</summary>
+        /// <summary>Last gameplay page while ProbablyNuclear is enabled: its gear and what this mod does with it.</summary>
         private static readonly (string header, Block[] blocks) SyndicatePage =
             ("guide_h6", new[]
             {
                 OtherModIcon(ProbablyNuclear.MOD_ID, ProbablyNuclear.C20R, "guide_6_c20r"),
                 OtherModIcon(ProbablyNuclear.MOD_ID, ProbablyNuclear.CYBERSUN_PEN, "guide_6_pen"),
-                Icon(null, Bench.ID, "guide_6_bench"),
-                Icon(null, Workshop.PRESS_CASELESS, "guide_6_press"),
+                Icon(null, Workshop.PRESS_CHIP_SPRITE, "guide_6_press"),
+                Icon(null, VexPhone.CARD_ID, "guide_6_vex"),
+                Icon(null, Crates.WEAPON, "guide_6_crates"),
                 Note(NOTE_RED, "guide_6_note"),
+            });
+
+        /// <summary>Final page of the manual: community supporters and credits.</summary>
+        private static readonly (string header, Block[] blocks) CreditsPage =
+            ("guide_credits_h", new[]
+            {
+                Text("guide_credits_intro"),
+                Row(ORANGE, "guide_credits_supporters", "guide_credits_supporters_v"),
+                Note(NOTE_GREEN, "guide_credits_note"),
             });
 
         /// <summary>The pages of this game's book (mods do not change once the game runs).</summary>
         private static (string header, Block[] blocks)[] BookPages()
         {
-            if (!ProbablyNuclear.Enabled) return Pages;
-            var pages = new List<(string header, Block[] blocks)>(Pages) { SyndicatePage };
+            var pages = new List<(string header, Block[] blocks)>(Pages);
+            if (ProbablyNuclear.Enabled) pages.Add(SyndicatePage);
+            pages.Add(CreditsPage);
             return pages.ToArray();
         }
 

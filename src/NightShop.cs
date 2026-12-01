@@ -285,6 +285,7 @@ namespace GunsmithExpansion
 
         private static void ReturnNotice(string locationId)
         {
+            VexReturns.RescuePockets(locationId);
             if (locationId == LOCATION_ID) VexReturns.NotifyPending();
         }
 

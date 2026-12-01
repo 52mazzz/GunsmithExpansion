@@ -28,12 +28,12 @@ namespace GunsmithExpansion
         };
         private static readonly int[] LOT_COUNT = { 4, 3, 2 };
 
-        public const int PAY_PERCENT = 25;                     // of the guns' value: below the cost of making them
-        private static readonly int[] REP_GAIN = { 4, 6, 8 };  // paid by the game (StoreRequest.DispenseReward)
+        public const int PAY_PERCENT = 60;                     // of the guns' value: well below counter sales, roughly covering crafting costs
+        private static readonly int[] REP_GAIN = { 8, 12, 16 }; // paid by the game (StoreRequest.DispenseReward)
         private static readonly int[] REP_LOSS = { 3, 5, 7 };  // with each enemy, raw
         public const int REP_FLOOR = -39;                      // never down to the -40 perks (blacklisted, alarm ignored)
         public const int MIN_REP_TO_OFFER = -20;
-        public const int DURATION = 8;                         // days on the PC
+        public const int DURATION = 10;                        // days on the PC
         public const int COOLDOWN = 3;                         // days between two lots of one faction
         public const int OFFER_CHANCE = 20;                    // % a morning, per faction
         public const int FIRST_DAY = 10;
@@ -146,6 +146,7 @@ namespace GunsmithExpansion
             {
                 GameItem item = DirectoryMaster.Item(id);
                 v = item != null ? (int)item.unitValue : 0;
+                if (item != null) GraphUtils.DestroyIfUnplaced(item);
                 values[id] = v;
             }
             return v;

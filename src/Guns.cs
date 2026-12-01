@@ -187,7 +187,8 @@ namespace GunsmithExpansion
         private static void NoSuppressor(GameSlotInventory barrel)
         {
             var accepts = barrel.mayInventoryAddItemFunc;
-            barrel.mayInventoryAddItemFunc = (mod, inv) => !mod.IsTag(GunModHelper.MOD_SUPPRESSOR_TAG) && accepts(mod, inv);
+            barrel.mayInventoryAddItemFunc = (mod, inv) => !mod.IsTag(GunModHelper.MOD_SUPPRESSOR_TAG)
+                && (accepts == null || accepts.InvokeAllReduce(mod, inv, InvokeFuncExtensions.BoolReduceOR));
         }
 
         /// <summary>Takes nothing; EnableUnderbarrelSlot stays for its remove callbacks (stats refresh when ReturnUnfit expels).</summary>

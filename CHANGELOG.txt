@@ -1,3 +1,20 @@
+3.0.1
+Changes
+* Redrawn and refined Sentinel 10, Longsight, Bastion, Aurora, Pile Driver and Bulldog sprites, and clarified Longsight's bullpup description.
+* Crucible resized from 10x3 to 9x3 so it fits in pockets and smaller bags.
+* Lowered attachment chip costs: Match Trigger, Folding Stock, Reinforced Frame, Heavy Suppressor and the 10mm SMG High-Cap and Box Magazines now use ingots with 0 to 2 scrap metal.
+* Rebalanced Faction Arms contracts: 60% value payout, 10-day deadline, +8 / +12 / +16 reputation.
+* Raised Master-rank Antique Revolver appraisal values up to 1,425 credits, and added Lancewell and Bulldog diagrams to the Antique Revolver Appraisal Guide.
+* Clarified the Charge Mold, Raw Charge and Manual instructions for using an Evaporator to 0 mL water and a non-wine bottle, and made Vex's buyer no-permit notice more explicit on gun orders.
+* Vex's lucky cats can now be stored in the filing cabinet when not in the display case, and FR1-ES's spoken lines are logged to the tape recorder.
+Bug Fixes
+* Weapons saved before 3.0.0 now restore their right-click Configure menu for finishes on load, and selling weapons no longer repeats finish sound pings.
+* Items left in your pocket when leaving Vex's Shooting Range or after hours are returned to the shop instead of disappearing.
+* Multi-item chips such as the Improvised Stun Prod, C-4 and charges now display their printed quantity in the chip name, and missing gun-chip localization keys are filled in.
+* Attachments already mounted on saves stay attached on load, and gun, chip and printer slots honor multi-mod compatibility checks.
+* Reduced background lag from temporary item instantiation and idle update loops.
+* Huge thanks to Bangles for the GPU fan! This mod stays 100% free; if you enjoy the updates, you can support it and get your name in the Gunsmith's Manual on Ko-fi: https://ko-fi.com/probablymazz
+
 3.0.0
 
 New

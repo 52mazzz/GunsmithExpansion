@@ -49,12 +49,13 @@ namespace GunsmithExpansion
                     if (!Resized.Contains(node.identifier) || node.itemShape == null) continue;
                     GridShape shape = f.shape;
                     if (shape == null || Same(node.itemShape, shape)) continue;
-                    // Only shrink / keep within bounds before grid placement; growing shapes are repaired after load
-                    // (RepairGrown) so a resized item never overlaps its neighbours in an existing save.
-                    if (!FitsInside(shape, node.itemShape)) continue;
+                    // Only shrink / keep within transformed global bounds before grid placement; growing or shifted
+                    // orientations are repaired after load (RepairGrown) so a resized item never overlaps neighbours.
                     GridShape transform = (GridShape)node.itemModifiedShape ?? node.itemShape;
+                    GridShapeBuilder nextModified = new GridShapeBuilder(shape).SetTransform(transform);
+                    if (!FitsInsideGlobal(nextModified, transform)) continue;
                     node.itemShape = new GridShapeBuilder(shape);
-                    node.itemModifiedShape = new GridShapeBuilder(shape).SetTransform(transform);
+                    node.itemModifiedShape = nextModified;
                     Gsx.Log?.Log("Saved shape of " + node.identifier + " updated to " + shape.width + "x" + shape.height);
                 }
                 catch (Exception e)
@@ -103,14 +104,16 @@ namespace GunsmithExpansion
             return true;
         }
 
-        private static bool FitsInside(GridShape next, GridShape prev)
+        private static bool FitsInsideGlobal(GridShape next, GridShape prev)
         {
-            if (next.width > prev.width || next.height > prev.height) return false;
             for (int y = 0; y < next.height; y++)
             {
                 for (int x = 0; x < next.width; x++)
                 {
-                    if (next.GetLocal(x, y) != 0 && prev.GetLocal(x, y) == 0) return false;
+                    if (next.GetLocal(x, y) == 0) continue;
+                    (int gx, int gy) = next.ForwardTransform(x, y);
+                    if (gx < prev.minX || gy < prev.minY || gx >= prev.minX + prev.globalWidth || gy >= prev.minY + prev.globalHeight) return false;
+                    if (prev.Get(gx, gy) == 0) return false;
                 }
             }
             return true;

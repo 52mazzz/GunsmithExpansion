@@ -31,6 +31,7 @@ namespace GunsmithExpansion
         {
             ModHook.OnShutterOpenedLate += GiveCats;
             ModHook.OnGameLoadedLate += MigrateClandestineSave;
+            ModHook.OnGameLoadedLate += RestoreDossierTag;
             ModHook.OnGenerateCustomerEarly += SendRevokeCourier;
             ModHook.OnGenerateCustomerLate += CountMissedDays;
             // The game creates display case visitors by id (StoreClientListDict.CreateStoreClient, a list meant to be filled).
@@ -45,6 +46,7 @@ namespace GunsmithExpansion
         {
             ModHook.OnShutterOpenedLate -= GiveCats;
             ModHook.OnGameLoadedLate -= MigrateClandestineSave;
+            ModHook.OnGameLoadedLate -= RestoreDossierTag;
             ModHook.OnGenerateCustomerEarly -= SendRevokeCourier;
             ModHook.OnGenerateCustomerLate -= CountMissedDays;
             for (int n = 1; n <= 3; n++) StoreClientListDict.storeClientDict.Remove(Progression.SHADY_BUYER_ID + n);
@@ -68,7 +70,28 @@ namespace GunsmithExpansion
             item.flavorText = Gsx.L("vex_cat_" + n + "_flavor");
             item.unitValue = 0L;
             item.EnableTag("IMPORTANT_TAG");
+            item.EnableTag("DOCUMENT");   // MiscItemDirectory.Dossier takes DOCUMENT
             return item;
+        }
+
+        /// <summary>DecodeNodesInternal overwrites itemState with the save's, so pre-3.0.1 cats need DOCUMENT restored on load.</summary>
+        private static void RestoreDossierTag()
+        {
+            try
+            {
+                if (EmporiumEntry.Instance == null) return;
+                foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
+                {
+                    if (item == null || item.IsTag("DOCUMENT")) continue;
+                    string id = item.identifier;
+                    if (id == "gsx_vex_cat_1" || id == "gsx_vex_cat_2" || id == "gsx_vex_cat_3")
+                        item.EnableTag("DOCUMENT", skipValidate: true);
+                }
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Vex's lucky cats (dossier tag): " + e);
+            }
         }
 
         private static bool Owned(int n)

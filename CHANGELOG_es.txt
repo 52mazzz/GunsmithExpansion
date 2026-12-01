@@ -1,3 +1,20 @@
+3.0.1
+Cambios
+* Sprites revisados y pulidos para Sentinel 10, Longsight, Aurora, Pile Driver y Bulldog, con descripción bullpup de la Longsight aclarada.
+* Crucible reducido de 10x3 a 9x3 para caber en bolsillos y bolsas pequeñas.
+* Reducido el coste de los chips de accesorios: disparador de competición, culata plegable, armazón reforzado, silenciador pesado y cargadores de alta capacidad y caja de 10 mm para subfusil usan lingotes con 0 a 2 chatarra.
+* Contratos de armas de facción reajustados: pago del 60 %, plazo de 10 días, reputación +8 / +12 / +16.
+* Aumentado el baremo de tasación de revólveres antiguos en rango Maestro hasta 1.425 créditos, y añadidos diagramas del Lancewell y del Bulldog a la guía de tasación.
+* Aclaradas las instrucciones de Molde para cargas, Carga en bruto y el Manual sobre el vaporizador a 0 mL de agua y botella que no sea de vino, y aviso más claro en pedidos de clientes de Vex sin permiso.
+* Los gatos de la suerte de Vex ahora caben en el archivador y las líneas de FR1-T0 se registran en la grabadora.
+Correcciones de errores
+* Las armas guardadas antes de la 3.0.0 recuperan su menú Configurar de acabados al cargar y vender armas ya no repite los sonidos de acabado.
+* Los objetos en el bolsillo al salir de la galería de Vex o de madrugada vuelven a la tienda en lugar de desaparecer.
+* Los chips que imprimen varias unidades muestran su cantidad en el nombre y se completa la clave faltante de nombre de chip de arma.
+* Los accesorios ya montados en partidas guardadas permanecen montados al cargar y las ranuras de armas, chips e impresoras respetan comprobaciones de varios mods.
+* Reducidos los tirones por objetos temporales en segundo plano y bucles inactivos.
+* ¡Muchas gracias a Bangles por el ventilador de GPU! Este mod seguirá siendo 100 % gratis; si disfrutas de las actualizaciones, puedes apoyarlo y aparecer en el Manual del armero en Ko-fi: https://ko-fi.com/probablymazz
+
 3.0.0
 
 Novedades

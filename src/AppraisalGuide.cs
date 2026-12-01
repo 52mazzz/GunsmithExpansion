@@ -9,10 +9,16 @@ namespace GunsmithExpansion
 {
     internal static class AppraisalGuide
     {
-        private const string ART = "gsx_antique_cannon";
+        private const string REVOLVER = "gsx_antique_revolver";
+        private const string SNUB = "gsx_antique_snub";
+        private const string CANNON = "gsx_antique_cannon";
         private const float INTRO_TOP = 224f; // Below the seal on BookHand's page art.
-        private static readonly Rect GunCrop = new Rect(56, 128, 330, 145);
-        private static readonly Rect StampCrop = new Rect(220, 172, 46, 30);
+        private static readonly Rect RevolverCrop = new Rect(112, 118, 255, 160);
+        private static readonly Rect SnubCrop = new Rect(116, 144, 220, 116);
+        private static readonly Rect CannonCrop = new Rect(56, 128, 340, 145);
+        private static readonly Rect RevolverStamp = new Rect(232, 128, 54, 34);
+        private static readonly Rect SnubStamp = new Rect(228, 153, 54, 34);
+        private static readonly Rect CannonStamp = new Rect(220, 172, 46, 30);
         private static readonly List<(TextMeshProUGUI label, Func<string> value)> texts =
             new List<(TextMeshProUGUI, Func<string>)>();
         private static GameObject book;
@@ -99,14 +105,20 @@ namespace GunsmithExpansion
 
         private static void BasePage(Transform page)
         {
-            Intro(page, "appraisal_guide_base_body", 70);
-            Label(page, "appraisal_guide_model", 0, 308, 506, 31, true,
+            Intro(page, "appraisal_guide_base_body", 60);
+            ModelRow(page, 292, REVOLVER, RevolverCrop, 178,
                 () => new object[] { LocHelper.GetLocalizedItem("item_revolver_name"), Appraisal.ReferenceValue("revolver") });
-            Label(page, "appraisal_guide_model", 0, 343, 506, 31, true,
+            ModelRow(page, 411, SNUB, SnubCrop, 212,
                 () => new object[] { Gsx.L(Guns.SNUB_REVOLVER + "_name"), Appraisal.ReferenceValue(Guns.SNUB_REVOLVER) });
-            Label(page, "appraisal_guide_model", 0, 378, 506, 31, true,
+            ModelRow(page, 530, CANNON, CannonCrop, 254,
                 () => new object[] { Gsx.L(Guns.HAND_CANNON + "_name"), Appraisal.ReferenceValue(Guns.HAND_CANNON) });
-            Draw(page, GunCrop, 0, 430, 330, "", "_series3");
+        }
+
+        private static void ModelRow(Transform page, float y, string art, Rect crop, float width, Func<object[]> args)
+        {
+            Label(page, "appraisal_guide_model", -153, y + 33, 186, 47, true, args);
+            float h = width * crop.height / crop.width;
+            Draw(page, art, crop, 110, y + (110f - h) * 0.5f, width, "", "_series3");
         }
 
         private static void MakePage(Transform page)
@@ -116,7 +128,8 @@ namespace GunsmithExpansion
             for (int make = 0; make < 3; make++)
             {
                 int m = make;
-                Row(page, 292 + 119 * m, () => new object[] { Gsx.L(names[m]), Appraisal.SignedAdjustment(Appraisal.MAKE_ADJUSTMENT[m]) },
+                Row(page, 292 + 119 * m, CANNON, CannonCrop, 254,
+                    () => new object[] { Gsx.L(names[m]), Appraisal.SignedAdjustment(Appraisal.MAKE_ADJUSTMENT[m]) },
                     AntiqueInspect.MAKES[m], "_series3");
             }
         }
@@ -124,9 +137,11 @@ namespace GunsmithExpansion
         private static void AddonPage(Transform page)
         {
             Intro(page, "appraisal_guide_addons_body", 60);
-            Row(page, 292, () => new object[] { Gsx.L("appraisal_addon_trigger"), Appraisal.SignedAdjustment(Appraisal.TRIGGER_ADJUSTMENT) },
+            Row(page, 292, REVOLVER, RevolverCrop, 178,
+                () => new object[] { Gsx.L("appraisal_addon_trigger"), Appraisal.SignedAdjustment(Appraisal.TRIGGER_ADJUSTMENT) },
                 "", "_trigger", "_series3");
-            Row(page, 411, () => new object[] { Gsx.L("appraisal_addon_ported"), Appraisal.SignedAdjustment(Appraisal.PORTED_ADJUSTMENT) },
+            Row(page, 411, SNUB, SnubCrop, 212,
+                () => new object[] { Gsx.L("appraisal_addon_ported"), Appraisal.SignedAdjustment(Appraisal.PORTED_ADJUSTMENT) },
                 "", "_ported", "_series3");
         }
 
@@ -144,42 +159,47 @@ namespace GunsmithExpansion
         }
 
         /// <summary>A labelled drawing, as on the condition page: the value on the left, the gun on the right.</summary>
-        private static void Row(Transform page, float y, Func<object[]> args, string bottom, params string[] layers)
+        private static void Row(Transform page, float y, string art, Rect crop, float width, Func<object[]> args,
+            string bottom, params string[] layers)
         {
             Label(page, "appraisal_guide_factor", -153, y + 33, 186, 47, true, args);
-            Draw(page, GunCrop, 110, y, 254, bottom, layers);
+            float h = width * crop.height / crop.width;
+            Draw(page, art, crop, 110, y + (110f - h) * 0.5f, width, bottom, layers);
         }
 
         private static void ConditionPage(Transform page)
         {
             Intro(page, "appraisal_guide_condition_body", 60);
-            Label(page, "appraisal_guide_factor", -153, 325, 186, 47, true,
-                () => new object[] { Condition("poor"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Poor)) });
-            Draw(page, GunCrop, 110, 292, 254, "_damage", "_series3");
-            Label(page, "appraisal_guide_factor", -153, 444, 186, 47, true,
-                () => new object[] { Condition("fair"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Fair)) });
-            Draw(page, GunCrop, 110, 411, 254, "", "_wear", "_series3");
+            Row(page, 292, SNUB, SnubCrop, 212,
+                () => new object[] { Condition("poor"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Poor)) },
+                "_damage", "_series3");
+            Row(page, 411, SNUB, SnubCrop, 212,
+                () => new object[] { Condition("fair"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Fair)) },
+                "", "_wear", "_series3");
             Label(page, "appraisal_guide_factor", -153, 558, 186, 32, true,
                 () => new object[] { Condition("good"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Good)) });
             Label(page, "appraisal_guide_factor", -153, 589, 186, 32, true,
                 () => new object[] { Condition("excellent"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Excellent)) });
-            Draw(page, GunCrop, 110, 530, 254, "", "_series3");
+            float h = 212f * SnubCrop.height / SnubCrop.width;
+            Draw(page, SNUB, SnubCrop, 110, 530 + (110f - h) * 0.5f, 212, "", "_series3");
         }
 
         private static void SeriesPage(Transform page)
         {
             Intro(page, "appraisal_guide_series_body", 58);
+            string[] arts = { REVOLVER, SNUB, CANNON };
+            Rect[] stamps = { RevolverStamp, SnubStamp, CannonStamp };
             for (int series = 1; series <= 3; series++)
             {
                 int number = series;
                 float x = (series - 2) * 163;
-                Draw(page, StampCrop, x, 289, 127, "", "_series" + number);
+                Draw(page, arts[series - 1], stamps[series - 1], x, 289, 127, "", "_series" + number);
                 Label(page, "appraisal_guide_factor", x, 374, 146, 36, true,
                     () => new object[] { Gsx.Roman(number), Appraisal.SignedAdjustment(Appraisal.SERIES_ADJUSTMENT[number - 1]) });
-                Draw(page, StampCrop, x, 414, 127, "", "_symbol" + number);
+                Draw(page, arts[series - 1], stamps[series - 1], x, 414, 127, "", "_symbol" + number);
             }
             Label(page, "appraisal_guide_symbol", 0, 499, 506, 32, true);
-            Draw(page, StampCrop, -163, 538, 127, "", "_scrubbed");
+            Draw(page, CANNON, CannonStamp, -163, 538, 127, "", "_scrubbed");
             Label(page, "appraisal_guide_scrubbed", 82, 557, 320, 44, true,
                 () => new object[] { Appraisal.SignedAdjustment(Appraisal.SCRUBBED_ADJUSTMENT) });
         }
@@ -187,8 +207,8 @@ namespace GunsmithExpansion
         private static void PartsPage(Transform page)
         {
             Intro(page, "appraisal_guide_parts_body", 62);
-            Draw(page, GunCrop, -127, 297, 234, "", "_series2");
-            Draw(page, GunCrop, 127, 297, 234, "", "_parts", "_series2");
+            Draw(page, REVOLVER, RevolverCrop, -127, 294, 182, "", "_series2");
+            Draw(page, REVOLVER, RevolverCrop, 127, 294, 182, "", "_parts", "_series2");
             Label(page, "appraisal_guide_original", -127, 411, 232, 44, true);
             Label(page, "appraisal_guide_replaced", 127, 411, 232, 44, true,
                 () => new object[] { Appraisal.SignedAdjustment(Appraisal.REPLACED_ADJUSTMENT) });
@@ -241,10 +261,10 @@ namespace GunsmithExpansion
         }
 
         /// <summary>bottom: the whole drawing ("", a make, or "_damage" which replaces the base), then the layers on top.</summary>
-        private static void Draw(Transform page, Rect crop, float x, float y, float width, string bottom, params string[] layers)
+        private static void Draw(Transform page, string art, Rect crop, float x, float y, float width, string bottom, params string[] layers)
         {
-            DrawLayer(page, ART + bottom, crop, x, y, width);
-            foreach (string layer in layers) DrawLayer(page, ART + layer, crop, x, y, width);
+            DrawLayer(page, art + bottom, crop, x, y, width);
+            foreach (string layer in layers) DrawLayer(page, art + layer, crop, x, y, width);
         }
 
         private static void DrawLayer(Transform page, string key, Rect crop, float x, float y, float width)

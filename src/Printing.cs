@@ -117,7 +117,9 @@ namespace GunsmithExpansion
         private static GameItem PlasticChip(PlasticSpec spec)
         {
             GameItem chip = ItemDirectory.CreateEmptyItem(ChipId(spec.gun)).SetSpriteAndShape("Items/items_tool", "printer_chip_pistol");
-            chip.name = Gsx.L("chip_gun_name", Gsx.L(spec.gun + "_name"));
+            chip.name = spec.count > 1
+                ? Gsx.L("attachment_chip_count_name", Gsx.L(spec.gun + "_name"), spec.count)
+                : Gsx.L("chip_gun_name", Gsx.L(spec.gun + "_name"));
             chip.shortDescription = LocHelper.GetLocalizedItem("item_printer_chip_desc");
             chip.unitValue = spec.chipPrice;
             chip.EnableTag("PRINTER_CHIP_TAG");

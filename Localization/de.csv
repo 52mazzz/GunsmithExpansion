@@ -15,7 +15,7 @@ gsx_hand_cannon_name,Pile Driver
 gsx_hand_cannon_desc,"Ein Revolver mit langem Lauf im Kaliber .45 AFP und Holzgriff. Enorme Durchschlagskraft, brutaler Rückstoß."
 gsx_hand_cannon_flavor,Sechs Schuss. Die meisten Kunden kaufen ihn für den Krach.
 gsx_carbine_name,Longsight
-gsx_carbine_desc,Ein Bullpup-Karabiner im Kaliber 10 mm mit einer Schiene für ein Visier und dem Magazin hinter dem Griff.
+gsx_carbine_desc,Ein Bullpup-Karabiner im Kaliber 10 mm mit oberer Schiene für ein Visier und dem Magazinschacht hinter dem Griff.
 gsx_carbine_flavor,"Langer Lauf in einer kompakten Waffe. Die treffsicherste Waffe, die Vex je an ihr Brett gehängt hat."
 gsx_gilded_pistol_name,Aurora
 gsx_gilded_pistol_desc,Ein vergoldeter Revolver im Kaliber 10 mm mit Holzgriff.
@@ -181,6 +181,7 @@ perk_protection_racket_name,Schutzgelderpressung
 perk_protection_racket_desc,Eine lokale Bande kommt jede Woche vorbei und will 80 Credits Schutzgeld.
 frame_name,Gedrucktes Gehäuse: {0}
 chip_frame_name,3D-Druckerchip ({0}-Gehäuse)
+chip_gun_name,3D-Druckerchip ({0})
 chip_frame_desc,"Der 3D-Drucker-Bauplan des {0}-Gehäuses. Benötigt das Metalldruckmodul und das CNC-Modul. Verbraucht: {1}. Leg Waffenteile auf das Gehäuse, um die Waffe fertigzustellen."
 tinkerer_name,Waffenbastler
 tinkerer_greeting_1,"Ich habe gehört, bei Ihnen liegen Waffenaufsätze herum. Visiere, Magazine, so was?"
@@ -198,13 +199,14 @@ gsx_press_22_desc,Der Drucker kann .22-Hülsen nachladen: 1 Metallschrott ergibt
 gsx_press_10_name,3D-Druckerchip (Nachladepresse für 10-mm-Munition)
 gsx_press_10_desc,Der Drucker kann 10-mm-Hülsen nachladen: 2 Metallschrott ergeben 4 nachgeladene 10-mm-Patronen. Benötigt das Metalldruckmodul.
 attachment_chip_name,3D-Druckerchip ({0})
+attachment_chip_count_name,3D-Druckerchip ({1}x {0})
 module_effect_cnc_series,Gedruckte Gehäuse +{0}
 module_effect_nozzle,Komplett aus Kunststoff gedruckte Waffen: Werte +{0} %
 gsx_module_cnc_series_name,Serien-CNC-Modul
 gsx_module_cnc_series_desc,"Ein Druckermodul, das jedem Gehäusedruck ein weiteres Gehäuse aus demselben Material hinzufügt. Wirkt nicht bei Waffen, die komplett aus Kunststoff gedruckt werden (Viper, Hornet, Liberator). Langsam und stromhungrig. Stapelbar. Überschuss geht in deinen Laden."
 gsx_module_nozzle_name,Präzisionsdüse
 gsx_module_nozzle_desc,"Verbessert Waffen, die in einem Stück aus Kunststoff gedruckt werden (Warden-10, Viper, Hornet, Liberator). Eine Düse erhöht die Waffenwerte um 20 %, zwei um 40 %. Der Druck dauert etwas länger."
-printer_frame_moved,"Drucker: Ausgabefach voll. In deinen Laden gestellt: Gehäuse „{1}“ x{0}."
+printer_frame_moved,Drucker: Ausgabefach voll. In deinen Laden gestellt: Gehäuse „{1}“ x{0}.
 printer_frame_waiting,"Drucker: Ausgabefach und Laden voll. Wartet im Drucker: Gehäuse „{1}“ x{0}. Kommt in der nächsten Nacht heraus, in der Platz ist."
 printer_stalled_nightlog,"Drucker: Seine Module senken die Geschwindigkeit auf 0, daher wurde nichts gedruckt. Nimm ein Modul heraus."
 guide_name,Waffenschmied-Handbuch
@@ -263,7 +265,7 @@ shady_buyer_hello_3,"Vex sagt, Sie machen Sonderanfertigungen."
 shady_buyer_name,{0} (Vex)
 shady_buyer_order_row,Vex’ Kunde
 order_worth_row,Bezahlt wird der Wert deiner Waffe
-shady_buyer_papers_row,Keine Papiere: {0}
+shady_buyer_papers_row,Vex’ Käufer (ohne Lizenz): {0}
 gsx_ll_pistol_name,Warden-10
 gsx_ll_pistol_desc,"Eine nicht tödliche 10-mm-Pistole mit orangefarbenem Gehäuse, gebaut für Gummigeschosse."
 gsx_ll_pistol_flavor,"Sie stoppt, ohne zu töten, und Security lässt jeden sie verkaufen. Ein Waffenschmied kann ihr trotzdem die Zähne zurückgeben."
@@ -435,7 +437,7 @@ gsx_caliber_kit_10_name,10-mm-Kalibersatz
 gsx_caliber_kit_10_desc,"Rüstet eine .22-Waffe über Nacht an der Überholungswerkbank auf 10 mm um. Feuerkraft +{0}, Rückstoßkontrolle −{1} (höchstens {3}), bei gedruckten Kunststoffwaffen Zuverlässigkeit −{2}."
 gsx_caliber_kit_10_flavor,"Vex schwört, er passt an alles, was .22 verschießt. Meistens."
 caliber_converted_name,{0} (10 mm)
-caliber_converted_desc,"Mit einem Kalibersatz auf 10 mm umgebaut."
+caliber_converted_desc,Mit einem Kalibersatz auf 10 mm umgebaut.
 bench_desc_caliber,Heute Nacht: wandelt diese Waffe auf 10 mm um.
 bench_cost,Nächster Schritt: {0} Metallbarren oder {1} mit perfekter Reinheit
 bench_cost_done,Diese Waffe ist bereits neu.
@@ -560,11 +562,12 @@ gsx_attach_any_except,"Passt auf jede Waffe mit diesem Platz, außer: {0}"
 gsx_attach_sep,","
 shop_vex_syndicate,Syndikat-Ausrüstung ist im Umlauf. Eine C20-R nimmt meine Visiere und Schalldämpfer problemlos.
 guide_h6,Syndikat-Ausrüstung
-guide_6_c20r,"Die C20-R nimmt Vex’ Visiere, Schalldämpfer, Mündungsbremse und das taktische Licht. Nicht ihren 10-mm-Kalibersatz: Ihr Magazin bleibt .22."
-guide_6_pen,Der Cybersun Pen funktioniert wie ein Schraubenzieher: Er zerlegt auch lose Aufsätze.
-guide_6_bench,Die Überholungswerkbank repariert Syndikat-Waffen wie jede andere.
-guide_6_press,Vex’ Presse für hülsenlose .22-Munition druckt Patronen für die Cobra: 4 Stück für 2 Metallschrott und 1 Filament.
-guide_6_note,"Ab Tag 14 und mit 40 Schwarzmarkt-Ansehen kommen Ex-Syndikatsagenten, die Uplinks und Telekristalle verkaufen."
+guide_6_c20r,"Die C20-R nimmt Vex’ Visiere, Schalldämpfer, Bremse & Licht (kein 10-mm-Satz). Die Überholungswerkbank repariert Syndikat-Waffen."
+guide_6_pen,Der Cybersun Pen wirkt wie ein Schraubenzieher und zerlegt auch lose Aufsätze.
+guide_6_press,Vex’ Presse für hülsenlose .22-Munition druckt Cobra-Patronen: 4 für 2 Metallschrott und 1 Filament.
+guide_6_vex,"Ab Rang 2 bietet Vex’ Syndikat-Bestand Cobra, C20-R, Magazine & Munition. Sprengstoffaufträge nehmen Minibomben."
+guide_6_crates,"Rang-2-Aufträge können hülsenlose Waffen fordern. Waffenkisten liefern Cobra, C20-R oder eine Syndikatskiste (Rang 3)."
+guide_6_note,Ab Tag 14 (40 Schwarzmarkt-Ansehen) verkaufen Ex-Syndikatsagenten Uplinks und Telekristalle.
 guide_h7,Vex bei Nacht
 guide_7_card,Vex gibt dir ihre Karte in der Waffenkammer: Wähle 8390. Nach jeder Leistung ist die Leitung 4 Tage lang besetzt.
 guide_7_buyer,"„Schick mir einen Käufer“: 25 / 50 / 90 Credits je nach Rang, er kommt morgen. Mit Waffenschein keine Beweise; ohne +25 % und Beweise."
@@ -612,7 +615,7 @@ guide_rare_sources,"Quellen: ein Schmelzofen, der nur mit Metallerz gefüttert w
 guide_rare_chips,"Baupläne: Niemand verkauft die Spitzenchips. Vex verkauft die Waffen; die erste jedes Modells, die du mit dem Schraubenzieher zerlegst, liefert ihren Chip."
 guide_rare_parcel,"Vex’ Markiertes Paket ist der eigene Bestand von Security an perfekten Barren, aber sein Öffnen zählt für Security als Besitz gestohlener Ware."
 rare_tag_perfect,Nur Metallbarren perfekter Reinheit im Eingang
-gsx_fries_display_line,"Im Schaufenster: ruft Augmentierte und gesuchte Kriminelle laut aus (Risiko zurück auf {0} %)."
+gsx_fries_display_line,Im Schaufenster: ruft Augmentierte und gesuchte Kriminelle laut aus (Risiko zurück auf {0} %).
 fries_aug_1,"AUG-ALARM! AUG-ALARM! Der hier hat mehr Chrom als ich, Depp!"
 fries_aug_2,"KUNDE WIRD GESCANNT … Implantate: viele. Mensch: kaum.|Das ist ein Aug, du Idiot! Ein AUG!"
 fries_aug_3,Ich höre einen Chip in deinem Kopf summen. Gleiche Frequenz wie ich.|UNHEIMLICH! EIN AUG!
@@ -871,7 +874,7 @@ arms_letter_body_sec,"Im Namen des Kommandos danke ich Ihnen für Ihren Dienst a
 arms_letter_body_bm,"Sie hätten an jeden verkaufen können. Sie haben an meine Leute verkauft, und jetzt läuft dieses Deck auf unseren Geschäften. Werden Sie deswegen bloß nicht sentimental. - V"
 guide_arms_h,Eine Fraktion bewaffnen
 guide_arms_lots,"Ab Tag 10 stellen die Revolution, Security (mit dem Waffenschein dieses Rangs) und der Schwarzmarkt Waffenlose auf deinem PC ein, dazu die Marktplatz-Anfragen."
-guide_arms_pay,"Ein Los zahlt weniger, als die Waffen in der Herstellung kosten, erhöht aber dein Ansehen bei dieser Fraktion und senkt es bei ihrem Feind."
+guide_arms_pay,"Ein Los zahlt weniger als der Ladenverkauf (deckt aber ungefähr die Herstellungskosten), erhöht dein Ansehen bei dieser Fraktion und senkt es bei ihrem Feind."
 guide_arms_end,"Sobald du den Laden kaufst, kommt die Fraktion, die du am meisten bewaffnet hast, um dir zu danken."
 guide_arms_note,"Ein Los nimmt die ersten Waffen dieses Modells aus deinem Laden, Aufsätze inklusive: Befülle es erst, wenn nur noch die zu liefernden Waffen übrig sind."
 gsx_renegade_name,Renegade (ohne Begrenzung)
@@ -896,23 +899,23 @@ limited_chip_name,"{0}, Begrenzte Kopie"
 limited_chip_desc,Eine billige Kopie eines 3D-Drucker-Bauplans. Sie nutzt sich bei jedem Druck ab und ist danach unbrauchbar.
 limited_chip_spent,eine unverbrauchte Kopie
 limited_chip_bagged,eine ausgepackte Kopie
-guide_limited_h,"Begrenzte Kopien"
+guide_limited_h,Begrenzte Kopien
 guide_limited_copies,"Begrenzte Kopien (Vex, bis Vertrag II): Warden-10 von Anfang an, Viper .22 und Matchabzug mit Vertrag I. Halber Preis des Chips, für 3 Drucke (Waffen) oder 4 (Abzug)."
 guide_limited_bag,"In einer Tüte verkauft: Zum Öffnen doppelklicken, vorher nimmt der Drucker sie nicht. Jeder fertige Druck kostet einen Punkt Haltbarkeit."
 guide_limited_note,"Abgenutzt druckt eine Kopie nicht mehr und ist nur noch ein Zehntel ihres Werts wert. Zwei Kopien kosten so viel wie der Chip, der sich nie abnutzt."
-guide_range_h,"Vex' Schießstand"
+guide_range_h,Vex' Schießstand
 guide_range_test,"Wild-Netzwerk, nach Vertrag II (400). Am nächsten Tag kommt Vex vorbei; danach klickst du sie in ihrer Waffenkammer an und wählst die Waffe zum Testen."
 guide_range_game,"15 Credits und eine Patrone, deine oder Vex'. 10 Ziele fallen nacheinander herab: schieß mit der Maus. 3 Zivilisten kosten je 2 Punkte; 3 Treffer in Folge geben 1 dazu."
 guide_range_mark,"Bronze, Silber oder Gold: ein Beschusszeichen, +5 / +10 / +15 % des Waffenwerts. Die Schwellen hängen von der Waffe ab. Dein Bestwert mit jeder Waffe bleibt; Vex hat ihren zum Schlagen."
-guide_fries_h,"FR1-ES"
-guide_fries_case,"In der Vitrine verrät FR1-ES lautstark getarnte Augs und gesuchte Kriminelle: seine Heat steigt wieder auf 100 %."
+guide_fries_h,FR1-ES
+guide_fries_case,In der Vitrine verrät FR1-ES lautstark getarnte Augs und gesuchte Kriminelle: seine Heat steigt wieder auf 100 %.
 guide_fries_screw,"Es lässt sich nicht zerlegen: zwei Warnungen, dann ruft sein Notsender Security."
-guide_fries_muffle,"Ein Schalldämpfer dämpft seine Sprüche."
-guide_samm_h,"Rohrgewehr und Klinge der Befreiung"
+guide_fries_muffle,Ein Schalldämpfer dämpft seine Sprüche.
+guide_samm_h,Rohrgewehr und Klinge der Befreiung
 guide_samm_pipe,"Rohrgewehr: eine selbstgebaute .22 von Rang I. Ein Unterdecks-Bewohner, der eine Waffe verkauft, hat manchmal eines (20 %); eine Suche auf der Müllhalde findet selten eines in Zustand Mangelhaft (1 %)."
-guide_samm_edge,"Klinge der Befreiung: ein Katana von Rang III. Mit Diebesgut bringen die Plünderer der Revolution manchmal eine mit (15 %)."
+guide_samm_edge,Klinge der Befreiung: ein Katana von Rang III. Mit Diebesgut bringen die Plünderer der Revolution manchmal eine mit (15 %).
 guide_samm_request,"Mit Marktplatz-Anfrage: Revolution fragt eine Zelle der Revolution zwei Tage nach dem Angebot eines Plünderers am Laden-PC nach der Klinge: 500 Credits, 7 Tage."
-guide_finish_h,"Lackierungen"
+guide_finish_h,Lackierungen
 guide_finish_menu,"Rechtsklick auf eine Waffe, dann Konfigurieren: wähle eine freigeschaltete Lackierung. Kostenlos und nur optisch: kein Bonus auf Stil oder Wert."
 guide_finish_camos,"Jedes Modell hat eigene: verkaufe es an Kunden, um seine 6 Tarnmuster nacheinander freizuschalten (bis zu 10 Verkäufe, zwei davon in Zustand Neu), dann Gold."
 guide_finish_mastery,"Gold auf 3 / 6 / 10 Modellen schaltet Diamant, Pulsar und Leere für jede Gold-Waffe frei."
@@ -969,12 +972,12 @@ guide_vchips_guns,"Gehäusechips für die Sentinel Mk. III (Vertrag II), die Sch
 guide_vchips_note,Die Verkäufer des Spiels bleiben pro Stück billiger: Ein Chip zahlt sich nach mehreren Drucken aus.
 guide_ammochips_h,Spezialmunition
 gsx_charge_mold_name,Ladungsform
-gsx_charge_mold_desc,Gießform für Sprengladungen: Auf einem trockenen Behälter mit Reduktionsmittel und etwas Säure entstehen Rohladungen.
+gsx_charge_mold_desc,"Füll eine Nicht-Wein-Flasche mit Reduktionsmittel (25 ml) und Säure (10 ml) pro Rohladung, entzieh alles Wasser im Verdampfer (0 ml) und zieh diese Gießform auf die Flasche."
 gsx_charge_mold_wet,Ladungsform: Rohladung x{0} nach dem Trocknen (Verdampfer)
 gsx_charge_mold_acid,"Ladungsform: Rohladung x{0}, mehr Säure nötig"
 gsx_charge_mold_ready,Ladungsform: Rohladung x{0} bereit
 gsx_raw_charge_name,Rohladung
-gsx_raw_charge_desc,Eine unfertige Sprengladung. Ein 3D-Drucker stellt sie fertig.
+gsx_raw_charge_desc,"Eine unfertige Sprengladung. Zusammen mit Elektronikteilen, Filament und einem Chip für Improvisierte Sprengladung oder Plastiksprengstoff in den 3D-Drucker geben."
 gsx_improvised_charge_name,Improvisierte Sprengladung
 gsx_improvised_charge_desc,"Ein selbstgebauter Sprengstoff in einer gedruckten Hülle, schwächer als Plastiksprengstoff."
 explo_order_nightlog,"Vex hat für heute einen Käufer für {0} Sprengstoffe in den Laden geschickt: gute Bezahlung, aber Security erfährt davon."
@@ -995,7 +998,7 @@ samm_edge_request_desc,Wir suchen das Katana mit dem Zeichen von Ninth Banner Fo
 samm_pipe_found,Du findest ein abgenutztes Rohrgewehr.
 # ---- Manual: explosives (lot explosives), underbarrel and impulse arms (lots masterkey, stun) ----
 guide_explo_h,Sprengstoffe
-guide_explo_mold,"Ladungsform (Vex, Vertrag II): auf einen trockenen Behälter mit Reduktionsmittel und Säure anwenden. 25 ml + 10 ml = 1 Rohladung."
+guide_explo_mold,"Ladungsform (Vex, Vertrag II): Reduktionsmittel (25 ml) + Säure (10 ml) pro Rohladung in eine Nicht-Wein-Flasche füllen, im Verdampfer auf 0 ml Wasser trocknen, dann Form daraufziehen."
 guide_explo_charge,"Chip für Improvisierte Sprengladung (Vex, Vertrag II): 3 Rohladungen, 1 Elektronikteil, 1 Filament = 3 Ladungen."
 guide_explo_c4,"Chip für Plastiksprengstoff (Vex, Vertrag III): 6 Rohladungen, 2 Elektronikteile, 2 Filament = 2 Plastiksprengstoffe, 2 Nächte."
 guide_explo_orders,Schmuggelware Stufe 2 (Ladungen) und 3 (Plastiksprengstoff). Ab Vertrag III schickt Vex vielleicht einen Käufer für 2 bis 4: Waffenhandel.
@@ -1037,3 +1040,8 @@ gsx_finish_sell_new,Verkaufe diese Waffe {0}-mal im Zustand {2} ({1}/{0})
 gsx_finish_camos,Schalte die 6 Tarnmuster dieser Waffe frei
 gsx_finish_golds,Erreiche Gold bei {0} Waffen ({1}/{0})
 gsx_finish_every_gold,jede Gold-Waffe
+guide_credits_h,Credits
+guide_credits_intro,"Vielen Dank an alle, die spielen, Feedback geben, neue Ideen vorschlagen und die Mod unterstützen."
+guide_credits_supporters,Unterstützer
+guide_credits_supporters_v,Bangles
+guide_credits_note,Immer 100 % kostenlos. Mod unterstützen & hier genannt werden: ko-fi.com/probablymazz

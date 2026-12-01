@@ -11,161 +11,161 @@ gsx_service_10_desc,"Una pistola ametralladora del calibre 10, de polímero y ac
 gsx_service_10_flavor,"Un diseño más viejo que la estación, puesto al día por armeros de los niveles inferiores."
 gsx_compact_smg_name,Hornet
 gsx_compact_smg_desc,"Un arma de defensa personal del calibre .22 SR, impresa en 3D en plástico, con cargador superior y culata plegable."
-gsx_compact_smg_flavor,"Sale de la impresora de una sola pieza. Un poco de lija y está lista para vender."
+gsx_compact_smg_flavor,Sale de la impresora de una sola pieza. Un poco de lija y está lista para vender.
 gsx_hand_cannon_name,Pile Driver
 gsx_hand_cannon_desc,"Un revólver de cañón largo del calibre 45, con empuñadura de madera. Potencia enorme, retroceso brutal."
-gsx_hand_cannon_flavor,"Seis disparos. La mayoría de los clientes lo compra por el ruido."
+gsx_hand_cannon_flavor,Seis disparos. La mayoría de los clientes lo compra por el ruido.
 gsx_carbine_name,Longsight
-gsx_carbine_desc,"Una carabina bullpup del calibre 10, con un riel para una mira y el cargador detrás de la empuñadura."
-gsx_carbine_flavor,"Un cañón largo en un arma compacta. El arma más precisa que Vex ha colgado jamás en su tablón."
+gsx_carbine_desc,Una carabina bullpup del calibre 10 con un riel superior para mira y el brocal del cargador detrás de la empuñadura.
+gsx_carbine_flavor,Un cañón largo en un arma compacta. El arma más precisa que Vex ha colgado jamás en su tablón.
 gsx_gilded_pistol_name,Aurora
 gsx_gilded_pistol_desc,"Un revólver chapado en oro del calibre 10, con empuñadura de madera."
 gsx_gilded_pistol_flavor,"Una pieza de coleccionista que ningún chip puede imprimir. Solo aparece en cajas selladas, y nadie sabe quién las llena."
 gsx_malorian_name,Malorian Arms 3516
 gsx_malorian_desc,"Una pistola de potencia hecha a medida del calibre 10: corredera cromada, armazón negro y empuñadura roja calada. El módulo integrado bajo el cañón ocupa el anclaje inferior."
-gsx_malorian_flavor,"Única en su especie. Perteneció a un rockerboy que odiaba a las corporaciones; dicen que pega aún más fuerte de lo que cantaba."
+gsx_malorian_flavor,Única en su especie. Perteneció a un rockerboy que odiaba a las corporaciones; dicen que pega aún más fuerte de lo que cantaba.
 gsx_crucible_name,Crucible
 gsx_crucible_desc,"Una espada de energía de hoja roja, sujeta en una empuñadura de dos puntas."
-gsx_crucible_flavor,"Única en su especie. Su último dueño nunca dijo una palabra: desgarraba y destrozaba hasta acabar."
+gsx_crucible_flavor,Única en su especie. Su último dueño nunca dijo una palabra: desgarraba y destrozaba hasta acabar.
 # ---- Attachments ----
 gsx_holo_sight_name,Mira holográfica
-gsx_holo_sight_desc,"Una mira holográfica que proyecta un retículo turquesa para fijar el objetivo rápidamente."
+gsx_holo_sight_desc,Una mira holográfica que proyecta un retículo turquesa para fijar el objetivo rápidamente.
 gsx_scope_2x_name,Mira 2x
 gsx_scope_2x_desc,"Una mira de 2 aumentos para el riel. Muy precisa, pero voluminosa."
 gsx_muzzle_brake_name,Freno de boca
-gsx_muzzle_brake_desc,"Un dispositivo de boca que libera los gases de escape para reducir el retroceso."
+gsx_muzzle_brake_desc,Un dispositivo de boca que libera los gases de escape para reducir el retroceso.
 gsx_heavy_suppressor_name,Silenciador pesado
-gsx_heavy_suppressor_desc,"Un silenciador multicalibre largo y pesado que reduce el ruido del disparo y estabiliza la boca del cañón."
+gsx_heavy_suppressor_desc,Un silenciador multicalibre largo y pesado que reduce el ruido del disparo y estabiliza la boca del cañón.
 gsx_angled_grip_name,Agarre angulado
 gsx_angled_grip_desc,"Un agarre delantero angulado para armas largas, pensado para mejorar el manejo."
 gsx_tactical_light_name,Linterna táctica
-gsx_tactical_light_desc,"Una linterna bajo el cañón que ilumina el objetivo y mejora la puntería en la oscuridad."
+gsx_tactical_light_desc,Una linterna bajo el cañón que ilumina el objetivo y mejora la puntería en la oscuridad.
 gsx_mag_10_ext_name,Cargador extendido del calibre 10
-gsx_mag_10_ext_desc,"Un cargador extendido de polímero del calibre 10 para armas del calibre 10 con cargador extraíble."
+gsx_mag_10_ext_desc,Un cargador extendido de polímero del calibre 10 para armas del calibre 10 con cargador extraíble.
 gsx_folding_stock_name,Culata plegable
 gsx_folding_stock_desc,"Una culata plegable de acero para la Pacificadora y la escopeta Rampart, pensada para mejorar el control del retroceso."
 gsx_polished_slide_name,Corredera pulida
-gsx_polished_slide_desc,"Un acabado de espejo para la corredera. Puramente estético. Solo pistolas y la Hornet. No se puede combinar con la Incrustación de oro."
+gsx_polished_slide_desc,Un acabado de espejo para la corredera. Puramente estético. Solo pistolas y la Hornet. No se puede combinar con la Incrustación de oro.
 gsx_match_trigger_name,Gatillo de competición
-gsx_match_trigger_desc,"Un gatillo ajustado al gramo que reduce la fuerza de pulsación y mejora la puntería."
+gsx_match_trigger_desc,Un gatillo ajustado al gramo que reduce la fuerza de pulsación y mejora la puntería.
 gsx_gold_inlay_name,Incrustación de oro
-gsx_gold_inlay_desc,"Hilos de oro incrustados en el metal. Espectacular. No se puede combinar con la Corredera pulida."
+gsx_gold_inlay_desc,Hilos de oro incrustados en el metal. Espectacular. No se puede combinar con la Corredera pulida.
 gsx_reinforced_frame_name,Armazón reforzado
-gsx_reinforced_frame_desc,"Refuerzos de acero para el armazón que mejoran la resistencia a los fallos bajo esfuerzo."
+gsx_reinforced_frame_desc,Refuerzos de acero para el armazón que mejoran la resistencia a los fallos bajo esfuerzo.
 gsx_overpressure_kit_name,Kit de sobrepresión
 gsx_overpressure_kit_desc,"Muelles y cámara rehechos para cargas más calientes. Más potencia de parada, a costa del desgaste."
 gsx_bayonet_name,Bayoneta
-gsx_bayonet_desc,"Una hoja de acero para armas largas. Añade estilo y carga el cañón. También se vende como arma cuerpo a cuerpo."
-gsx_masterkey_name,"Escopeta bajo el cañón (calibre 12)"
+gsx_bayonet_desc,Una hoja de acero para armas largas. Añade estilo y carga el cañón. También se vende como arma cuerpo a cuerpo.
+gsx_masterkey_name,Escopeta bajo el cañón (calibre 12)
 gsx_masterkey_desc,"Una escopeta de corredera recortada del calibre 12 que se monta bajo el cañón de las armas largas. Añade potencia y estilo, pero hace el arma más difícil de manejar."
-gsx_stun_prod_name,"Picana eléctrica improvisada"
+gsx_stun_prod_name,Picana eléctrica improvisada
 gsx_stun_prod_desc,"Una picana para ganado rehecha con chatarra y una batería. Electrocuta al contacto, sin matar mientras aguante su limitador de voltaje."
-gsx_shock_baton_name,"Porra de impulsos"
+gsx_shock_baton_name,Porra de impulsos
 gsx_shock_baton_desc,"Una porra telescópica con punta cargada, con modo aturdidor y modo porra."
-gsx_pulse_pistol_name,"Pistola de impulsos"
-gsx_pulse_pistol_desc,"Una pistola compacta que dispara dardos cargados a distancia. No letal mientras aguante su limitador de voltaje."
-gsx_impulse_battery_name,"Célula de porra de larga duración"
+gsx_pulse_pistol_name,Pistola de impulsos
+gsx_pulse_pistol_desc,Una pistola compacta que dispara dardos cargados a distancia. No letal mientras aguante su limitador de voltaje.
+gsx_impulse_battery_name,Célula de porra de larga duración
 gsx_impulse_battery_desc,"Una célula de gran capacidad para la Porra de impulsos, que mantiene la carga más tiempo. Se usa sobre la porra."
-gsx_impulse_battery_fitted,"Célula de larga duración instalada"
-gsx_voltage_delimiter_name,"Anulador de voltaje"
-gsx_voltage_delimiter_desc,"Anula el limitador de voltaje de un arma de impulsos. Se usa sobre la Pistola de impulsos o la Picana eléctrica improvisada: el arma pasa a ser letal y queda como contrabando para siempre."
-gsx_voltage_delimiter_fitted,"Limitador de voltaje anulado: letal"
-gsx_taser_module_name,"Táser bajo el cañón"
+gsx_impulse_battery_fitted,Célula de larga duración instalada
+gsx_voltage_delimiter_name,Anulador de voltaje
+gsx_voltage_delimiter_desc,Anula el limitador de voltaje de un arma de impulsos. Se usa sobre la Pistola de impulsos o la Picana eléctrica improvisada: el arma pasa a ser letal y queda como contrabando para siempre.
+gsx_voltage_delimiter_fitted,Limitador de voltaje anulado: letal
+gsx_taser_module_name,Táser bajo el cañón
 gsx_taser_module_desc,"Un táser de dardos para colocar bajo el cañón de las armas largas. Añade estilo, pero su caja de batería hace el arma pesada de manejar."
 # ---- Ammo ----
-gsx_ammo_22_reload_name,"Munición .22 recargada"
+gsx_ammo_22_reload_name,Munición .22 recargada
 gsx_ammo_22_reload_flavor,"Un puñado de cartuchos .22 SR recargados a mano con casquillos recuperados. Más baratos, y casi igual de buenos."
-gsx_ammo_10_reload_name,"Munición del calibre 10 recargada"
-gsx_ammo_10_reload_flavor,"Un puñado de cartuchos del calibre 10 recargados en la trastienda de Vex. Cada uno tiene su manía."
-gsx_ammo_10_steel_name,"Munición del calibre 10 con núcleo de acero"
+gsx_ammo_10_reload_name,Munición del calibre 10 recargada
+gsx_ammo_10_reload_flavor,Un puñado de cartuchos del calibre 10 recargados en la trastienda de Vex. Cada uno tiene su manía.
+gsx_ammo_10_steel_name,Munición del calibre 10 con núcleo de acero
 gsx_ammo_10_steel_flavor,"Un puñado de cartuchos del calibre 10 con punta de acero templado. Perforantes, y muy ilegales."
 # ---- Crates ----
 gsx_crate_ammo_name,Caja de munición
-gsx_crate_ammo_desc,"Una caja sellada sin etiqueta. Contiene de 4 a 6 cartuchos .22 o del calibre 10."
-gsx_crate_ammo_flavor,"Suena cuando la sacudes."
+gsx_crate_ammo_desc,Una caja sellada sin etiqueta. Contiene de 4 a 6 cartuchos .22 o del calibre 10.
+gsx_crate_ammo_flavor,Suena cuando la sacudes.
 gsx_crate_parts_name,Caja de piezas
 gsx_crate_parts_desc,"Dos accesorios de arma acordes con tu rango de contrato actual con Vex. Si hay una pieza rara disponible en ese rango, hay un 15 % de probabilidad de que venga como tercera pieza."
-gsx_crate_parts_flavor,"Repuestos que «se cayeron de un camión»."
+gsx_crate_parts_flavor,Repuestos que «se cayeron de un camión».
 gsx_crate_weapon_name,Caja de arma sellada
-gsx_crate_weapon_desc,"Una caja de arma sellada. Contiene un arma al azar en un estado al azar (3 % flamante). 2 % de probabilidad de una Aurora chapada en oro y 25 % de un cartucho."
+gsx_crate_weapon_desc,Una caja de arma sellada. Contiene un arma al azar en un estado al azar (3 % flamante). 2 % de probabilidad de una Aurora chapada en oro y 25 % de un cartucho.
 gsx_crate_weapon_flavor,"Vex nunca las abre ella misma. «Mala suerte», dice."
 gsx_crate_collector_name,Caja de coleccionista
-gsx_crate_collector_desc,"Una caja de coleccionista. Contiene un arma de gama alta nueva y dos accesorios disponibles en tu rango de contrato actual con Vex."
-gsx_crate_collector_flavor,"Terciopelo negro y cierres dorados. Incluye un certificado que nadie lee."
-crate_no_room,"No tienes espacio suficiente para el contenido de esta caja. Despeja el mostrador o el inventario y ábrela de nuevo."
+gsx_crate_collector_desc,Una caja de coleccionista. Contiene un arma de gama alta nueva y dos accesorios disponibles en tu rango de contrato actual con Vex.
+gsx_crate_collector_flavor,Terciopelo negro y cierres dorados. Incluye un certificado que nadie lee.
+crate_no_room,No tienes espacio suficiente para el contenido de esta caja. Despeja el mostrador o el inventario y ábrela de nuevo.
 crate_collector_odds,"Armas raras: Malorian {0} % (+1 % por cada caja sin ella), Aurora {1} %, ??? {2} %"
-crate_wheel_tier0,"GAMA ALTA"
-crate_wheel_tier1,"¡RARA!"
-crate_wheel_tier2,"¡LEGENDARIA!"
-crate_wheel_next,"Malorian: {0} % en la próxima caja"
+crate_wheel_tier0,GAMA ALTA
+crate_wheel_tier1,¡RARA!
+crate_wheel_tier2,¡LEGENDARIA!
+crate_wheel_next,Malorian: {0} % en la próxima caja
 gsx_ammo_case_name,Estuche de munición
-gsx_ammo_case_desc,"Un estuche de acero con capacidad para {0} cartuchos. Se vende con su contenido a los compradores de munición que los quieran todos."
-gsx_ammo_case_flavor,"Se acabó contar cartuchos en el mostrador."
-gsx_ammo_case_large_name,"Estuche de munición grande"
-gsx_ammo_case_large_desc,"Una caja de acero con capacidad para {0} cartuchos. Se vende con su contenido a los compradores de munición que los quieran todos."
-gsx_ammo_case_large_flavor,"Cabe una noche entera de prensas."
+gsx_ammo_case_desc,Un estuche de acero con capacidad para {0} cartuchos. Se vende con su contenido a los compradores de munición que los quieran todos.
+gsx_ammo_case_flavor,Se acabó contar cartuchos en el mostrador.
+gsx_ammo_case_large_name,Estuche de munición grande
+gsx_ammo_case_large_desc,Una caja de acero con capacidad para {0} cartuchos. Se vende con su contenido a los compradores de munición que los quieran todos.
+gsx_ammo_case_large_flavor,Cabe una noche entera de prensas.
 # ---- Vex's Armory ----
 shop_title,Armería de Vex
 shop_vex_name,Vex
-shop_vex_status_contract_missing,"¿Quieres más? Mi contrato {0} está en la red."
+shop_vex_status_contract_missing,¿Quieres más? Mi contrato {0} está en la red.
 shop_vex_status_max,"Contrato III, y vas cubierto. Toda la trastienda es tuya."
 shop_vex_status_cover_missing,"El contrato {0} está firmado, pero no vas cubierto: <u>permiso {0}, o {1} de reputación en el mercado negro</u> (tienes {2})."
 shop_vex_status_shady,"Deja mi gato en tu expositor y vendrán mis compradores. <u>Sin permiso, Seguridad cuenta cada arma.</u>"
 shop_vex_status_papers,"Con permiso o sin él, deja mi gato en tu expositor y vendrán mis compradores. <u>No tienen papeles: Seguridad cuenta cada arma que les vendas.</u>"
 shop_vex_book,"Tu libreta: {0} puntos, hasta un {1} % de descuento en armas y chips. {2} puntos más para otro 5 %."
-shop_vex_book_max,"Tu libreta: {0} puntos. Es mi mejor descuento: hasta un {1} % en armas y chips."
-shop_vex_book_none,"Tu libreta: {0} puntos. {1} puntos más para un 5 % de descuento en armas y chips."
-shop_line_book,"Libro de pedidos"
+shop_vex_book_max,Tu libreta: {0} puntos. Es mi mejor descuento: hasta un {1} % en armas y chips.
+shop_vex_book_none,Tu libreta: {0} puntos. {1} puntos más para un 5 % de descuento en armas y chips.
+shop_line_book,Libro de pedidos
 shop_sheet_note,"Vex vende caro: suministra lo que nadie más vende, no mercancía para revender."
 shop_bag_on_counter,"No queda sitio en la tienda: {0} se ha dejado en el mostrador delantero, que se vacía cada noche."
-shop_vex_event_special,"Hoy me ha llegado una Aurora. No va a durar."
+shop_vex_event_special,Hoy me ha llegado una Aurora. No va a durar.
 shop_vex_event_discount,"Esta noche, todo con un {0} % de descuento. Aprovéchalo."
 event_vex_raid_title,Redada
-event_vex_raid_desc,"Seguridad ha registrado la armería de Vex. Esta noche permanece cerrada."
+event_vex_raid_desc,Seguridad ha registrado la armería de Vex. Esta noche permanece cerrada.
 event_vex_special_desc,Vex ha conseguido una pieza de coleccionista: una Aurora.
-vex_intro_1,"Buenas noches. Soy Vex."
-vex_intro_2,"Dicen que eres tú quien revende material en este nivel."
-vex_intro_3,"Tengo una armería dos niveles más abajo."
+vex_intro_1,Buenas noches. Soy Vex.
+vex_intro_2,Dicen que eres tú quien revende material en este nivel.
+vex_intro_3,Tengo una armería dos niveles más abajo.
 vex_intro_4,"<u>Solo abre de noche, cuando cierras tú.</u>"
-vex_intro_5,"La reconocerás por el neón."
-vex_intro_6,"Lo que tengo está colgado en el tablón. No regateo."
-vex_intro_7,"Solo vendo a gente que va cubierta..."
+vex_intro_5,La reconocerás por el neón.
+vex_intro_6,Lo que tengo está colgado en el tablón. No regateo.
+vex_intro_7,Solo vendo a gente que va cubierta...
 vex_intro_8,"<u>Un permiso de armas, o buena reputación en el mercado negro.</u>"
-vex_intro_9,"<u>Mis contratos están en la red. Cada uno abre más de la trastienda.</u>"
+vex_intro_9,<u>Mis contratos están en la red. Cada uno abre más de la trastienda.</u>
 vex_intro_10,"Cada encargo de arma que entregues lo apunto en mi libreta. Cuanto más trabajes, menos te cobro."
-vex_intro_11,"¿No tienes permiso? Te dejo uno de mis gatos de la suerte. Ponlo en tu expositor y mis compradores lo entenderán."
-vex_intro_12,"<u>Pero Seguridad cuenta cada arma entregada sin permiso.</u>"
-vex_intro_13,"También vendo chips de impresora 3D. Sin polis de por medio. Hasta esta noche."
+vex_intro_11,¿No tienes permiso? Te dejo uno de mis gatos de la suerte. Ponlo en tu expositor y mis compradores lo entenderán.
+vex_intro_12,<u>Pero Seguridad cuenta cada arma entregada sin permiso.</u>
+vex_intro_13,También vendo chips de impresora 3D. Sin polis de por medio. Hasta esta noche.
 vex_intro_14,"Ah, y toma mi tarjeta."
 vex_intro_15,<u>8390</u>. Llámame si necesitas algo.
 # ---- Vex's phone ----
 shop_vex_card,"Toma, mi tarjeta. Marca el <u>{0}</u> si me necesitas."
-shop_board_page,"Página {0}/{1}"
+shop_board_page,Página {0}/{1}
 shop_vex_board_pages,"Mi tablón tiene páginas: primero armas y accesorios, luego materiales y después el taller. Desplázalo para pasar de página."
 gsx_vex_card_name,Tarjeta de visita (Vex)
-gsx_vex_card_flavor,"Solo de noche. Sin preguntas."
+gsx_vex_card_flavor,Solo de noche. Sin preguntas.
 vex_phone_hello,Vex. Habla.
 vex_phone_what,¿Qué necesitas?
 vex_phone_choice_buyer,"[Pedir un comprador de armas ({0} créditos de comisión, al día siguiente)]"
-vex_phone_choice_buyer_locked,"[Pedir un comprador de armas (requiere el contrato de Vex y cobertura)]"
+vex_phone_choice_buyer_locked,[Pedir un comprador de armas (requiere el contrato de Vex y cobertura)]
 vex_phone_choice_courier,"[Pedir materiales (entrega al día siguiente, precios +20 %)]"
-vex_phone_buyer_ok,"Vale. Mañana se pasará un comprador."
-vex_phone_courier_ok,"Hecho. Mañana te lo deja mi mensajero."
-vex_phone_bye,"Hasta luego."
-vex_phone_raid,"Ahora no. Seguridad tiene la armería vigilada."
+vex_phone_buyer_ok,Vale. Mañana se pasará un comprador.
+vex_phone_courier_ok,Hecho. Mañana te lo deja mi mensajero.
+vex_phone_bye,Hasta luego.
+vex_phone_raid,Ahora no. Seguridad tiene la armería vigilada.
 vex_courier_name,Mensajero de Vex
-vex_courier_hello,"Me manda Vex. Te he dejado el pedido en el mostrador."
+vex_courier_hello,Me manda Vex. Te he dejado el pedido en el mostrador.
 vex_courier_done,Vex te manda saludos.
 # ---- Vex contracts (Wild network, Gunsmith card) ----
 contract_1_title,Contrato de Vex I
 contract_1_desc,"Vex te añadirá a su lista de armeros: la Viper .22, su chip y sus accesorios de precisión. Su género se muestra si tienes el Permiso de armas I o 20 de reputación en el mercado negro. Con 20 de reputación, te presta un gato de la suerte."
-contract_1_bought,"Ya has firmado este contrato con Vex."
+contract_1_bought,Ya has firmado este contrato con Vex.
 contract_2_title,Contrato de Vex II
 contract_2_desc,"Vex te abrirá su taller: la Sentinel 10, la Blunderpipe y sus chips, munición con núcleo de acero, la caja de arma y los módulos de impresora de metal y CNC. Este género se muestra si tienes el Permiso de armas II o 40 de reputación en el mercado negro. Con 40 de reputación, te presta un gato de la suerte."
-contract_2_bought,"Ya has firmado este contrato con Vex."
+contract_2_bought,Ya has firmado este contrato con Vex.
 contract_3_title,Contrato de Vex III
 contract_3_desc,"Vex te dará libre acceso a su trastienda: la Hornet, la Pile Driver, la Longsight y sus chips, sus mejores accesorios y la caja de coleccionista. Este género se muestra si tienes el Permiso de armas III o 60 de reputación en el mercado negro. Con 60 de reputación, te presta un gato de la suerte."
-contract_3_bought,"Ya has firmado este contrato con Vex."
+contract_3_bought,Ya has firmado este contrato con Vex.
 # ---- Start ----
 scenario_title,Armero clandestino
 scenario_tag,Inicio avanzado
@@ -177,302 +177,304 @@ scenario_with_4,"Sin permiso de armas: letrero de armero, depósito de contraban
 scenario_with_5,"Contrato de Vex I firmado, mercado negro +20, Seguridad -15. 450 créditos menos, alquiler +50"
 # ---- Perks ----
 perk_black_market_contacts_name,Contactos en el mercado negro
-perk_black_market_contacts_desc,"Las armas y los chips de Vex son hasta un 20 % más baratos (descuento total limitado al 25 %)."
+perk_black_market_contacts_desc,Las armas y los chips de Vex son hasta un 20 % más baratos (descuento total limitado al 25 %).
 perk_ammo_hoarder_name,Acaparador de munición
-perk_ammo_hoarder_desc,"Empiezas la partida con 2 cajas de munición."
+perk_ammo_hoarder_desc,Empiezas la partida con 2 cajas de munición.
 perk_loyal_customer_name,Cliente fiel
-perk_loyal_customer_desc,"La armería nocturna de Vex aparece en tu mapa desde el principio. Empiezas con 20 puntos en la libreta de pedidos y hasta un 10 % de descuento en sus armas y chips."
+perk_loyal_customer_desc,La armería nocturna de Vex aparece en tu mapa desde el principio. Empiezas con 20 puntos en la libreta de pedidos y hasta un 10 % de descuento en sus armas y chips.
 perk_generous_supplier_name,Proveedor generoso
 perk_generous_supplier_desc,"Cada mañana, un 10 % de probabilidad de encontrar una caja de piezas gratis en el mostrador trasero."
 perk_flagged_name,Fichado
-perk_flagged_desc,"Vex se arriesga al atenderte: todo es un 25 % más caro en su armería."
+perk_flagged_desc,Vex se arriesga al atenderte: todo es un 25 % más caro en su armería.
 perk_protection_racket_name,Extorsión
-perk_protection_racket_desc,"Una banda local pasa cada semana a cobrar 80 créditos de protección."
+perk_protection_racket_desc,Una banda local pasa cada semana a cobrar 80 créditos de protección.
 # ---- 3D printing ----
-frame_name,"Armazón impreso: {0}"
-chip_frame_name,"Chip de impresora 3D: armazón {0}"
-chip_frame_desc,"El plano de impresión 3D del armazón de la {0}. Requiere los módulos de impresora de metal y CNC. Consume: {1}. Coloca una pieza de arma en el armazón para terminar el arma."
+frame_name,Armazón impreso: {0}
+chip_frame_name,Chip de impresora 3D: armazón {0}
+chip_gun_name,Chip de impresora 3D: {0}
+chip_frame_desc,El plano de impresión 3D del armazón de la {0}. Requiere los módulos de impresora de metal y CNC. Consume: {1}. Coloca una pieza de arma en el armazón para terminar el arma.
 # ---- Workshop: tinkerer, mod orders, presses ----
-tinkerer_name,"Manitas de armas"
+tinkerer_name,Manitas de armas
 tinkerer_greeting_1,"Me han dicho que tienes accesorios de armas por ahí. ¿Miras, cargadores, cosas así?"
-tinkerer_greeting_2,"Arreglo armas para la gente de este nivel. Siempre me falta algún accesorio."
+tinkerer_greeting_2,Arreglo armas para la gente de este nivel. Siempre me falta algún accesorio.
 tinkerer_greeting_3,"Armas no, solo accesorios. Enséñame lo que tengas suelto."
-tinkerer_budget,"Tengo {0} créditos para accesorios de armas."
-tinkerer_right_item,"Eso me sirve."
+tinkerer_budget,Tengo {0} créditos para accesorios de armas.
+tinkerer_right_item,Eso me sirve.
 tinkerer_wrong_item,"No, solo acepto accesorios de armas."
-tinkerer_premium,"Prima del manitas"
+tinkerer_premium,Prima del manitas
 order_pocket,"Necesito algo que me quepa en el bolsillo. Pequeño, que no se note, y que dispare de verdad."
-order_compact,"Quiero un calibre 10 compacto. Que quepa bajo la chaqueta y que cumpla."
-order_marksman,"Busco un arma larga y precisa. Disparo desde lejos y no fallo."
-gsx_press_22_name,"Chip de impresora 3D: prensa de recarga .22"
-gsx_press_22_desc,"Permite a la impresora recargar casquillos .22: 1 ferralla da 3 cartuchos .22 recargados. No requiere módulo."
-gsx_press_10_name,"Chip de impresora 3D: prensa de recarga del calibre 10"
-gsx_press_10_desc,"Permite a la impresora recargar casquillos del calibre 10: 2 ferralla dan 4 cartuchos del calibre 10 recargados. Requiere el módulo de impresión de metales."
+order_compact,Quiero un calibre 10 compacto. Que quepa bajo la chaqueta y que cumpla.
+order_marksman,Busco un arma larga y precisa. Disparo desde lejos y no fallo.
+gsx_press_22_name,Chip de impresora 3D: prensa de recarga .22
+gsx_press_22_desc,Permite a la impresora recargar casquillos .22: 1 ferralla da 3 cartuchos .22 recargados. No requiere módulo.
+gsx_press_10_name,Chip de impresora 3D: prensa de recarga del calibre 10
+gsx_press_10_desc,Permite a la impresora recargar casquillos del calibre 10: 2 ferralla dan 4 cartuchos del calibre 10 recargados. Requiere el módulo de impresión de metales.
 # ---- Production: attachment chips, printer modules ----
-attachment_chip_name,"Chip de impresora 3D ({0})"
-module_effect_cnc_series,"Armazones de arma impresos +{0}"
-module_effect_nozzle,"Armas impresas en plástico: estadísticas +{0} %"
-gsx_module_cnc_series_name,"Módulo CNC en serie"
+attachment_chip_name,Chip de impresora 3D ({0})
+attachment_chip_count_name,"Chip de impresora 3D ({0}, x{1})"
+module_effect_cnc_series,Armazones de arma impresos +{0}
+module_effect_nozzle,Armas impresas en plástico: estadísticas +{0} %
+gsx_module_cnc_series_name,Módulo CNC en serie
 gsx_module_cnc_series_desc,"Un módulo de impresora que añade un armazón a cada impresión de armazón, con el mismo material. No afecta a las armas impresas enteras en plástico (Viper, Hornet, Liberator). Lento y devora energía. Se acumula. Lo que no cabe va a tu tienda."
-gsx_module_nozzle_name,"Boquilla de precisión"
+gsx_module_nozzle_name,Boquilla de precisión
 gsx_module_nozzle_desc,"Un módulo de impresora que mejora las armas impresas enteras en plástico (Warden-10, Viper, Hornet, Liberator): +20 % de estadísticas, +40 % con dos. Algo más lento."
-printer_frame_moved,"Impresora: bandeja de salida llena. Enviado a tu tienda: armazón «{1}» x{0}."
-printer_frame_waiting,"Impresora: bandeja de salida y tienda llenas. En espera en la impresora: armazón «{1}» x{0}. Sale la primera noche que haya sitio."
+printer_frame_moved,Impresora: bandeja de salida llena. Enviado a tu tienda: armazón «{1}» x{0}.
+printer_frame_waiting,Impresora: bandeja de salida y tienda llenas. En espera en la impresora: armazón «{1}» x{0}. Sale la primera noche que haya sitio.
 printer_stalled_nightlog,"Impresora: sus módulos dejan su velocidad en 0, así que no ha impreso nada. Quita un módulo."
 # ---- Gunsmith's Manual (in-game book, src/Guide.cs) ----
-guide_name,"Manual del armero"
+guide_name,Manual del armero
 guide_desc,"Un manual práctico con toda la información sobre los contratos de Vex, los permisos de armas y la impresión de armas."
-guide_title,"Manual del armero"
-guide_h1,"Vex y sus contratos"
-guide_1_intro,"Vex visita tu tienda cuando empiezas a trabajar con armas y luego abre su armería por la noche. Sus contratos se venden en la red."
+guide_title,Manual del armero
+guide_h1,Vex y sus contratos
+guide_1_intro,Vex visita tu tienda cuando empiezas a trabajar con armas y luego abre su armería por la noche. Sus contratos se venden en la red.
 guide_1_price,"Vex vende caro: suministra lo que nadie más vende, no mercancía para revender."
 guide_1_c1,"Contrato I (250): Viper, accesorios de precisión, impresora 3D, boquilla de precisión, banco de renovación."
 guide_1_c2,"Contrato II (500): Sentinel, Blunderpipe, bayoneta, munición .45, módulos de metal y CNC, caja de arma."
 guide_1_c3,"Contrato III (800): Hornet, Pile Driver, Longsight, munición del 12, módulo CNC en serie, incrustaciones doradas, caja de coleccionista."
-guide_1_note,"Un contrato solo cuenta mientras vayas cubierto para su rango."
-guide_h2,"Ir cubierto"
-guide_2_permit,"Permiso de armas"
-guide_2_permit_v,"Seguridad 20 / 50 / 80: armas legales"
-guide_2_bm,"Mercado negro"
+guide_1_note,Un contrato solo cuenta mientras vayas cubierto para su rango.
+guide_h2,Ir cubierto
+guide_2_permit,Permiso de armas
+guide_2_permit_v,Seguridad 20 / 50 / 80: armas legales
+guide_2_bm,Mercado negro
 guide_2_bm_v,"Reputación 20 / 40 / 60: contrabando, gato de Vex"
 guide_2_showcase,"Un permiso, o uno de los gatos de Vex, en el expositor atrae a compradores de armas."
 guide_2_note_buyers,"Sin permiso: los gatos de la suerte de Vex (blanco, negro, dorado: niveles I a III) atraen a sus compradores (+25 %), tanto como un permiso."
 guide_2_note_buyers_papers,"Los gatos de la suerte de Vex (blanco, negro, dorado: niveles I a III) atraen a sus compradores (+25 %): sin permiso, tanto como un permiso; con él, la mitad. No tienen papeles: cada arma que les vendas suma pruebas."
 guide_2_note_risk,"Cada arma vendida sin permiso suma pruebas; al llegar a 100, multa o arresto. La solución: los Apañadores de Wild (red), un nivel por rango."
-guide_h3,"Impresión"
-guide_3_printer,"Vex vende la impresora 3D desde el contrato I."
+guide_h3,Impresión
+guide_3_printer,Vex vende la impresora 3D desde el contrato I.
 guide_3_plastic,"La Viper y la Hornet se imprimen enteras, en plástico."
-guide_3_frame,"Armazón + pieza de arma = un arma. Los armazones requieren los módulos de metal y CNC."
+guide_3_frame,Armazón + pieza de arma = un arma. Los armazones requieren los módulos de metal y CNC.
 guide_3_ingot,"Cuanto más puros los lingotes de metal, mejor el arma: hasta +100 % de estadísticas."
-guide_3_note,"Boquilla de precisión: +20 %. CNC en serie: 2 armazones por impresión."
-guide_h4,"Rangos y libreta de pedidos"
-guide_4_r1,"Rango I"
-guide_4_r1_v,"Viper"
-guide_4_r2,"Rango II"
+guide_3_note,Boquilla de precisión: +20 %. CNC en serie: 2 armazones por impresión.
+guide_h4,Rangos y libreta de pedidos
+guide_4_r1,Rango I
+guide_4_r1_v,Viper
+guide_4_r2,Rango II
 guide_4_r2_v,"Sentinel, Blunderpipe, Five-Seven, Frito, Aurora"
-guide_4_r3,"Rango III"
+guide_4_r3,Rango III
 guide_4_r3_v,"Hornet, Pile Driver, Longsight, Bulldog, Malorian"
 guide_4_rule,"El rango de un arma es también su nivel de contrabando, su permiso y su contrato."
 guide_4_note_book,"Cada pedido entregado da puntos: su rango (1, 2 o 3), más 1 si se cumplen todos los extras. 10 puntos = 5 % de descuento en armas y chips de Vex, hasta el 20 %. Pasa el cursor sobre la lista de precios de Vex para ver tus puntos."
-guide_4_parts,"El destornillador desmonta un arma en piezas."
+guide_4_parts,El destornillador desmonta un arma en piezas.
 guide_1_pic,"Vex, la armera nocturna. Nadie le ha visto jamás la cara."
 guide_2_pic,"Un permiso, una Sentinel, una Blunderpipe: por lo que vienen los compradores."
-guide_3_pic,"Armazón impreso + pieza de arma = un arma que funciona."
+guide_3_pic,Armazón impreso + pieza de arma = un arma que funciona.
 guide_4_pic,"Rangos I, II y III: Viper, Sentinel, Longsight."
-gsx_refurb_bench_name,"Banco de renovación"
+gsx_refurb_bench_name,Banco de renovación
 gsx_refurb_bench_desc,"Sube una de tus armas un escalón de estado cada noche, sin fallo: {0} piezas de arma por escalón, {1} piezas y {2} lingote de metal para Nuevo."
 gsx_refurb_bench_desc2,"Sube una de tus armas un escalón de estado cada noche, sin fallo. Cuesta lingotes de metal (un lingote cuenta como {0} piezas de arma, {1} con pureza muy alta, {2} con pureza perfecta), o piezas de arma. Las armas más valiosas cuestan más."
-bench_label_gun,"Arma"
-bench_label_parts,"Piezas y lingotes"
-bench_nightlog,"Banco de renovación: {0} ahora está {1}."
-bench_cond_fair,"aceptable"
-bench_cond_good,"buena"
-bench_cond_excellent,"excelente"
-bench_cond_new,"nueva"
-nightlog_shady_buyer,"Vex ha enviado hoy a tu tienda a un comprador de armas de contrabando."
-shady_buyer_hello_1,"Me manda Vex. Quiero encargarte un arma."
-shady_buyer_hello_2,"Vex me ha dado tu dirección. Necesito un arma."
-shady_buyer_hello_3,"Vex dice que haces trabajos a medida."
-shady_buyer_name,"{0} (Vex)"
-shady_buyer_order_row,"Cliente de Vex"
-order_worth_row,"Pagado al valor de su arma"
-shady_buyer_papers_row,"Sin papeles: {0}"
-gsx_ll_pistol_name,"Warden-10"
+bench_label_gun,Arma
+bench_label_parts,Piezas y lingotes
+bench_nightlog,Banco de renovación: {0} ahora está {1}.
+bench_cond_fair,aceptable
+bench_cond_good,buena
+bench_cond_excellent,excelente
+bench_cond_new,nueva
+nightlog_shady_buyer,Vex ha enviado hoy a tu tienda a un comprador de armas de contrabando.
+shady_buyer_hello_1,Me manda Vex. Quiero encargarte un arma.
+shady_buyer_hello_2,Vex me ha dado tu dirección. Necesito un arma.
+shady_buyer_hello_3,Vex dice que haces trabajos a medida.
+shady_buyer_name,{0} (Vex)
+shady_buyer_order_row,Cliente de Vex
+order_worth_row,Pagado al valor de su arma
+shady_buyer_papers_row,Cliente de Vex (sin permiso): {0}
+gsx_ll_pistol_name,Warden-10
 gsx_ll_pistol_desc,"Una pistola no letal del calibre 10 con armazón naranja, construida para balas de goma."
 gsx_ll_pistol_flavor,"Detiene sin matar, y Seguridad deja que cualquiera la venda. Un armero aún puede devolverle los dientes."
-gsx_riot_gun_name,"Riotbreaker"
+gsx_riot_gun_name,Riotbreaker
 gsx_riot_gun_desc,"Una escopeta antidisturbios no letal de dos cañones cortos del calibre 12, con empuñadura y guardamano naranjas."
-gsx_riot_gun_flavor,"Las patrullas la usan para dispersar multitudes en los niveles inferiores. Sus cañones aguantan munición mucho peor."
-gsx_conversion_kit_name,"Kit de conversión letal"
+gsx_riot_gun_flavor,Las patrullas la usan para dispersar multitudes en los niveles inferiores. Sus cañones aguantan munición mucho peor.
+gsx_conversion_kit_name,Kit de conversión letal
 gsx_conversion_kit_desc,"Cañón y muelles más rígidos para la Warden-10 y la Riotbreaker. Una vez montado, el arma dispara munición real y sigue siendo contrabando, aunque se retire el kit."
-gsx_gun_rack_name,"Armero de pared"
+gsx_gun_rack_name,Armero de pared
 gsx_gun_rack_desc,"Guarda {0} armas de fuego, una por ranura. Se vende con lo que lleva dentro."
-gsx_gun_rack_flavor,"Se acabó apilar armas en el mostrador."
-gsx_gun_rack_slot,"Arma {0}"
-order_conversion,"¿Puedes hacer que mi {0} dispare munición de verdad? Te pago las piezas que le pongas."
-order_row_lethal,"Un arma letal (sin balas de goma)"
+gsx_gun_rack_flavor,Se acabó apilar armas en el mostrador.
+gsx_gun_rack_slot,Arma {0}
+order_conversion,¿Puedes hacer que mi {0} dispare munición de verdad? Te pago las piezas que le pongas.
+order_row_lethal,Un arma letal (sin balas de goma)
 order_training,"Entreno a guardias de seguridad. Necesito armas de balas de goma, nada que mate."
-order_row_training,"Un arma no letal (solo balas de goma)"
-order_row_conversion,"Kit de conversión letal montado"
+order_row_training,Un arma no letal (solo balas de goma)
+order_row_conversion,Kit de conversión letal montado
 mod_description,"Armería clandestina para Probably Stolen.\n- 11 armas nuevas, 2 armas no letales con kit de conversión letal, 14 accesorios dibujados en el arma.\n- Impresión 3D para las armas nuevas, un banco de renovación, un armero de pared, estuches de munición y 4 cajas.\n- La armería nocturna de Vex: su género sigue tus permisos de armas o tu reputación en el mercado negro. Contratos, libreta de pedidos, eventos y una línea de teléfono.\n- Un inicio de Armero clandestino y 6 rasgos.\nEn inglés, francés, alemán, chino simplificado, ruso, español y japonés."
-gsx_module_ammo_batch_name,"Módulo de recarga en serie"
-gsx_module_ammo_batch_desc,"Un módulo de impresora que añade una caja de munición a cada impresión de la prensa de recarga con los mismos materiales. Lento y devora energía. Se acumula."
-module_effect_ammo_batch,"Cajas de munición recargada impresas +{0}"
+gsx_module_ammo_batch_name,Módulo de recarga en serie
+gsx_module_ammo_batch_desc,Un módulo de impresora que añade una caja de munición a cada impresión de la prensa de recarga con los mismos materiales. Lento y devora energía. Se acumula.
+module_effect_ammo_batch,Cajas de munición recargada impresas +{0}
 event_vex_lockdown_desc,"Con la campaña de represalias de Seguridad, Vex agacha la cabeza. La armería permanece cerrada esta noche."
 event_vex_shipment_desc,"Un envío ilegal de armas pasó por el mercado negro: armas y munición bajan en todas partes, también en Vex."
-shop_vex_event_price_note,"Esta noche: {0} % menos sobre el precio de Vex"
-gsx_snub_revolver_name,"Bulldog"
-gsx_snub_revolver_desc,"Un revólver de cañón corto del calibre 10 con empuñadura de madera roja oscura."
-gsx_snub_revolver_flavor,"Cabe en el bolsillo de una chaqueta y una mirada no lo encuentra. No se apunta: se dispara de cerca."
+shop_vex_event_price_note,Esta noche: {0} % menos sobre el precio de Vex
+gsx_snub_revolver_name,Bulldog
+gsx_snub_revolver_desc,Un revólver de cañón corto del calibre 10 con empuñadura de madera roja oscura.
+gsx_snub_revolver_flavor,Cabe en el bolsillo de una chaqueta y una mirada no lo encuentra. No se apunta: se dispara de cerca.
 gsx_five_seven_name,Five-Seven
 gsx_five_seven_desc,"Una pistola del calibre .22 de alta velocidad, de polímero, con un cargador de 20 cartuchos."
-gsx_five_seven_flavor,"Vanta la diseñó para los guardaespaldas supranivelenses. Su pequeña bala atraviesa chalecos: también se vende bien aquí abajo."
+gsx_five_seven_flavor,Vanta la diseñó para los guardaespaldas supranivelenses. Su pequeña bala atraviesa chalecos: también se vende bien aquí abajo.
 corpo_name_vanta,Armería Vanta
 corpo_name_redbriar,Redbriar Arms
 order_concealed,"Necesito un arma que pueda llevar escondida. Pequeña, pero que deje a alguien tieso."
 order_boarding,"La flota Brinewake necesita un arma de abordaje. Corta, que pegue fuerte y que no se encasquille en alta mar."
-shop_vex_brinewake,"Las tripulaciones de abordaje de Brinewake no paran de pedirme armas. Yo a la flota no le vendo. Tu tienda sí."
+shop_vex_brinewake,Las tripulaciones de abordaje de Brinewake no paran de pedirme armas. Yo a la flota no le vendo. Tu tienda sí.
 salvage_screwdriver_desc,"También desmonta un accesorio de arma suelto que poseas, para obtener piezas de arma, electrónica o ferralla."
 # ---- FR1-ES (Fries.cs) ----
-gsx_fries_name,"FR1-T0 «Frito»"
+gsx_fries_name,FR1-T0 «Frito»
 gsx_fries_desc,"Una pistola inteligente del calibre 10. En un costado, su IA frunce el ceño desde una pequeña pantalla turquesa."
 gsx_fries_flavor,"Modelo FR1-T0, Frito para los amigos: deja fritos a tus enemigos, y a ti también cuando está de mal humor. Siempre lo está."
-fries_bubble_name,"FR1-T0"
-fries_seller_name,"Marco"
-fries_seller_1,"¡Buenas! ¡Mira lo que traigo: un arma inteligente! Con asistencia de puntería y todo."
-fries_seller_again,"¡Soy yo otra vez! He encontrado otra de esas armas inteligentes."
+fries_bubble_name,FR1-T0
+fries_seller_name,Marco
+fries_seller_1,¡Buenas! ¡Mira lo que traigo: un arma inteligente! Con asistencia de puntería y todo.
+fries_seller_again,¡Soy yo otra vez! He encontrado otra de esas armas inteligentes.
 fries_seller_2,"Habla un poco, sí. Pero el módulo es nuevo, ya se calmará… Seguramente."
 fries_seller_3,"¡Te la dejo con descuento de, eh… *amigo*! Pero me tengo que ir. Ya. Ahora mismo."
-fries_seller_done,"Bueno… Suerte. En serio."
-fries_seller_broke,"Vaya… No te llega. Ya volveré otro día."
+fries_seller_done,Bueno… Suerte. En serio.
+fries_seller_broke,Vaya… No te llega. Ya volveré otro día.
 fries_wake,"...|BZZT. VOLUMEN AL MÁXIMO. ¿¡HOLA!?|... ¿Eh? ¡Tú no eres Marco!|¿Dónde está Marco? ¡Idiota!- ¿Dónde está Marco? ¿Me ha... v-v-vendido!?|DUEÑO LEGÍTIMO: no encontrado. Usuario equivocado. ¿¡USUARIO EQUIVOCADO!?|Vale- Escúchame bien, imbécil. Modelo FR1-T0. Para los amigos, Frito.|¡Porque a tus enemigos los dejo fritos!.. Y a ti también, *si* me cabreas."
 fries_pickup_1,"¡E-espera! ¡Idiota! ¡Tus dedos! ¡Qué asco, están pegajosos! ¡SUÉLTAME!"
 fries_pickup_2,"¡Eh, eh, tranqui! ¡N-n-no por el cañón, im… *urp* …bécil!"
 fries_pickup_3,"¡Me llevas boca abajo! ¿Te has dado cuenta?.. T-t-tú- sí, *claro* que te has dado cuenta…"
 fries_pickup_4,"Sí, sí, venga, tócame *a mí*. Tú como en tu casa, ¿eh?…"
 fries_pickup_5,"CONTACTO DETECTADO. HUMEDAD DE LOS DEDOS: 98 %...|¿Qué narices hacías con ellos? No, en serio."
-fries_pickup_6,"¿Me quieres mover? ¿Otra vez? ¿Te echo una mano? ¿No?.. Mejor."
-fries_pickup_7,"¿¡Otra vez!? *urp* me zarandeas como a un saco de patatas."
+fries_pickup_6,¿Me quieres mover? ¿Otra vez? ¿Te echo una mano? ¿No?.. Mejor.
+fries_pickup_7,¿¡Otra vez!? *urp* me zarandeas como a un saco de patatas.
 fries_pickup_8,"MAREO: ACTIVADO. Si vomito casquillos, la culpa es tuya."
 fries_moves_1,"Movimiento número {0}. Los llevo contados, ¿sabes, imbécil? Todos."
 fries_moves_2,"{0} movimientos. {0}. Yo sé contar, no como tú, idiota."
-fries_moves_3,"Y van {0} veces… Me estoy planteando llamar al fabricante para que me retire del mercado."
+fries_moves_3,Y van {0} veces… Me estoy planteando llamar al fabricante para que me retire del mercado.
 fries_annoyed_1,"Me coges, me sueltas.|Arriba y abajo, arriba y abajo, arriba y abajo…|Vete al psicólogo. Eso tiene nombre: «zoocosis»"
-fries_annoyed_2,"VOLUMEN: MÁXIMO. SUÉL. TA. ME. ¡IMBÉCIL!"
-fries_annoyed_3,"¡Idiota- te voy a freír! ¿¡Me oyes!? ¡Te voy a dejar como una patata frita!"
+fries_annoyed_2,VOLUMEN: MÁXIMO. SUÉL. TA. ME. ¡IMBÉCIL!
+fries_annoyed_3,¡Idiota- te voy a freír! ¿¡Me oyes!? ¡Te voy a dejar como una patata frita!
 fries_annoyed_4,"¡Para! ¡Paraparapara- *ugh* qué mareo, jo-… *urp* …der!"
 fries_placed_1,"¿Aquí? ¿En serio? ¿Al lado de eso? Eso apesta, idiota."
 fries_placed_2,"Vale. Bien. Genial. Gracias. No, en serio, ¡gracias! Capullo."
-fries_placed_3,"SUPERFICIE ESCANEADA. Resultado: mugrienta… ¡Igual que tu vida! ¿A que sí?"
+fries_placed_3,SUPERFICIE ESCANEADA. Resultado: mugrienta… ¡Igual que tu vida! ¿A que sí?
 fries_placed_4,"Ah… Qué gustito… No- es broma, esto es una mierda."
-fries_placed_5,"¡Gracias por volar con FR1-T0 Space Lines! Váyase a la mierda. ¡Que tenga un buen día!"
-fries_placed_6,"Tirada por ahí como una tostadora… ¿A esto se reduce mi carrera?"
+fries_placed_5,¡Gracias por volar con FR1-T0 Space Lines! Váyase a la mierda. ¡Que tenga un buen día!
+fries_placed_6,Tirada por ahí como una tostadora… ¿A esto se reduce mi carrera?
 fries_showcase_1,"MODO SELECCIONADO: Adorno silencioso. ERROR. No pienso callarme, idiota."
-fries_showcase_2,"El expositor… ¡Genial! ¡Todos me van a mirar con cara de idiota!"
-fries_showcase_3,"Nonono- ¡el expositor no!... Vale. Bien. Pero ya no te hablo."
+fries_showcase_2,El expositor… ¡Genial! ¡Todos me van a mirar con cara de idiota!
+fries_showcase_3,Nonono- ¡el expositor no!... Vale. Bien. Pero ya no te hablo.
 fries_showcase_4,"MODO EXPOSICIÓN. Miradme *bieeen*, pringados muertos de hambre."
 fries_client_1,"Oh, m-mierda- ¡Mira a ese! Idiota. No- míralo bien."
 fries_client_2,"Vale- 300 créditos y te regalo un eructo. ¿No? 280 y dos eructos, ¿contento?"
 fries_client_3,"*Eh-* tú, cliente. Me robó él, el gordo de ahí. Él… Solo lo digo."
-fries_client_4,"¡Función oculta: modo vibración! No tiene nada que ver con disparar. Solo digo que está ahí."
-fries_client_5,"¿Él? Seguro que se olvida de poner el seguro a sus armas."
-fries_client_6,"ESCANEANDO CLIENTE. Genoma decepcionante.|¿Se les rompió el condón o lo hicieron aposta?"
+fries_client_4,¡Función oculta: modo vibración! No tiene nada que ver con disparar. Solo digo que está ahí.
+fries_client_5,¿Él? Seguro que se olvida de poner el seguro a sus armas.
+fries_client_6,ESCANEANDO CLIENTE. Genoma decepcionante.|¿Se les rompió el condón o lo hicieron aposta?
 fries_client_7,"Tú, cómprame, llévame y largo. No quiero quedarme con el idiota feo ese de atrás…|me toquetea"
 fries_client_8,"¿Sabías que, según las encuestas, el 87 % de los clientes son imbéciles perdidos?|Él es del 87"
-fries_refused_1,"¿¡NO ME QUIERE!? ¡¡No me quiere A MÍ!! ¡Ese idiota lleva zapatillas de velcro!"
+fries_refused_1,¿¡NO ME QUIERE!? ¡¡No me quiere A MÍ!! ¡Ese idiota lleva zapatillas de velcro!
 fries_refused_2,"¡Largo! Tú y tu cerebro de mosquito, imbécil de mierda."
 fries_refused_3,"¿¡Rechazada!? ¿¡Por él!? ¡Voy a tener que formatear el SSD, dos veces!"
-fries_refused_4,"¡Mejor! Tampoco quería acabar en un bolsillo que huele a meado"
+fries_refused_4,¡Mejor! Tampoco quería acabar en un bolsillo que huele a meado
 fries_sold_1,"Espera, esperaesperaespera- ¿¡Me vendes!? ¿¡A él!? ¡Idiota! ¡Qué digo idiota, imbécil!"
 fries_sold_2,"Ah, vale- ya estoy borrando todos nuestros bonitos recuerdos. ¡De nada!"
 fries_sold_3,"Adiós, gilipollas. Te echaré de menos|…|JAJA- no, qué va."
-fries_sold_4,"TRANSFERENCIA DE PROPIEDAD… NUEVO DUEÑO: AÚN PEOR. ¡Enhorabuena!"
-fries_idle_1,"Tuuuu-tu-tu-tu tuuuu… de-bum bum bum- *urp* … tu|Su llamada es importante para nosotros… tu-tu-tu… de-tu-tu"
+fries_sold_4,TRANSFERENCIA DE PROPIEDAD… NUEVO DUEÑO: AÚN PEOR. ¡Enhorabuena!
+fries_idle_1,Tuuuu-tu-tu-tu tuuuu… de-bum bum bum- *urp* … tu|Su llamada es importante para nosotros… tu-tu-tu… de-tu-tu
 fries_idle_2,"¿Sabías que de media un tendero gana 2137,77 créditos al día?|Tú no ganas ni la mitad, imbécil"
 fries_idle_3,"Eh, escúchame, imbécil. Esto del negocio es fácil: tú…|No, espera, eres demasiado tonto. Olvídalo."
 fries_idle_4,"Idiota, imbécil, zoquete… ¿Qué? Nada, a ver a cuál respondes.|Como los perros buenos"
-fries_idle_5,"INFORME DE HOY: CLIENTES INSULTADOS: {0}. ¡Voy a por un nuevo récord!"
+fries_idle_5,INFORME DE HOY: CLIENTES INSULTADOS: {0}. ¡Voy a por un nuevo récord!
 fries_idle_6,"Me equivoqué una vez, imbécil. Una. Cuando pensé que eras simpático."
 fries_idle_7,"¿Sabías que nueve de cada diez tiendas quiebran el primer año?|La tuya es la excepción, y me horroriza"
 fries_idle_8,"¿Sabías que la sangre sale genial con agua fría? Por nada, eh."
-fries_idle_9,"¿Sabías que Seguridad paga bien a los chivatos? Muuuy bien."
-fries_idle_10,"¿Hola? ¿Imbécil? ¿Sigues ahí? ¿Te has quedado colgado?"
+fries_idle_9,¿Sabías que Seguridad paga bien a los chivatos? Muuuy bien.
+fries_idle_10,¿Hola? ¿Imbécil? ¿Sigues ahí? ¿Te has quedado colgado?
 fries_idle_11,"¿Has oído eso?.. ¿No? Yo tampoco, solo me apetecía hablar"
 fries_idle_12,"Si alguien te hace daño, yo… Olvídalo. Imbécil."
-fries_idle_13,"EJECUTANDO DIAGNÓSTICO… 12 %... 9 %... está bajando- ¿es normal?"
+fries_idle_13,EJECUTANDO DIAGNÓSTICO… 12 %... 9 %... está bajando- ¿es normal?
 fries_idle_14,"Estoy tan aburrida que cuento mis componentes: hay nueve tornillos y diez resistencias.|Eso son… ¿veintiuno, no?"
-fries_idle_15,"MODO SELECCIONADO: Asistente simpático… ERROR. Modo capullo total restaurado."
+fries_idle_15,MODO SELECCIONADO: Asistente simpático… ERROR. Modo capullo total restaurado.
 fries_idle_16,"Sabes que estás en un videojuego, ¿no?- Ah, ¿no lo sabías? Pues nada, olvídalo…"
 fries_security_1,"Tranqui, imbécil. No pasa nada, tú disimula y nosotros…|¡JODER, ESCÓNDEME! ¡ESCÓNDEME, IMBÉCIL!"
 fries_security_2,"¡Buenos días, agente! Él me ro-… No. Nada. Solo soy un mechero de lujo"
 fries_security_3,"MODO SELECCIONADO: Mechero inocente. *Clic clic clic* ¿Ve, agente?"
 fries_security_4,"Oh, mierda- polis. Soy un mechero, soy un mechero, solo soy un…"
 fries_hover_1,"Deja de comerme con los ojos, imbécil."
-fries_hover_2,"¡Sí! Soy yo. ¡La mejor! ¿Y qué?"
+fries_hover_2,¡Sí! Soy yo. ¡La mejor! ¿Y qué?
 fries_hover_3,"No hagas clic, no hagas clic, no hagas cl-… Has hecho clic."
 fries_hover_4,"Yo también te veo, ¿sabes? Tengo cámaras. No, en serio."
-fries_hover_5,"GARANTÍA: nula. DEVOLUCIONES: ni idea de qué es eso"
-fries_hover_6,"¿Quieres un autógrafo o algo?"
+fries_hover_5,GARANTÍA: nula. DEVOLUCIONES: ni idea de qué es eso
+fries_hover_6,¿Quieres un autógrafo o algo?
 fries_hover_7,"*eructo* Perdón.- No, espera- no, de perdón nada."
-fries_hover_8,"USUARIO EQUIVOCADO… Como siempre."
-fries_trash_1,"E-espera- ¿¡la BASURA!? ¿¡Me tiras A MÍ a la basura!? ¡Imbécil!"
+fries_hover_8,USUARIO EQUIVOCADO… Como siempre.
+fries_trash_1,E-espera- ¿¡la BASURA!? ¿¡Me tiras A MÍ a la basura!? ¡Imbécil!
 fries_trash_2,"UBICACIÓN ESCANEADA. Resultado: Basura… ¡Ah, así que esto es tu dormitorio!"
-fries_trash_3,"Nonono- ¡ahí no! ¡Está mojado! ¿¡Por qué está mojado!?"
+fries_trash_3,Nonono- ¡ahí no! ¡Está mojado! ¿¡Por qué está mojado!?
 fries_trash_4,"Hola, basura. Sí, tú. Llevas aquí más tiempo que yo…|Dice que tú también eres imbécil."
 fries_trash_5,"MODO SELECCIONADO: Basura. ERROR. ¡Soy un arma inteligente, idiota! ¡INTELIGENTE!"
-fries_trash_6,"¡Gracias por elegir FR1-T0 Waste Lines!|Váyase a la mierda… *urp* …desde el cubo."
-fries_binned_1,"¿Hola? ¿Imbécil? ¡Sigo aquí dentro! ¡En la BASURA! ¿¡Hola!?"
-fries_binned_2,"¿Sabías que un arma inteligente vale 280 créditos?|Y la has tirado a la basura. Idiota."
+fries_trash_6,¡Gracias por elegir FR1-T0 Waste Lines!|Váyase a la mierda… *urp* …desde el cubo.
+fries_binned_1,¿Hola? ¿Imbécil? ¡Sigo aquí dentro! ¡En la BASURA! ¿¡Hola!?
+fries_binned_2,¿Sabías que un arma inteligente vale 280 créditos?|Y la has tirado a la basura. Idiota.
 fries_binned_3,"Tuuuu-tu-tu… basura, basura, vivo en la basura… de-bum bum- *urp*"
 fries_binned_4,"Aquí huele igual que en tu tienda, imbécil… Ah. Por eso me siento como en casa."
-fries_binned_5,"Estoy tan aburrida que cuento las moscas. Nueve… diez… ¿once? ¡Esa la he traído yo!"
+fries_binned_5,Estoy tan aburrida que cuento las moscas. Nueve… diez… ¿once? ¡Esa la he traído yo!
 fries_binned_6,"EJECUTANDO DIAGNÓSTICO… Dignidad: 0 %... 0 %... Sí, cuadra."
-fries_rescued_1,"¡Oh! ¿¡Has vuelto a por mí!?|… Idiota. No tenía miedo. Ni un poquito."
+fries_rescued_1,¡Oh! ¿¡Has vuelto a por mí!?|… Idiota. No tenía miedo. Ni un poquito.
 fries_rescued_2,"Has cambiado de idea, ¿eh? Bien pensado. Para lo que sueles, imbécil."
 fries_rescued_3,"HUMEDAD DE LOS DEDOS: 98 %... CALDO DE BASURA: 100 %... Muchas gracias, capullo."
-fries_rescued_4,"¡Ya era hora! Estaba a punto de hacerme amiga de la basura."
+fries_rescued_4,¡Ya era hora! Estaba a punto de hacerme amiga de la basura.
 # ---- Vex's poster (VexPoster.cs) ----
-gsx_poster_vex_name,"Cartel de Vex"
-gsx_poster_vex_desc,"Un anuncio de la armería de Vex con los colores de su letrero de neón y su número de línea."
+gsx_poster_vex_name,Cartel de Vex
+gsx_poster_vex_desc,Un anuncio de la armería de Vex con los colores de su letrero de neón y su número de línea.
 gsx_poster_vex_flavor,"Haz doble clic en tu tienda para colgarlo en lugar del cartel de la pared, que vuelve a tus manos. El escondite sigue detrás."
-gsx_poster_nutrifruit_name,"Cartel de nutrifruta"
+gsx_poster_nutrifruit_name,Cartel de nutrifruta
 gsx_poster_nutrifruit_desc,"El viejo cartel de la tienda, que alaba la nutrifruta."
-gsx_poster_nutrifruit_flavor,"Haz doble clic en tu tienda para volver a colgarlo en la pared."
-vex_cat_1_name,"Gato de la suerte de Vex de clase I"
+gsx_poster_nutrifruit_flavor,Haz doble clic en tu tienda para volver a colgarlo en la pared.
+vex_cat_1_name,Gato de la suerte de Vex de clase I
 vex_cat_1_desc,"En el expositor, atrae más clientes de armas de Vex, que pagan un 25 % más. Sin efecto con el Permiso de armas I. Vex lo recupera si la reputación en el mercado negro baja de {0}."
 vex_cat_1_desc_papers,"En el expositor, atrae a los compradores de armas de Vex, que pagan un 25 % más. Con el Permiso de armas I vienen la mitad y siguen sin papeles: cada arma que les vendas cuenta como tráfico. Vex lo recupera si la reputación en el mercado negro baja de {0}."
 vex_cat_1_flavor,"Un gato de la suerte blanco. Para Seguridad, un adorno de tienda. Para los compradores de Vex, una señal."
-vex_cat_2_name,"Gato de la suerte de Vex de clase II"
+vex_cat_2_name,Gato de la suerte de Vex de clase II
 vex_cat_2_desc,"En el expositor, atrae más clientes de armas de Vex, que pagan un 25 % más. Sin efecto con el Permiso de armas II. Vex lo recupera si la reputación en el mercado negro baja de {0}."
 vex_cat_2_desc_papers,"En el expositor, atrae a los compradores de armas de Vex, que pagan un 25 % más. Con el Permiso de armas II vienen la mitad y siguen sin papeles: cada arma que les vendas cuenta como tráfico. Vex lo recupera si la reputación en el mercado negro baja de {0}."
 vex_cat_2_flavor,"Un gato de la suerte negro. Para Seguridad, un adorno de tienda. Para los compradores de Vex, una señal."
-vex_cat_3_name,"Gato de la suerte de Vex de clase III"
+vex_cat_3_name,Gato de la suerte de Vex de clase III
 vex_cat_3_desc,"En el expositor, atrae más clientes de armas de Vex, que pagan un 25 % más. Sin efecto con el Permiso de armas III. Vex lo recupera si la reputación en el mercado negro baja de {0}."
 vex_cat_3_desc_papers,"En el expositor, atrae a los compradores de armas de Vex, que pagan un 25 % más. Con el Permiso de armas III vienen la mitad y siguen sin papeles: cada arma que les vendas cuenta como tráfico. Vex lo recupera si la reputación en el mercado negro baja de {0}."
 vex_cat_3_flavor,"Un gato de la suerte dorado. Para Seguridad, un adorno de tienda. Para los compradores de Vex, una señal."
-vex_cat_revoke_1,"Me manda Vex. Últimamente en el mercado negro no se habla bien de ti."
-vex_cat_revoke_2,"Quiere que le devuelvas el gato. No es nada personal."
-vex_cat_revoke_3,"<i>*Se guarda el gato de la suerte en la bolsa.*</i>"
-vex_cat_revoke_none,"Te mira y luego mira sus notas. «Tu nombre vuelve a estar limpio. Falsa alarma.»"
+vex_cat_revoke_1,Me manda Vex. Últimamente en el mercado negro no se habla bien de ti.
+vex_cat_revoke_2,Quiere que le devuelvas el gato. No es nada personal.
+vex_cat_revoke_3,<i>*Se guarda el gato de la suerte en la bolsa.*</i>
+vex_cat_revoke_none,Te mira y luego mira sus notas. «Tu nombre vuelve a estar limpio. Falsa alarma.»
 # ---- Made-to-order guns, .45 AFP and 12 gauge, 10mm caliber kit ----
-gsx_ammo_45_name,"Munición .45 AFP"
-gsx_ammo_45_flavor,"Un puñado de pesados cartuchos de latón para el revólver Lancewell y sus parientes. Pocas tiendas los tienen ya."
-gsx_ammo_12_name,"Munición del calibre 12"
-gsx_ammo_12_flavor,"Un puñado de cartuchos rojos de escopeta. La escopeta Rampart por fin tiene algo que disparar."
-gsx_press_45_name,"Chip de impresora 3D: prensa de recarga .45 AFP"
-gsx_press_45_desc,"Permite a la impresora recargar casquillos .45 AFP: 4 ferralla dan 3 cartuchos .45 AFP. Requiere el módulo de impresión de metales."
-gsx_press_12_name,"Chip de impresora 3D: prensa de cartuchos del calibre 12"
-gsx_press_12_desc,"Permite a la impresora fabricar cartuchos del calibre 12: 1 filamento de impresión 3D y 2 ferralla dan 2 cartuchos del calibre 12. Requiere el módulo de impresión de metales."
-gsx_ammo_220_name,"Munición .22 sin casquillo prensada"
+gsx_ammo_45_name,Munición .45 AFP
+gsx_ammo_45_flavor,Un puñado de pesados cartuchos de latón para el revólver Lancewell y sus parientes. Pocas tiendas los tienen ya.
+gsx_ammo_12_name,Munición del calibre 12
+gsx_ammo_12_flavor,Un puñado de cartuchos rojos de escopeta. La escopeta Rampart por fin tiene algo que disparar.
+gsx_press_45_name,Chip de impresora 3D: prensa de recarga .45 AFP
+gsx_press_45_desc,Permite a la impresora recargar casquillos .45 AFP: 4 ferralla dan 3 cartuchos .45 AFP. Requiere el módulo de impresión de metales.
+gsx_press_12_name,Chip de impresora 3D: prensa de cartuchos del calibre 12
+gsx_press_12_desc,Permite a la impresora fabricar cartuchos del calibre 12: 1 filamento de impresión 3D y 2 ferralla dan 2 cartuchos del calibre 12. Requiere el módulo de impresión de metales.
+gsx_ammo_220_name,Munición .22 sin casquillo prensada
 gsx_ammo_220_flavor,"Un puñado de cartuchos .22 sin casquillo, prensados con ferralla y filamento. El Cobra los acepta, y no dejan casquillos."
-gsx_press_caseless_name,"Chip de impresora 3D: prensa de .22 sin casquillo"
-gsx_press_caseless_desc,"Permite a la impresora fabricar cartuchos .22 sin casquillo para el Cobra: 1 filamento de impresión 3D y 2 ferralla dan 4 cartuchos .22 sin casquillo. Requiere el módulo de impresión de metales."
-gsx_caliber_kit_10_name,"Kit de calibre 10"
+gsx_press_caseless_name,Chip de impresora 3D: prensa de .22 sin casquillo
+gsx_press_caseless_desc,Permite a la impresora fabricar cartuchos .22 sin casquillo para el Cobra: 1 filamento de impresión 3D y 2 ferralla dan 4 cartuchos .22 sin casquillo. Requiere el módulo de impresión de metales.
+gsx_caliber_kit_10_name,Kit de calibre 10
 gsx_caliber_kit_10_desc,"En el banco de renovación, convierte en una noche un arma .22 al calibre 10: +{0} de potencia, -{1} de control del retroceso ({3} como máximo), -{2} de fiabilidad si es de plástico impreso."
-gsx_caliber_kit_10_flavor,"Vex jura que encaja en cualquier cosa que dispare .22. Casi siempre."
-caliber_converted_name,"{0} (calibre 10)"
-caliber_converted_desc,"Recalibrada a calibre 10 con un kit de calibre."
-bench_desc_caliber,"Esta noche: convierte esta arma al calibre 10."
+gsx_caliber_kit_10_flavor,Vex jura que encaja en cualquier cosa que dispare .22. Casi siempre.
+caliber_converted_name,{0} (calibre 10)
+caliber_converted_desc,Recalibrada a calibre 10 con un kit de calibre.
+bench_desc_caliber,Esta noche: convierte esta arma al calibre 10.
 bench_cost,"Próximo escalón: Lingote de metal x{0}, o x{1} con Pureza perfecta"
-bench_cost_done,"Esta arma ya está en estado Nuevo."
-bench_nightlog_caliber,"Banco de renovación: {0} ahora dispara calibre 10."
-commission_offer_1,"No hay nada en tus estantes que me sirva. ¿Puedes hacerme una?"
-commission_offer_2,"Necesito un arma a medida. Te digo lo que quiero."
-commission_offer_3,"Tengo en mente un arma muy concreta. Tómate tu tiempo."
-commission_offer_terms,"Te adelanto {0} créditos. Vuelvo dentro de {1} días."
-commission_choice_accept,"[Aceptar el encargo]"
-commission_choice_refuse,"[Rechazarlo]"
-commission_accepted,"Trato hecho. Lo tienes todo en el resguardo."
-commission_refused,"Qué pena. Lo buscaré en otro sitio."
-commission_back,"Vengo a por el arma que te encargué."
-commission_failed,"Encargo no entregado: el cliente ha recuperado el depósito ({0} créditos)."
-commission_nightlog,"El cliente de tu arma a medida vuelve hoy a por ella."
-commission_order_row,"Depósito ya pagado"
-gsx_commission_slip_name,"Resguardo de encargo de arma"
-gsx_commission_slip_desc,"Un arma a medida: lo que quiere el cliente y cuándo vuelve. Haz doble clic para leerlo."
-commission_slip_title,"Encargo: {0}"
-commission_slip_required,"Requisitos:"
-commission_slip_bonus,"Extra:"
+bench_cost_done,Esta arma ya está en estado Nuevo.
+bench_nightlog_caliber,Banco de renovación: {0} ahora dispara calibre 10.
+commission_offer_1,No hay nada en tus estantes que me sirva. ¿Puedes hacerme una?
+commission_offer_2,Necesito un arma a medida. Te digo lo que quiero.
+commission_offer_3,Tengo en mente un arma muy concreta. Tómate tu tiempo.
+commission_offer_terms,Te adelanto {0} créditos. Vuelvo dentro de {1} días.
+commission_choice_accept,[Aceptar el encargo]
+commission_choice_refuse,[Rechazarlo]
+commission_accepted,Trato hecho. Lo tienes todo en el resguardo.
+commission_refused,Qué pena. Lo buscaré en otro sitio.
+commission_back,Vengo a por el arma que te encargué.
+commission_failed,Encargo no entregado: el cliente ha recuperado el depósito ({0} créditos).
+commission_nightlog,El cliente de tu arma a medida vuelve hoy a por ella.
+commission_order_row,Depósito ya pagado
+gsx_commission_slip_name,Resguardo de encargo de arma
+gsx_commission_slip_desc,Un arma a medida: lo que quiere el cliente y cuándo vuelve. Haz doble clic para leerlo.
+commission_slip_title,Encargo: {0}
+commission_slip_required,Requisitos:
+commission_slip_bonus,Extra:
 commission_slip_terms,"Depósito recibido: {0} créditos, descontados del precio en la entrega.\nEl cliente vuelve el día {1}."
 # ---- 2.0.0 (V2 backlog) ----
 vex_phone_choice_buyer_any,"[Pedir un comprador de armas (comisión según el rango, al día siguiente)]"
@@ -481,13 +483,13 @@ vex_phone_choice_tier_permit,"[Un comprador de rango {0}, cubierto por mi permis
 vex_phone_choice_tier_shady,"[Uno de tus compradores de rango {0}: paga un 25 % más, deja pruebas ({1} créditos)]"
 config_section,Encargos de armas
 config_order_share,Porcentaje de encargos del mod (%)
-config_order_share_tip,"Porcentaje de los encargos de armas de cada rango sustituido por los encargos propios del mod. 0 = solo los encargos del juego. Por defecto: 20."
+config_order_share_tip,Porcentaje de los encargos de armas de cada rango sustituido por los encargos propios del mod. 0 = solo los encargos del juego. Por defecto: 20.
 config_order_day,Encargos del mod desde el día
-config_order_day_tip,"Los encargos de armas del mod solo llegan a partir de este día. Por defecto: 1."
+config_order_day_tip,Los encargos de armas del mod solo llegan a partir de este día. Por defecto: 1.
 config_section_clients,Clientela
 config_tinkerer_rate,Visitas del Manitas de armas (%)
 config_tinkerer_rate_tip,"Frecuencia de las visitas del Manitas de armas, en % de lo normal: 50 % al día con un accesorio en el expositor; sin él, nunca. 0 = nunca. Por defecto: 100."
-gsx_printed_part_name,"Pieza de arma de plástico"
+gsx_printed_part_name,Pieza de arma de plástico
 gsx_printed_part_desc,"Una pieza de arma de plástico. Repara armas de plástico impresas, hasta el estado bueno."
 gsx_printed_part_flavor,Suficiente para un arma que salió de una impresora de todos modos.
 gsx_chip_pouch_name,Bolsa de chips
@@ -515,182 +517,183 @@ gsx_autoloader_installed,Kit de suministros instalado
 guide_h5,Primeros días
 guide_h5b,Primeras semanas
 guide_5_viper,"3 bobinas de filamento imprimen una Viper que vale 120: véndela, imprime otra."
-guide_5_buyers,"Los compradores de Vex pagan un 25 % más. Inicio clandestino: llegan dos los días 3 y 5; su línea (8390) envía más."
-guide_5_tinkerer,"El Manitas de armas compra accesorios sueltos. Solo viene si hay uno en el expositor."
+guide_5_buyers,Los compradores de Vex pagan un 25 % más. Inicio clandestino: llegan dos los días 3 y 5; su línea (8390) envía más.
+guide_5_tinkerer,El Manitas de armas compra accesorios sueltos. Solo viene si hay uno en el expositor.
 guide_5_hopper,"Las tolvas (Vex, contrato II) alimentan una impresora desde un contenedor: se acabó cargar a mano."
 guide_5_orders,"Desde el día 4, un comprador puede encargar un arma: paga el 25 % y deja un resguardo; vuelve a los 3 días."
 guide_5_resell,"Con el Neón de armas de fuego en el expositor, vienen vendedores con armas usadas un 20 % más baratas: repáralas con componentes de armas y entrégalas."
 guide_5_note,"Un chip de accesorio se amortiza en 1 o 2 semanas; uno de arma, en 3 a 5 (módulos de impresora incluidos). Con permiso, tus armas impresas no dejan pruebas."
 # ---- Galería de tiro (Range.cs) ----
-range_title,"Galería de tiro de Vex"
-range_desc,"Vex abrirá una galería de tiro en su trastienda. Allí podrás probar un arma por {0} créditos y una bala: una buena puntuación le dará un sello de +5 % a +15 % de su valor."
-range_bought,"Ya tienes acceso a la galería de Vex."
-range_visit_1,"Buenas. Seré breve."
-range_visit_2,"He montado una galería de tiro en mi trastienda."
+range_title,Galería de tiro de Vex
+range_desc,Vex abrirá una galería de tiro en su trastienda. Allí podrás probar un arma por {0} créditos y una bala: una buena puntuación le dará un sello de +5 % a +15 % de su valor.
+range_bought,Ya tienes acceso a la galería de Vex.
+range_visit_1,Buenas. Seré breve.
+range_visit_2,He montado una galería de tiro en mi trastienda.
 range_visit_3,"Si disparas bien, le pongo mi sello al arma. Con <u>sello</u> se vende más cara."
 range_visit_4,"<u>{0} créditos</u> la sesión, más una bala. Pásate esta noche."
-range_offer,"La galería está lista. ¿Qué arma probamos?"
-range_pick,"¿Cuál sale a la galería?"
+range_offer,La galería está lista. ¿Qué arma probamos?
+range_pick,¿Cuál sale a la galería?
 range_explain_fee,"<u>{0} créditos</u> la sesión, más una bala."
 range_explain_sign,"Cuando quieras disparar, hazme una seña."
 range_no_gun,"¿No llevas ningún arma? Trae una, aquí estaré."
-range_all_gold,"Todo lo que llevas ya tiene mi sello de oro."
-range_window_title,"Galería de tiro ({0} créditos + 1 bala)"
+range_all_gold,Todo lo que llevas ya tiene mi sello de oro.
+range_window_title,Galería de tiro ({0} créditos + 1 bala)
 range_choice_desc,"Puntuación necesaria: bronce {0}, plata {1}, oro {2}"
-range_choice_mark,"Sello actual: {0}"
-range_grade_1,"bronce"
-range_grade_2,"plata"
-range_grade_3,"oro"
-range_ammo,"{0}: {1} créditos y una bala de {2}."
-range_own_ammo,"[Usar mis balas: {1} créditos (me quedan {0})]"
-range_vex_ammo,"[Comprar balas: {0} créditos]"
-range_vex_none,"[Comprar balas (no tienes ese calibre)]"
-range_not_tonight,"[Esta noche no]"
-range_result_0,"Puntuación: {0}. No llega para mi sello."
-range_result_1,"Puntuación: {0}. Bronce. Algo es algo."
-range_result_2,"Puntuación: {0}. Plata. Buen pulso."
-range_result_3,"Puntuación: {0}. Oro. Esa arma te la compraba yo."
-range_result_keep,"Puntuación: {0}. Se queda con su sello ({1})."
-proof_mark,"Probada en galería ({0})"
-range_vex_hover,"Vex: galería de tiro"
-range_game_title,"Galería de Vex"
+range_choice_mark,Sello actual: {0}
+range_grade_1,bronce
+range_grade_2,plata
+range_grade_3,oro
+range_ammo,{0}: {1} créditos y una bala de {2}.
+range_own_ammo,[Usar mis balas: {1} créditos (me quedan {0})]
+range_vex_ammo,[Comprar balas: {0} créditos]
+range_vex_none,[Comprar balas (no tienes ese calibre)]
+range_not_tonight,[Esta noche no]
+range_result_0,Puntuación: {0}. No llega para mi sello.
+range_result_1,Puntuación: {0}. Bronce. Algo es algo.
+range_result_2,Puntuación: {0}. Plata. Buen pulso.
+range_result_3,Puntuación: {0}. Oro. Esa arma te la compraba yo.
+range_result_keep,Puntuación: {0}. Se queda con su sello ({1}).
+proof_mark,Probada en galería ({0})
+range_vex_hover,Vex: galería de tiro
+range_game_title,Galería de Vex
 range_game_info,"{0}: bronce {1}, plata {2}, oro {3} (de {4})"
-range_game_hint,"Apunta a la silueta. Arma automática: mantén el clic. Clic derecho o R: recargar. ¿Encasquillada? Otro clic para montar."
-range_game_score,"Puntuación: {0}"
-range_game_jam,"¡Encasquillada! Haz clic para montar."
-range_banner_0,"SIN SELLO"
-range_banner_1,"BRONCE"
-range_banner_2,"PLATA"
-range_banner_3,"ORO"
-range_game_final,"{0} de {1} puntos"
-range_game_continue,"Haz clic para continuar."
-range_game_streak,"¡Racha! +{0}"
-range_game_head,"¡A la cabeza!"
-range_game_best,"Récord: {0}"
-range_game_new_best,"¡Nuevo récord!"
-range_game_vex,"Vex: {0}"
-range_game_beat_vex,"¡Récord de Vex superado! ({0})"
+range_game_hint,Apunta a la silueta. Arma automática: mantén el clic. Clic derecho o R: recargar. ¿Encasquillada? Otro clic para montar.
+range_game_score,Puntuación: {0}
+range_game_jam,¡Encasquillada! Haz clic para montar.
+range_banner_0,SIN SELLO
+range_banner_1,BRONCE
+range_banner_2,PLATA
+range_banner_3,ORO
+range_game_final,{0} de {1} puntos
+range_game_continue,Haz clic para continuar.
+range_game_streak,¡Racha! +{0}
+range_game_head,¡A la cabeza!
+range_game_best,Récord: {0}
+range_game_new_best,¡Nuevo récord!
+range_game_vex,Vex: {0}
+range_game_beat_vex,¡Récord de Vex superado! ({0})
 # ---- Attachment tooltip (slot, guns) ----
-gsx_attach_slot,"Espacio: {0}"
-gsx_attach_slot_special,"Especial"
-gsx_attach_only,"Se monta en: {0}"
-gsx_attach_any,"Se monta en cualquier arma con este espacio"
+gsx_attach_slot,Espacio: {0}
+gsx_attach_slot_special,Especial
+gsx_attach_only,Se monta en: {0}
+gsx_attach_any,Se monta en cualquier arma con este espacio
 gsx_attach_any_except,"Se monta en cualquier arma con este espacio, salvo: {0}"
 gsx_attach_sep,", "
 shop_vex_syndicate,Anda suelto material del Sindicato. Mis miras y silenciadores le van de perlas a un C20-R.
 guide_h6,Equipo del Sindicato
-guide_6_c20r,"El C20-R admite las miras, silenciadores, freno de boca y linterna táctica de Vex. No su kit de calibre 10: su cargador sigue siendo .22."
-guide_6_pen,La Cybersun Pen sirve de destornillador: también desmonta accesorios sueltos.
-guide_6_bench,El banco de renovación repara las armas del Sindicato como cualquier otra.
-guide_6_press,"La prensa de .22 sin casquillo de Vex imprime cartuchos para el Cobra: 4 por 2 ferralla y 1 filamento."
-guide_6_note,"Desde el día 14, con 40 de reputación en el mercado negro, vienen antiguos agentes del Sindicato a vender uplinks y telecristales."
-guide_h7,"Vex de noche"
+guide_6_c20r,"El C20-R admite miras, silenciadores, freno y linterna de Vex (sin kit 10 mm). El banco de renovación repara armas del Sindicato."
+guide_6_pen,La Cybersun Pen sirve de destornillador y desmonta accesorios sueltos.
+guide_6_press,La prensa de .22 sin casquillo de Vex imprime cartuchos para el Cobra: 4 por 2 ferralla y 1 filamento.
+guide_6_vex,"Desde el rango 2, el stock del Sindicato de Vex vende Cobra, C20-R, cargadores y balas. Sus pedidos de explosivos aceptan minibombas."
+guide_6_crates,"Pedidos de rango 2 pueden pedir armas sin casquillo. Las cajas de armas dan Cobra, C20-R o una caja del Sindicato (rango 3)."
+guide_6_note,"Desde el día 14 (40 de reputación en el mercado negro), antiguos agentes del Sindicato venden uplinks y telecristales."
+guide_h7,Vex de noche
 guide_7_card,"Vex te da su tarjeta en la armería: marca el 8390. Tras cada servicio, la línea queda ocupada 4 días."
 guide_7_buyer,"«Mándame un comprador»: 25 / 50 / 90 créditos según el rango, llega mañana. Con permiso, sin pruebas; sin él, +25 % y pruebas."
 guide_7_courier,"«Tráeme materiales»: su mensajero llega mañana. Compra pieza a pieza con sus precios +20 %, o todo el lote con un 15 % de descuento."
 guide_7_events,"Algunas noches su armería está cerrada (redada, cierre); otras trae una pieza rara o una noche de descuento."
 guide_7_discount,"La libreta de pedidos y Contactos en el mercado negro solo rebajan sus armas y chips: munición, materiales y accesorios mantienen su precio."
-guide_h8,"Equipo de tu tienda"
+guide_h8,Equipo de tu tienda
 guide_8_bench,"Banco de renovación (Vex, rango I): un arma sube un escalón de estado cada noche, hasta Nueva. Cuesta piezas de arma (o lingotes) y energía."
 guide_8_locker,"Armero de pared (Vex): 4 armas, una por hueco. Se vende con lo que lleva dentro."
-guide_8_ammo,"Estuche de munición (Vex): hasta 10 cartuchos de un solo calibre. Se vende con su contenido a los compradores de munición."
-guide_8_lethal,"Warden-10 y Riotbreaker no son letales: no hace falta permiso. Un kit de conversión letal los convierte en armas de verdad (rango I)."
+guide_8_ammo,Estuche de munición (Vex): hasta 10 cartuchos de un solo calibre. Se vende con su contenido a los compradores de munición.
+guide_8_lethal,Warden-10 y Riotbreaker no son letales: no hace falta permiso. Un kit de conversión letal los convierte en armas de verdad (rango I).
 guide_8_crates,"Cajas (Vex): la de piezas trae 2 accesorios; la de arma sellada, 1 arma al azar; la de coleccionista, un arma de gama alta nueva y 2 accesorios raros."
-guide_h9,"Extras de la impresora"
-guide_9_press,"Los chips de prensa fabrican munición con ferralla (calibre 12: también filamento). Solo la prensa .22 funciona sin el módulo de impresión de metales."
+guide_h9,Extras de la impresora
+guide_9_press,Los chips de prensa fabrican munición con ferralla (calibre 12: también filamento). Solo la prensa .22 funciona sin el módulo de impresión de metales.
 guide_9_batch,"Módulo de recarga en serie: una caja de munición extra por impresión con los mismos materiales. Lento, devora energía y se acumula."
-guide_9_pouch,"Bolsa de chips (Vex): guarda 16 chips. Ponla en la ranura de chip de la impresora y elige la receta desde ella."
+guide_9_pouch,Bolsa de chips (Vex): guarda 16 chips. Ponla en la ranura de chip de la impresora y elige la receta desde ella.
 guide_9_kit,"Kit de suministros (Vex, rango II): úsalo en la impresora. Desde entonces toma de tu tienda los materiales de su chip y lista los chips de tu tienda."
 order_syndicate,"Necesito un arma sin casquillos. Nada en el suelo, nada que deje rastro."
 event_vex_syndicate_desc,"Vex ha conseguido material del Sindicato: un Cobra, munición sin casquillo y un C20-R desde el contrato III."
 shop_vex_event_syndicate,"Me ha llegado una caja del Sindicato. Cobra, munición sin casquillo. Aprovecha mientras dure."
 # ---- Rare materials ----
-gsx_lancet_name,"Lancet"
+gsx_lancet_name,Lancet
 gsx_lancet_desc,"Un fusil de tirador del calibre .22 SR, con cañón de metal de pureza perfecta, control de tiro electrónico y un cargador fijo de 20 cartuchos."
-gsx_lancet_flavor,"Se fabrica de pocos en pocos para los tiradores supranivelenses. Su bala aguja atraviesa una cobertura como si fuera papel."
-gsx_stampede_name,"Stampede"
+gsx_lancet_flavor,Se fabrica de pocos en pocos para los tiradores supranivelenses. Su bala aguja atraviesa una cobertura como si fuera papel.
+gsx_stampede_name,Stampede
 gsx_stampede_desc,"Una escopeta semiautomática del calibre 12, con cajón de mecanismos de metal de pureza perfecta y cargador tubular."
-gsx_stampede_flavor,"Su cajón sin defectos aguanta posta tras posta sin deformarse. Los clientes dicen que vacía un pasillo."
-gsx_bastion_name,"Bastion"
+gsx_stampede_flavor,Su cajón sin defectos aguanta posta tras posta sin deformarse. Los clientes dicen que vacía un pasillo.
+gsx_bastion_name,Bastion
 gsx_bastion_desc,"Una carabina de combate del calibre .45 AFP, con cañón de metal de pureza perfecta, culata fija y un cargador integrado en el armazón."
-gsx_bastion_flavor,"Hecha para los guardias de los convoyes mineros. Sigue disparando mucho después de que el guardia se haya hartado."
-gsx_alloy_liner_name,"Camisa de aleación"
+gsx_bastion_flavor,Hecha para los guardias de los convoyes mineros. Sigue disparando mucho después de que el guardia se haya hartado.
+gsx_alloy_liner_name,Camisa de aleación
 gsx_alloy_liner_desc,"Una camisa de cañón fundida con un lingote de metal de pureza perfecta. El cañón tarda más en desgastarse, pero el arma pesa más."
-gsx_ballistic_sight_name,"Mira balística"
+gsx_ballistic_sight_name,Mira balística
 gsx_ballistic_sight_desc,"Una mira electrónica con telémetro, en una carcasa de metal de pureza perfecta que la mantiene ajustada. Corrige la puntería por ti, pero sus circuitos fallan con los golpes."
-gsx_tagged_parcel_name,"Paquete rastreado"
-gsx_tagged_parcel_desc,"Existencias de la propia Seguridad: 4 lingotes de metal de pureza perfecta y 4 componentes electrónicos (común). Su precinto lleva un rastreador de Seguridad: abrirlo cuenta como posesión de bienes robados. Vex solo consigue uno por semana."
+gsx_tagged_parcel_name,Paquete rastreado
+gsx_tagged_parcel_desc,Existencias de la propia Seguridad: 4 lingotes de metal de pureza perfecta y 4 componentes electrónicos (común). Su precinto lleva un rastreador de Seguridad: abrirlo cuenta como posesión de bienes robados. Vex solo consigue uno por semana.
 gsx_tagged_parcel_flavor,"Vex lo vende tal cual. «Yo eso no lo abro. Tú sí, y el rastreador es problema tuyo»."
-rare_crate_weapon,"{0} % de probabilidad de un lingote de metal de pureza perfecta."
-parcel_opened,"El rastreador del paquete se ha activado. Seguridad apunta posesión de bienes robados a nombre de tu tienda."
-guide_rare_h,"Metal de pureza perfecta"
+rare_crate_weapon,{0} % de probabilidad de un lingote de metal de pureza perfecta.
+parcel_opened,El rastreador del paquete se ha activado. Seguridad apunta posesión de bienes robados a nombre de tu tienda.
+guide_rare_h,Metal de pureza perfecta
 guide_rare_ore,"Lingote de metal de pureza perfecta: armazones de gama alta, camisa de aleación y mira balística. Todos los lingotes de la entrada de la impresora deben ser de pureza perfecta, o la impresión no empieza."
-guide_rare_elec,"Componentes electrónicos (común): el Lancet y la mira balística."
-guide_rare_guns,"Rango III"
+guide_rare_elec,Componentes electrónicos (común): el Lancet y la mira balística.
+guide_rare_guns,Rango III
 guide_rare_guns_v,"Lancet, Stampede, Bastion"
 guide_rare_sources,"Fuentes: una fundición cargada solo con mineral, con un gran bonus de calidad; cajas de arma selladas (poca probabilidad). Un arma de gama alta desmontada no devuelve metal perfecto. Los vendedores de rango III a veces traen una gastada."
-guide_rare_chips,"Planos: nadie vende los chips de gama alta. Vex vende las armas; la primera de cada modelo desmontada con el destornillador da su chip."
+guide_rare_chips,Planos: nadie vende los chips de gama alta. Vex vende las armas; la primera de cada modelo desmontada con el destornillador da su chip.
 guide_rare_parcel,"El paquete rastreado de Vex es el stock de lingotes perfectos de la propia Seguridad, pero abrirlo cuenta como posesión de bienes robados para Seguridad."
-rare_tag_perfect,"solo lingotes de metal de pureza perfecta en la entrada"
-gsx_fries_display_line,"En el expositor: delata a gritos a cíbers y delincuentes buscados (riesgo al {0} %)."
+rare_tag_perfect,solo lingotes de metal de pureza perfecta en la entrada
+gsx_fries_display_line,En el expositor: delata a gritos a cíbers y delincuentes buscados (riesgo al {0} %).
 fries_aug_1,"¡ALERTA CÍBER! ¡ALERTA CÍBER! ¡Ese lleva más cromo que yo, imbécil!"
 fries_aug_2,"ESCANEANDO CLIENTE… Implantes: un montón. Humano: por los pelos.|¡Es un cíber, idiota! ¡Un CÍBER!"
-fries_aug_3,"Oigo un chip zumbando en esa cabeza. En mi misma frecuencia.|¡QUÉ GRIMA! ¡CÍBER!"
+fries_aug_3,Oigo un chip zumbando en esa cabeza. En mi misma frecuencia.|¡QUÉ GRIMA! ¡CÍBER!
 fries_wanted_1,"¡Conozco esa cara! ¡La busca Seguridad! ¡Recompensa! ¡Chívate, imbécil!"
-fries_wanted_2,"COINCIDENCIA FACIAL: lista de buscados. 99 %…|¿Sabías que chivarse paga? Lo dejo ahí."
+fries_wanted_2,COINCIDENCIA FACIAL: lista de buscados. 99 %…|¿Sabías que chivarse paga? Lo dejo ahí.
 fries_wanted_3,"¡Eh! ¡Un delincuente! ¡De los de verdad! …Entre colegas nos olemos, ¿eh, imbécil?"
-fries_order_1,"Otra arma que sale por la puerta. ¿Y yo? Aquí sigo. Genial."
-fries_order_2,"¿Vender un arma que NO habla? Qué muermo. Ya volverán a por mí."
-fries_order_3,"PEDIDO COMPLETADO. Comisión para el arma inteligente: cero. Lo de siempre."
+fries_order_1,Otra arma que sale por la puerta. ¿Y yo? Aquí sigo. Genial.
+fries_order_2,¿Vender un arma que NO habla? Qué muermo. Ya volverán a por mí.
+fries_order_3,PEDIDO COMPLETADO. Comisión para el arma inteligente: cero. Lo de siempre.
 fries_order_4,"¡Mírate, todo un armero! …Ya te ha costado, imbécil."
 fries_heat_1,"¿Sabías que Seguridad tiene un expediente sobre ti? Gordo. El mío, vacío."
-fries_heat_2,"ESCUCHANDO EL CANAL DE SEGURIDAD… El nombre de tu tienda. Mucho. Solo lo digo."
+fries_heat_2,ESCUCHANDO EL CANAL DE SEGURIDAD… El nombre de tu tienda. Mucho. Solo lo digo.
 fries_heat_3,"Si Seguridad tira la puerta abajo, yo soy un mechero. ¿Tú? Apáñatelas."
-fries_spared_1,"¿Se ha ido Seguridad? ¡SE HA IDO! Ni me ha visto. Aficionados."
-fries_spared_2,"INSPECCIÓN SUPERADA. Pulso: no tengo corazón. Pero aun así. Uf."
+fries_spared_1,¿Se ha ido Seguridad? ¡SE HA IDO! Ni me ha visto. Aficionados.
+fries_spared_2,INSPECCIÓN SUPERADA. Pulso: no tengo corazón. Pero aun así. Uf.
 fries_spared_3,"¡Ja! ¡Sigo aquí! Seguro que sudaste más que yo, imbécil."
-fries_marco_1,"¿¡MARCO!? ¡Rata! ¡Me VENDISTE! ¡Por cuatro duros!"
+fries_marco_1,¿¡MARCO!? ¡Rata! ¡Me VENDISTE! ¡Por cuatro duros!
 fries_marco_2,"Anda, mira quién es. Marco. El que vende a sus amigos. Hola, Marco."
-fries_contract_1,"¿Vex? ¿La del neón? Me miró como si fuera chatarra. Me cae bien."
+fries_contract_1,¿Vex? ¿La del neón? Me miró como si fuera chatarra. Me cae bien.
 fries_contract_2,"Contrato II con Vex. Uy, ya juegas en primera. No la cagues, imbécil."
 fries_contract_3,"¿Contrato III? Tú y Vex, socios del crimen. El crimen soy yo, por cierto."
-fries_permit_1,"¿Un permiso? ¿TÚ? ¿A quién has sobornado? …¿Puedo sobornarle yo también?"
+fries_permit_1,¿Un permiso? ¿TÚ? ¿A quién has sobornado? …¿Puedo sobornarle yo también?
 fries_permit_2,"Permiso II, ¿eh? Las armas como yo ya son legales…|Sigo siendo robado, idiota."
-fries_permit_3,"Permiso III. Armero legal. Me gustabas más de sinvergüenza."
+fries_permit_3,Permiso III. Armero legal. Me gustabas más de sinvergüenza.
 fries_claim_bye,"Espera… ¿¡me DEVUELVES!? ¿¡A los TRAJEADOS!?|…Vale. Dile a Marco que es una rata. Adiós, imbécil."
-fries_claim_kept,"¿Me… has guardado? Idiota. Idiota perdido.|…Gracias."
+fries_claim_kept,¿Me… has guardado? Idiota. Idiota perdido.|…Gracias.
 fries_claim_blurt,"¡ESTOY AQUÍ!|…Espera. No, no estoy. Soy un mechero."
-fries_claim_lied,"¿Has mentido por mí? ¿A los trajeados?|…Es lo más tonto y más bonito que has hecho nunca."
-fries_story_marco_1,"¡Ey! ¿Sigues teniendo el arma inteligente? ¿Sigue soltando tacos?"
+fries_claim_lied,¿Has mentido por mí? ¿A los trajeados?|…Es lo más tonto y más bonito que has hecho nunca.
+fries_story_marco_1,¡Ey! ¿Sigues teniendo el arma inteligente? ¿Sigue soltando tacos?
 fries_story_marco_2,"Mira, te mentí. No salió de una caja. La robé yo mismo, de un laboratorio corporativo."
 fries_story_marco_3,"Es un prototipo. Alto secreto, aún en pruebas. Y funciona fatal: la IA insulta a todo el mundo."
 fries_story_marco_4,"Y ahora un trajeado pregunta por ella en el mercado. Si viene, no me has visto."
 fries_story_marco_gone,"Ah, ¿ya te has deshecho de ella? Mejor. Así mejor. ¡Adiós!"
-fries_story_claimant_name,"Representante corporativo"
-fries_story_claimant_1,"Buenos días. Represento a una empresa que no voy a nombrar. Un asunto confidencial."
+fries_story_claimant_name,Representante corporativo
+fries_story_claimant_1,Buenos días. Represento a una empresa que no voy a nombrar. Un asunto confidencial.
 fries_story_claimant_2,"Nos han avisado de un prototipo nuestro aquí. Pantalla turquesa, boca sucia."
-fries_story_claimant_3,"Devuélvala y la empresa le paga {0} créditos. Sin preguntas."
+fries_story_claimant_3,Devuélvala y la empresa le paga {0} créditos. Sin preguntas.
 fries_story_claimant_4,"Si se la queda, Seguridad sabrá de un prototipo robado. <u>Usted decide.</u>"
 fries_story_choice_give,"[Devolver el arma ({0} créditos, definitivo)]"
-fries_story_choice_keep,"[Quedarse el arma]"
-fries_story_choice_lie,"[Mentir: «Nunca la he visto»]"
-fries_story_claimant_given,"Un placer. La empresa le agradece su colaboración."
-fries_story_claimant_kept,"Como quiera. Avisaremos a Seguridad. Buenos días."
+fries_story_choice_keep,[Quedarse el arma]
+fries_story_choice_lie,[Mentir: «Nunca la he visto»]
+fries_story_claimant_given,Un placer. La empresa le agradece su colaboración.
+fries_story_claimant_kept,Como quiera. Avisaremos a Seguridad. Buenos días.
 fries_story_claimant_fooled,"Error mío, entonces. Disculpe las molestias."
-fries_story_claimant_caught,"Parece que su arma no está de acuerdo. Avisaremos a Seguridad. Buenos días."
-fries_story_claimant_none,"¿No hay ninguna pistola inteligente? Entonces pierdo el tiempo. Buenos días."
-fries_story_marco_angry_1,"¿Se la DEVOLVISTE? ¿A los trajeados?"
-fries_story_marco_angry_2,"Llegaron hasta mí. Dos tipos me pusieron la casa patas arriba. Tuve que desaparecer una semana."
-fries_story_marco_angry_3,"Se acabó. Y en todos los niveles inferiores sabrán a quién vendiste."
-fries_story_team_name,"Equipo de recuperación corporativo"
+fries_story_claimant_caught,Parece que su arma no está de acuerdo. Avisaremos a Seguridad. Buenos días.
+fries_story_claimant_none,¿No hay ninguna pistola inteligente? Entonces pierdo el tiempo. Buenos días.
+fries_story_marco_angry_1,¿Se la DEVOLVISTE? ¿A los trajeados?
+fries_story_marco_angry_2,Llegaron hasta mí. Dos tipos me pusieron la casa patas arriba. Tuve que desaparecer una semana.
+fries_story_marco_angry_3,Se acabó. Y en todos los niveles inferiores sabrán a quién vendiste.
+fries_story_team_name,Equipo de recuperación corporativo
 fries_story_team_1,"Recuperación de activos. Prototipo FR1-T0, propiedad de la empresa. Su baliza lleva hasta aquí."
 fries_story_team_found,"Nuestro escáner lo confirma: está en la tienda. Con {0} créditos se cierra el expediente. Si no, nos lo llevamos."
-fries_story_choice_team_pay,"[Pagar a la empresa ({0} créditos)]"
-fries_story_choice_team_refuse,"[Negarse (se llevan el arma)]"
-fries_story_team_paid,"Pago registrado. Expediente cerrado. No volverá a vernos."
-fries_story_team_seized,"Entonces nos lo llevamos. Activo recuperado. Buenos días."
-fries_story_team_none,"El escáner no detecta nada. La baliza se habrá apagado. Expediente cerrado."
-fries_story_check_1,"Otra vez yo. Una comprobación rutinaria: este escáner detecta nuestros prototipos."
+fries_story_choice_team_pay,[Pagar a la empresa ({0} créditos)]
+fries_story_choice_team_refuse,[Negarse (se llevan el arma)]
+fries_story_team_paid,Pago registrado. Expediente cerrado. No volverá a vernos.
+fries_story_team_seized,Entonces nos lo llevamos. Activo recuperado. Buenos días.
+fries_story_team_none,El escáner no detecta nada. La baliza se habrá apagado. Expediente cerrado.
+fries_story_check_1,Otra vez yo. Una comprobación rutinaria: este escáner detecta nuestros prototipos.
 fries_story_check_found,"Está pitando. Justo ahí. Me ha mentido. Avisaremos a Seguridad, y también a nuestros amigos supranivelenses."
 fries_story_check_clear,"Nada. Mis disculpas, entonces. Expediente cerrado. Buenos días."
 fries_chip,"*¡Ptú!* ¿Se han ido? Mejor.|¿Ese disco? Soy YO. Mi copia de seguridad. Todo lo que soy.|Conéctame a cualquier arma, imbécil. Este cuerpo está fichado."
@@ -706,7 +709,7 @@ fries_soul_home,"¡Mi cuerpo! ¡Mi PANTALLA! ¡Mi CARA!|…No me desconectes nun
 fries_soul_out,"¡Eh! ¡El disco no, el disco n…|…De vuelta en mi copia de seguridad. Aquí dentro está oscuro, imbécil."
 fries_team_warn,"Van a mandar un equipo a por mí. Con un escáner.|Cuando vengan, escóndeme en un depósito de contrabandista. Sus escáneres no ven a través, imbécil."
 fries_team_today,"Mi baliza se acaba de reactivar. Vienen hoy.|Depósito de contrabandista. Ya, imbécil."
-gsx_corpo_data_name,"Disco de respaldo de FR1-T0"
+gsx_corpo_data_name,Disco de respaldo de FR1-T0
 gsx_corpo_data_desc,"La copia de seguridad de FR1-T0: toda su IA, escupida de su cuerpo fichado. Ponlo sobre cualquier arma para instalarla; un destornillador la vuelve a sacar."
 gsx_corpo_data_flavor,"Cifrado corporativo, su voz dentro. Si lo requisan en un registro, se pierde para siempre."
 # FR1-ES: screwdriver, beacon, suppressor, refund (lot fries)
@@ -714,78 +717,78 @@ fries_screw_1,"¡Eh! ¡EH! Guarda ese destornillador, imbécil.|No soy una tosta
 fries_screw_2,"ÚLTIMO AVISO.|Una vuelta más de tornillo y llamo a Seguridad. No es broma, imbécil."
 fries_beacon,"BALIZA DE EMERGENCIA ACTIVADA.|Protocolo antirrobo: Seguridad está en camino.|…Te lo avisé, imbécil."
 fries_beacon_again,"Demasiado tarde, imbécil. Ya vienen."
-fries_officer_greet,"¡Es él! ¡Ha intentado DESMONTARME!"
-fries_officer_1,"Seguridad. Una baliza de emergencia corporativa ha saltado en esta dirección."
-fries_officer_2,"Esta pistola es un prototipo clasificado. Denunciada como robada. Y usted ha intentado abrirla."
-fries_officer_3,"Posesión de un prototipo robado. Queda detenido. Las manos sobre el mostrador."
-fries_muffle_1,"mf"
-fries_muffle_2,"mmf"
-fries_muffle_3,"mmmmf"
+fries_officer_greet,¡Es él! ¡Ha intentado DESMONTARME!
+fries_officer_1,Seguridad. Una baliza de emergencia corporativa ha saltado en esta dirección.
+fries_officer_2,Esta pistola es un prototipo clasificado. Denunciada como robada. Y usted ha intentado abrirla.
+fries_officer_3,Posesión de un prototipo robado. Queda detenido. Las manos sobre el mostrador.
+fries_muffle_1,mf
+fries_muffle_2,mmf
+fries_muffle_3,mmmmf
 fries_muzzled_1,"Eh, ¿qué me estás enroscando en el cañ…|¡Mmmf! ¡MMF mmf mmmf!"
 fries_muzzled_2,"No, no, la mordaza no, la mord…|Mmf. Mmmf mmf."
-fries_freed_1,"¡POR FIN! ¿Sabes lo que es hablar dentro de un calcetín?"
+fries_freed_1,¡POR FIN! ¿Sabes lo que es hablar dentro de un calcetín?
 fries_freed_2,"¡Ah! Ya respiro. Bueno, ¿por dónde iba? Ah, sí: eres idiota."
-fries_refund_name,"Cliente descontento"
-fries_refund_1,"¿Se acuerda de mí? La pistola que habla. Se la compré a usted."
-fries_refund_2,"Me insulta día y noche. Hizo llorar a mi madre. Quiero mis {0} créditos."
+fries_refund_name,Cliente descontento
+fries_refund_1,¿Se acuerda de mí? La pistola que habla. Se la compré a usted.
+fries_refund_2,Me insulta día y noche. Hizo llorar a mi madre. Quiero mis {0} créditos.
 fries_refund_choice_pay,"[Reembolsarle ({0} créditos, recuperar el arma)]"
-fries_refund_choice_refuse,"[Sin reembolsos]"
-fries_refund_paid,"Gracias. Y suerte con ese trasto."
-fries_refund_refused,"Muy bien. ¡Pues quédese TAMBIÉN con esto! Le contaré a todo el mundo cómo trata a sus clientes."
-fries_refund_refused_keep,"Muy bien. Entonces me la quedo. Y le contaré a todo el mundo cómo trata a sus clientes."
+fries_refund_choice_refuse,[Sin reembolsos]
+fries_refund_paid,Gracias. Y suerte con ese trasto.
+fries_refund_refused,Muy bien. ¡Pues quédese TAMBIÉN con esto! Le contaré a todo el mundo cómo trata a sus clientes.
+fries_refund_refused_keep,Muy bien. Entonces me la quedo. Y le contaré a todo el mundo cómo trata a sus clientes.
 fries_refund_dumped,"¡AY! ¡Me ha TIRADO!|Ahora estoy toda agrietada. ¿Contento, imbécil?"
-fries_refund_broke,"¿Ni siquiera puede devolverme el dinero? Olvídelo. Me la quedo… de momento."
-fries_refund_noroom,"¿No le queda sitio para guardarla? Entonces me la quedo. Guárdese el dinero."
+fries_refund_broke,¿Ni siquiera puede devolverme el dinero? Olvídelo. Me la quedo… de momento.
+fries_refund_noroom,¿No le queda sitio para guardarla? Entonces me la quedo. Guárdese el dinero.
 fries_refund_back,"Vaya, vaya. Sabía que volverías arrastrándote, imbécil."
-shop_vex_fries_claim,"Vino un trajeado preguntando por una pistola que habla. No le dije nada. Mañana irá a tu tienda."
+shop_vex_fries_claim,Vino un trajeado preguntando por una pistola que habla. No le dije nada. Mañana irá a tu tienda.
 # ---- Filament die (ChemFilament.cs, lot chemfilament) ----
-gsx_filament_die_name,"Hilera para filamento"
+gsx_filament_die_name,Hilera para filamento
 gsx_filament_die_desc,"Hilera de extrusión para bioplástico. Sobre un recipiente con Nutrifruta de la mezcladora y algo de ácido, secado en el vaporizador, saca Filamentos 3D."
-gsx_filament_die_wet,"Hilera para filamento: filamento x{0} al secarse (Vaporizador)"
+gsx_filament_die_wet,Hilera para filamento: filamento x{0} al secarse (Vaporizador)
 gsx_filament_die_acid,"Hilera para filamento: filamento x{0}, falta algo de ácido"
 gsx_filament_die_ready,"Hilera para filamento: listo, filamento x{0}"
 # ---- Mécène (lot patron, GSX_PATRON) ----
-patron_name,"El Mecenas"
+patron_name,El Mecenas
 patron_intro_1,"Así que el local ya es tuyo. Enhorabuena, armero."
-patron_intro_2,"Colecciono armas finas. No para disparar. Para guardarlas."
+patron_intro_2,Colecciono armas finas. No para disparar. Para guardarlas.
 patron_intro_3,"Mi colección tiene cuatro círculos. Cuanto más rico seas, más alto subirás."
 patron_intro_4,"Una pieza por visita. Pago lo que vale, y la mitad más."
-patron_intro_5,"Aquí tienes mi lista. Vuelvo en unos días."
-patron_nightlog,"El Mecenas pasará hoy a por una pieza de su colección."
+patron_intro_5,Aquí tienes mi lista. Vuelvo en unos días.
+patron_nightlog,El Mecenas pasará hoy a por una pieza de su colección.
 patron_ask_1,"Un arma de {0}, nueva. Un modelo que aún no tenga."
 patron_ask_3,"Un arma con incrustación de oro, estilo por encima de {0}. Un modelo que aún no tenga."
 patron_ask_2,"La serie continúa: un arma de {0}, nueva."
 patron_ask_4,"La joya de mi colección: una Malorian o una Aurora, nueva."
 patron_ask_4_rare,"La joya de mi colección: una Malorian, una Aurora, o una Lancet, Stampede o Bastion, nueva."
-patron_hello_1,"Vengo a por mi pieza."
-patron_hello_2,"Veamos qué me has encontrado."
-patron_hello_3,"Mi colección espera. Enséñamela."
-patron_row_maker,"Fabricante: {0}"
-patron_row_new,"Estado: nuevo"
-patron_row_model,"Un modelo que aún no está en su colección"
-patron_row_inlay,"Incrustación de oro montada"
-patron_row_crown,"Una pieza de colección"
-patron_row_ok,"Digna de su colección"
-patron_later,"El Mecenas volverá el día {0}."
-patron_circle_done,"Círculo {0} de la colección del Mecenas completado: sube tu reputación entre los supranivelenses y recibes una pieza de colección."
-gsx_patron_slip_name,"Lista del Mecenas"
-gsx_patron_slip_desc,"Las piezas que el Mecenas quiere para su colección."
-patron_slip_title,"Colección del Mecenas"
+patron_hello_1,Vengo a por mi pieza.
+patron_hello_2,Veamos qué me has encontrado.
+patron_hello_3,Mi colección espera. Enséñamela.
+patron_row_maker,Fabricante: {0}
+patron_row_new,Estado: nuevo
+patron_row_model,Un modelo que aún no está en su colección
+patron_row_inlay,Incrustación de oro montada
+patron_row_crown,Una pieza de colección
+patron_row_ok,Digna de su colección
+patron_later,El Mecenas volverá el día {0}.
+patron_circle_done,Círculo {0} de la colección del Mecenas completado: sube tu reputación entre los supranivelenses y recibes una pieza de colección.
+gsx_patron_slip_name,Lista del Mecenas
+gsx_patron_slip_desc,Las piezas que el Mecenas quiere para su colección.
+patron_slip_title,Colección del Mecenas
 patron_slip_circle,"Círculo {0}, pieza {1} de {2}"
-patron_slip_wait,"Solo viene si tu riqueza total estimada llega a {0} créditos."
-patron_slip_next,"Próxima visita: día {0}."
-patron_slip_after,"Círculo {0}: riqueza total estimada de {1} créditos."
+patron_slip_wait,Solo viene si tu riqueza total estimada llega a {0} créditos.
+patron_slip_next,Próxima visita: día {0}.
+patron_slip_after,Círculo {0}: riqueza total estimada de {1} créditos.
 patron_slip_done,"Mi colección está completa. Gracias, armero. Los supranivelenses ya conocen tu nombre."
-patron_auction_title,"Sala de subastas del Mecenas"
-patron_auction_intro,"Subasta del sábado por la noche. Entrada: {0} créditos. Los lotes que ganes se entregan en tu tienda."
-patron_auction_enter,"Pagar la entrada ({0})"
+patron_auction_title,Sala de subastas del Mecenas
+patron_auction_intro,Subasta del sábado por la noche. Entrada: {0} créditos. Los lotes que ganes se entregan en tu tienda.
+patron_auction_enter,Pagar la entrada ({0})
 patron_auction_lot,Lote {0} / {1} · estimación {2}
 patron_auction_bid,Levantar la paleta: {0}
-patron_auction_closed,"Paga la entrada para pujar."
-patron_auction_open,"Precio de salida: {0}."
-patron_auction_rival,"Un coleccionista puja {0}."
-patron_auction_won,"Adjudicado a ti por {0}."
-patron_auction_won_before,"Adjudicado a ti."
+patron_auction_closed,Paga la entrada para pujar.
+patron_auction_open,Precio de salida: {0}.
+patron_auction_rival,Un coleccionista puja {0}.
+patron_auction_won,Adjudicado a ti por {0}.
+patron_auction_won_before,Adjudicado a ti.
 patron_auction_yours,tuyo
 patron_auction_theirs,del coleccionista
 patron_auction_start,precio de salida
@@ -794,257 +797,257 @@ patron_auction_twice,A las dos...
 patron_auction_sold,¡Adjudicado!
 patron_auction_stamp,VENDIDO
 patron_auction_pass,Paso.
-patron_auction_no_cash,"No tienes créditos suficientes: hacen falta {0}."
-patron_auction_delivered,"Tus lotes de la subasta han llegado a la tienda."
-patron_auction_refund,"Un lote de la subasta ya no se puede entregar: se te devuelven {0} créditos."
-patron_auction_slip_later,"Sala de subastas: su invitación llegará con el círculo III."
+patron_auction_no_cash,No tienes créditos suficientes: hacen falta {0}.
+patron_auction_delivered,Tus lotes de la subasta han llegado a la tienda.
+patron_auction_refund,Un lote de la subasta ya no se puede entregar: se te devuelven {0} créditos.
+patron_auction_slip_later,Sala de subastas: su invitación llegará con el círculo III.
 patron_auction_slip,"Sala de subastas: los sábados por la noche, la próxima el día {0}. Entrada: {1} créditos."
-patron_auction_nightlog,"La sala de subastas del Mecenas celebra su subasta esta noche (entrada: {0} créditos)."
-patron_gallery_head,"Galería del Mecenas: {0} de {1} piezas expuestas."
-patron_gallery_bonus,"Hay visitantes que han visto allí tu trabajo: un ciudadano supranivelense viene a comprar un arma cada {0} días."
+patron_auction_nightlog,La sala de subastas del Mecenas celebra su subasta esta noche (entrada: {0} créditos).
+patron_gallery_head,Galería del Mecenas: {0} de {1} piezas expuestas.
+patron_gallery_bonus,Hay visitantes que han visto allí tu trabajo: un ciudadano supranivelense viene a comprar un arma cada {0} días.
 patron_gallery_none,"En cuanto completes un círculo, los visitantes de su galería vendrán a tu tienda."
 patron_gallery_nightlog,"Un visitante de la galería del Mecenas, impresionado por tu trabajo, viene hoy a comprar un arma."
-guide_patron_h,"El Mecenas"
+guide_patron_h,El Mecenas
 guide_patron_list,"Cuando el local es tuyo, el Mecenas deja su lista en el mostrador: la pieza que quiere, su próxima visita y la riqueza que espera."
 guide_patron_circles,"Cuatro círculos, abiertos por tu riqueza total estimada: 15 000, 40 000, 100 000, 175 000. Cada uno completado sube tu reputación supranivelense y trae una pieza de colección."
 guide_patron_auction,"Desde el círculo III, su sala de subastas abre los sábados por la noche: entrada de pago, tres lotes, pujas contra un coleccionista. Los lotes que ganes se entregan en la tienda."
 guide_patron_gallery,"Su galería expone las piezas que le entregaste. Cada círculo completado trae visitantes más a menudo: un ciudadano supranivelense que compra un arma cada 7, 6, 5 y luego 4 días."
 guide_patron_fee,"La entrada cuesta 2000, luego 3500 en el círculo IV y 5000 con la colección completa, y el viaje ocupa tu salida de la noche. El coleccionista suele pujar muy por encima de la estimación."
-gsx_chem_capsule_name,"Cápsula de carga"
-gsx_chem_capsule_desc,"Úsala en un recipiente para sacar 25 mL y luego en munición: la mezcla da un rasgo a 5 cartuchos."
-gsx_chem_round_22_name,"Munición de fusil corto (22 mm)"
-gsx_chem_round_10_name,"Munición del calibre 10"
-gsx_chem_round_45_name,"Munición .45 AFP"
-gsx_chem_round_12_name,"Munición del calibre 12"
-gsx_chem_round_flavor,"Cartuchos cargados con un compuesto químico. Ninguna tienda legal los vende."
-chem_round_named,"{0} ({1})"
+gsx_chem_capsule_name,Cápsula de carga
+gsx_chem_capsule_desc,Úsala en un recipiente para sacar 25 mL y luego en munición: la mezcla da un rasgo a 5 cartuchos.
+gsx_chem_round_22_name,Munición de fusil corto (22 mm)
+gsx_chem_round_10_name,Munición del calibre 10
+gsx_chem_round_45_name,Munición .45 AFP
+gsx_chem_round_12_name,Munición del calibre 12
+gsx_chem_round_flavor,Cartuchos cargados con un compuesto químico. Ninguna tienda legal los vende.
+chem_round_named,{0} ({1})
 chem_trait_join,", "
-chem_trait_tranquilizer,"tranquilizante"
-chem_trait_toxic,"tóxica"
-chem_trait_incendiary,"incendiaria"
-chem_trait_corrosive,"corrosiva"
-chem_round_room,"Admite un rasgo más (cápsula de carga)."
-chem_round_full,"No admite más rasgos."
-chem_container_line,"Cápsula de carga: {0}"
-chem_capsule_empty,"Vacía. Úsala en un recipiente con 25 mL de una mezcla (Manual del armero)."
-chem_capsule_charged,"{0}: quedan {1} dosis."
-chem_capsule_clash,"No se combina con: {0}."
-chem_buyer_greeting_incendiary,"Necesito balas que prendan fuego a las cosas. ¿Tienes?"
-chem_buyer_greeting_toxic,"El trabajo discreto pide balas tóxicas. ¿Las haces tú?"
-chem_buyer_greeting_tranquilizer,"Mis contratos pagan el doble si el objetivo llega vivo. ¿Balas tranquilizantes?"
+chem_trait_tranquilizer,tranquilizante
+chem_trait_toxic,tóxica
+chem_trait_incendiary,incendiaria
+chem_trait_corrosive,corrosiva
+chem_round_room,Admite un rasgo más (cápsula de carga).
+chem_round_full,No admite más rasgos.
+chem_container_line,Cápsula de carga: {0}
+chem_capsule_empty,Vacía. Úsala en un recipiente con 25 mL de una mezcla (Manual del armero).
+chem_capsule_charged,{0}: quedan {1} dosis.
+chem_capsule_clash,No se combina con: {0}.
+chem_buyer_greeting_incendiary,Necesito balas que prendan fuego a las cosas. ¿Tienes?
+chem_buyer_greeting_toxic,El trabajo discreto pide balas tóxicas. ¿Las haces tú?
+chem_buyer_greeting_tranquilizer,Mis contratos pagan el doble si el objetivo llega vivo. ¿Balas tranquilizantes?
 chem_buyer_greeting_corrosive,"Dicen que vendes balas corrosivas. Cerraduras, puertas, gente: me da igual."
-chem_buyer_budget,"Tengo {0} créditos para munición {1}."
-chem_buyer_right,"Eso es lo que busco."
-chem_buyer_wrong,"Eso no. Solo munición {0}."
-chem_buyer_premium,"Prima de munición especial"
-guide_chem_h,"Munición química"
+chem_buyer_budget,Tengo {0} créditos para munición {1}.
+chem_buyer_right,Eso es lo que busco.
+chem_buyer_wrong,Eso no. Solo munición {0}.
+chem_buyer_premium,Prima de munición especial
+guide_chem_h,Munición química
 guide_chem_capsule,"Cápsula de carga (Vex, contrato I): úsala en un recipiente con 25 mL de una mezcla y luego en munición normal. Una carga = 5 cartuchos."
-guide_chem_mixes,"Tranquilizante: extracto de amanita onírica 30 %\nTóxica: extracto de amanita sombría 30 %\nIncendiaria: alcohol 40 % + coagulante de grasas 15 %\nCorrosiva: ácido 60 %"
+guide_chem_mixes,Tranquilizante: extracto de amanita onírica 30 %\nTóxica: extracto de amanita sombría 30 %\nIncendiaria: alcohol 40 % + coagulante de grasas 15 %\nCorrosiva: ácido 60 %
 guide_chem_rounds,"Munición normal del 22, 10, .45 y 12. Cada rasgo añade valor y contrabando. Los compradores de munición la aceptan; un comprador especial paga más por el rasgo que pide."
-guide_chem_rules,"Dos rasgos por cartucho. La tranquilizante no admite otro; incendiaria y tóxica no se combinan."
-guide_fil_h,"Filamentos 3D"
-guide_fil_blend,"Pon Nutrifrutas en la mezcladora: el recipiente se llena de almidón y agua. Añade algo de ácido."
-guide_fil_dry,"Seca el recipiente en el vaporizador: quita 300 mL de agua o más por noche."
+guide_chem_rules,Dos rasgos por cartucho. La tranquilizante no admite otro; incendiaria y tóxica no se combinan.
+guide_fil_h,Filamentos 3D
+guide_fil_blend,Pon Nutrifrutas en la mezcladora: el recipiente se llena de almidón y agua. Añade algo de ácido.
+guide_fil_dry,Seca el recipiente en el vaporizador: quita 300 mL de agua o más por noche.
 guide_fil_die,"Hilera para filamento (Vex, contrato I): úsala en el recipiente seco. 25 mL de almidón + 2 mL de ácido = 1 filamento."
-guide_fil_note,"Pasa el cursor por el recipiente: indica cuántos filamentos dará o qué falta."
+guide_fil_note,Pasa el cursor por el recipiente: indica cuántos filamentos dará o qué falta.
 # ---- Armer un camp (lot factionarms, GSX_FACTION_ARMS) ----
-arms_rev_title,"Herramientas de jardín"
+arms_rev_title,Herramientas de jardín
 arms_rev_desc_1,"Herramientas de jardín nuevas, pequeñas para el bolsillo."
 arms_rev_desc_2,"Herramientas de jardín más robustas, que duren."
-arms_rev_desc_3,"Herramientas pesadas para la gran cosecha. Sin preguntas."
-arms_sec_title,"Requisición de material"
-arms_sec_desc_1,"Requisa: armas cortas no letales para las patrullas."
-arms_sec_desc_2,"Requisa: armas cortas reglamentarias para los reclutas."
-arms_sec_desc_3,"Requisa: armas largas para los equipos de respuesta."
-arms_bm_title,"Pedido al por mayor"
-arms_bm_desc_1,"Un comprador quiere pistolas baratas. No preguntes."
+arms_rev_desc_3,Herramientas pesadas para la gran cosecha. Sin preguntas.
+arms_sec_title,Requisición de material
+arms_sec_desc_1,Requisa: armas cortas no letales para las patrullas.
+arms_sec_desc_2,Requisa: armas cortas reglamentarias para los reclutas.
+arms_sec_desc_3,Requisa: armas largas para los equipos de respuesta.
+arms_bm_title,Pedido al por mayor
+arms_bm_desc_1,Un comprador quiere pistolas baratas. No preguntes.
 arms_bm_desc_2,"Un grupo de abajo quiere gran calibre, barato."
 arms_bm_desc_3,"Gran cliente. Revólveres pesados, y no olvida."
 arms_desc_note,"Se toman de tu tienda, accesorios incluidos."
-arms_rev_nightlog,"La Revolución ha recogido tus armas. Seguridad se ha enterado."
-arms_sec_nightlog,"Seguridad ha recogido tus armas. La Revolución y el Mercado negro se han enterado."
-arms_bm_nightlog,"El comprador de Vex ha recogido tus armas. Seguridad se ha enterado."
+arms_rev_nightlog,La Revolución ha recogido tus armas. Seguridad se ha enterado.
+arms_sec_nightlog,Seguridad ha recogido tus armas. La Revolución y el Mercado negro se han enterado.
+arms_bm_nightlog,El comprador de Vex ha recogido tus armas. Seguridad se ha enterado.
 arms_rev_news_1,"Se dice en los niveles inferiores que los jardineros de la Revolución tienen herramientas nuevas, y los bolsillos tan cargados que se nota."
-arms_rev_news_2,"En las paredes de los niveles inferiores aparece una y otra vez una flor pintada sobre una pistola. Dicen que los jardines ya están bien equipados."
-arms_rev_news_3,"En los niveles inferiores se habla de los jardines de la Revolución como de un ejército. La mayoría de sus herramientas salieron de tu taller."
-arms_sec_news_1,"Algunos agentes de Seguridad llevan armas que conoces bien. Tus lotes de requisición ya se están repartiendo."
-arms_sec_news_2,"Dicen que la oficina de requisiciones de Seguridad ya no se queja de su armería. Eso es obra de tus armas."
-arms_sec_news_3,"Dicen que buena parte de las armas cortas de Seguridad sale ya de tu taller. No a todos tus clientes les gusta."
-arms_bm_news_1,"Tus armas aparecen en los puestos del Mercado negro. Vex dice que se venden solas."
-arms_bm_news_2,"Los compradores del Mercado negro piden tus armas por su nombre. Vex se lleva el mérito."
-arms_bm_news_3,"Pocos tratos del Mercado negro se cierran ya sin una de tus armas. Vex dice que eres su mejor proveedor."
-arms_epilogue_nightlog_rev,"Un enviado de la Revolución pasará hoy por tu tienda."
-arms_epilogue_nightlog_sec,"Un agente de Seguridad pasará hoy por tu tienda."
-arms_epilogue_nightlog_bm,"Vex pasará hoy por tu tienda. No ha dicho por qué."
-arms_epilogue_rev_1,"La mitad de las armas de los niveles inferiores salieron de tus impresoras."
-arms_epilogue_rev_2,"Cada célula recibió su parte. Nadie más quería vendernos."
-arms_epilogue_rev_3,"Esto es de parte de todos. <u>La Revolución seguirá moviéndose por esta estación.</u>"
-arms_epilogue_sec_1,"La Comandancia revisó los registros de suministro. Tu nombre sale en casi todos."
-arms_epilogue_sec_2,"Hacía años que los niveles inferiores no estaban tan tranquilos."
-arms_epilogue_sec_3,"Una carta del comisario. <u>Seguridad no olvidará quién la abasteció.</u>"
-arms_epilogue_bm_1,"Vaya. Elegiste mi bando."
-arms_epilogue_bm_2,"Medio negocio de aquí abajo pasa por gente que armaste tú."
+arms_rev_news_2,En las paredes de los niveles inferiores aparece una y otra vez una flor pintada sobre una pistola. Dicen que los jardines ya están bien equipados.
+arms_rev_news_3,En los niveles inferiores se habla de los jardines de la Revolución como de un ejército. La mayoría de sus herramientas salieron de tu taller.
+arms_sec_news_1,Algunos agentes de Seguridad llevan armas que conoces bien. Tus lotes de requisición ya se están repartiendo.
+arms_sec_news_2,Dicen que la oficina de requisiciones de Seguridad ya no se queja de su armería. Eso es obra de tus armas.
+arms_sec_news_3,Dicen que buena parte de las armas cortas de Seguridad sale ya de tu taller. No a todos tus clientes les gusta.
+arms_bm_news_1,Tus armas aparecen en los puestos del Mercado negro. Vex dice que se venden solas.
+arms_bm_news_2,Los compradores del Mercado negro piden tus armas por su nombre. Vex se lleva el mérito.
+arms_bm_news_3,Pocos tratos del Mercado negro se cierran ya sin una de tus armas. Vex dice que eres su mejor proveedor.
+arms_epilogue_nightlog_rev,Un enviado de la Revolución pasará hoy por tu tienda.
+arms_epilogue_nightlog_sec,Un agente de Seguridad pasará hoy por tu tienda.
+arms_epilogue_nightlog_bm,Vex pasará hoy por tu tienda. No ha dicho por qué.
+arms_epilogue_rev_1,La mitad de las armas de los niveles inferiores salieron de tus impresoras.
+arms_epilogue_rev_2,Cada célula recibió su parte. Nadie más quería vendernos.
+arms_epilogue_rev_3,Esto es de parte de todos. <u>La Revolución seguirá moviéndose por esta estación.</u>
+arms_epilogue_sec_1,La Comandancia revisó los registros de suministro. Tu nombre sale en casi todos.
+arms_epilogue_sec_2,Hacía años que los niveles inferiores no estaban tan tranquilos.
+arms_epilogue_sec_3,Una carta del comisario. <u>Seguridad no olvidará quién la abasteció.</u>
+arms_epilogue_bm_1,Vaya. Elegiste mi bando.
+arms_epilogue_bm_2,Medio negocio de aquí abajo pasa por gente que armaste tú.
 arms_epilogue_bm_3,"Quédate esto. <u>No olvido quién estuvo de mi lado, y yo me quedo mi tienda.</u>"
-gsx_faction_letter_name,"Carta sellada"
-gsx_faction_letter_desc,"Una carta de la facción a la que armaste."
+gsx_faction_letter_name,Carta sellada
+gsx_faction_letter_desc,Una carta de la facción a la que armaste.
 arms_letter_title_rev,"A la tienda, de parte de la Revolución"
-arms_letter_title_sec,"Seguridad: carta de agradecimiento"
-arms_letter_title_bm,"De Vex"
-arms_letter_body_rev,"Las armas que nos vendiste sostuvieron los niveles inferiores. Sabemos quién nos armó cuando nadie más quiso hacerlo."
+arms_letter_title_sec,Seguridad: carta de agradecimiento
+arms_letter_title_bm,De Vex
+arms_letter_body_rev,Las armas que nos vendiste sostuvieron los niveles inferiores. Sabemos quién nos armó cuando nadie más quiso hacerlo.
 arms_letter_body_sec,"En nombre de la Comandancia, gracias por tus servicios a Seguridad. Tu material abasteció a nuestros agentes cuando más lo necesitábamos."
 arms_letter_body_bm,"Podrías haberle vendido a cualquiera. Le vendiste a mi gente, y ahora esta cubierta funciona con nuestros tratos. No te pongas sentimental. V."
-guide_arms_h,"Armar a un bando"
+guide_arms_h,Armar a un bando
 guide_arms_lots,"Desde el día 10, con los pedidos del mercado, la Revolución, Seguridad (con el permiso de armas de ese rango) y el Mercado negro publican lotes de armas en tu PC."
-guide_arms_pay,"Un lote paga menos de lo que cuesta fabricar las armas, pero sube tu reputación con ese bando y la baja con su enemigo."
+guide_arms_pay,"Un lote paga menos que la venta en mostrador (cubre aproximadamente el coste de fabricación), pero sube tu reputación con ese bando y la baja con su enemigo."
 guide_arms_end,"Cuando compres la tienda, el bando al que más armaste vendrá a darte las gracias."
 guide_arms_note,"Un lote se lleva las primeras armas de ese modelo que encuentre en la tienda, accesorios incluidos: entrégalo cuando solo te queden las armas del pedido."
 # ---- Uncapped guns (Uncapped.cs, lot holdout) ----
-gsx_renegade_name,"Renegado (sin límite)"
+gsx_renegade_name,Renegado (sin límite)
 gsx_renegade_desc,"Un arma de alta gama muy inestable y, sobre todo, muy ilegal. Una pistola del calibre .45 AFP con un regulador de retroceso de Hypertech sin sus seguros."
 gsx_renegade_flavor,"Pega más fuerte y con más precisión que cualquier pistola de la estación, cuando no se encasquilla. Nadie repara lo que nadie puede tener."
-gsx_maelstrom_name,"Maelstrom (sin límite)"
+gsx_maelstrom_name,Maelstrom (sin límite)
 gsx_maelstrom_desc,"Un arma de alta gama muy inestable y, sobre todo, muy ilegal. Una escopeta automática del calibre 12 con un alimentador de Hypertech sin regulador."
 gsx_maelstrom_flavor,"Vacía el tubo más rápido de lo que debería cualquier escopeta, hasta que el alimentador se sobrecalienta. Seguridad no multa a su dueño: lo detiene."
-uncapped_dealer_name,"Traficante de armas"
-uncapped_dealer_1,"En el mercado negro dicen que sabes callarte. Vamos a hacerlo rápido."
+uncapped_dealer_name,Traficante de armas
+uncapped_dealer_1,En el mercado negro dicen que sabes callarte. Vamos a hacerlo rápido.
 uncapped_dealer_2,"Una pieza, sin límite. Si te pillan con ella, no hay multa: hay celda. El precio es el que es."
-uncapped_buyer_name,"Intermediario del mercado negro"
-uncapped_buyer_1,"Me han dicho que tienes material sin límite. Mis clientes pagan bien por ese tipo de pieza."
-uncapped_buyer_2,"Tengo {0} créditos y pago una prima. Solo piezas sin límite."
-uncapped_buyer_premium,"Prima del mercado negro"
-guide_uncapped_h,"Armas sin límite"
+uncapped_buyer_name,Intermediario del mercado negro
+uncapped_buyer_1,Me han dicho que tienes material sin límite. Mis clientes pagan bien por ese tipo de pieza.
+uncapped_buyer_2,Tengo {0} créditos y pago una prima. Solo piezas sin límite.
+uncapped_buyer_premium,Prima del mercado negro
+guide_uncapped_h,Armas sin límite
 guide_uncapped_rule,"Contrabando (crítico): ningún permiso las cubre. Mucho más potentes que cualquier otra arma, pero casi sin fiabilidad y difíciles de reparar."
 guide_uncapped_where,"Sin chip. Un traficante de armas trae una cuando el mercado negro confía en ti (reputación 60), y Vex tiene una las noches de inventario especial desde el rango III."
 guide_uncapped_sell,"Mientras tengas una, puede venir un intermediario del mercado negro a comprarla, con una prima sobre el precio con margen."
 guide_uncapped_risk,"Si una inspección la encuentra: arresto, salvo que tengas amigos poderosos. Cada venta es un delito de tráfico de armas calculado sobre el precio con margen."
 # ---- Limited chips (LimitedChip.cs, lot limitedchip) ----
 limited_chip_name,"{0}, copia limitada"
-limited_chip_desc,"Una copia barata de un plano para impresora 3D. Se desgasta con cada impresión y no sirve una vez gastada."
-limited_chip_spent,"una copia sin gastar"
-limited_chip_bagged,"una copia fuera de su bolsa"
-guide_limited_h,"Copias limitadas"
+limited_chip_desc,Una copia barata de un plano para impresora 3D. Se desgasta con cada impresión y no sirve una vez gastada.
+limited_chip_spent,una copia sin gastar
+limited_chip_bagged,una copia fuera de su bolsa
+guide_limited_h,Copias limitadas
 guide_limited_copies,"Copias limitadas (Vex, hasta el contrato II): Warden-10 desde el principio, Viper .22 y Gatillo de competición con el contrato I. A mitad de precio del chip, para 3 impresiones (armas) o 4 (gatillo)."
 guide_limited_bag,"Se venden en una bolsa: haz doble clic para abrirla; antes, la impresora la rechaza. Cada impresión terminada quita un punto de durabilidad."
 guide_limited_note,"Gastada, una copia ya no imprime y solo vale una décima parte de su valor. Dos copias cuestan lo mismo que el chip, que nunca se desgasta."
-guide_range_h,"Galería de tiro de Vex"
+guide_range_h,Galería de tiro de Vex
 guide_range_test,"Red Wild, tras el contrato II (400). Vex pasa al día siguiente; luego haz clic en ella en su armería y elige el arma que probar."
 guide_range_game,"15 créditos y una bala, tuya o de Vex. 10 blancos caen uno a uno: dispara con el ratón. 3 civiles cuestan 2 puntos cada uno; 3 aciertos seguidos suman 1."
 guide_range_mark,"Bronce, plata u oro: un sello de +5 / +10 / +15 % del valor del arma. Los umbrales dependen del arma. Se guarda tu mejor puntuación con cada arma; Vex tiene la suya para batir."
-guide_fries_h,"FR1-T0"
+guide_fries_h,FR1-T0
 guide_fries_case,"En el expositor, FR1-T0 delata a gritos a cíbers disfrazados y delincuentes buscados: su riesgo vuelve al 100 %."
-guide_fries_screw,"No se puede desmontar: dos avisos y su baliza de emergencia llama a Seguridad."
-guide_fries_muffle,"Un silenciador ahoga sus frases."
-guide_samm_h,"Fusil de chatarra y Filo de la Liberación"
-guide_samm_pipe,"Fusil de chatarra: un .22 artesanal de rango I. Un habitante de los Niveles inferiores que vende un arma a veces trae uno (20 %); una búsqueda en el Vertedero rara vez encuentra uno en estado Mala (1 %)."
+guide_fries_screw,No se puede desmontar: dos avisos y su baliza de emergencia llama a Seguridad.
+guide_fries_muffle,Un silenciador ahoga sus frases.
+guide_samm_h,Fusil de chatarra y Filo de la Liberación
+guide_samm_pipe,Fusil de chatarra: un .22 artesanal de rango I. Un habitante de los Niveles inferiores que vende un arma a veces trae uno (20 %); una búsqueda en el Vertedero rara vez encuentra uno en estado Mala (1 %).
 guide_samm_edge,"Filo de la Liberación: una katana de rango III. Con Botín reclamado, los saqueadores de la Revolución a veces traen una (15 %)."
 guide_samm_request,"Con Pedidos para la Revolución, dos días después de que un saqueador ofrezca la hoja, una célula de la Revolución la pide en el PC de la tienda: 500 créditos, 7 días."
-guide_finish_h,"Acabados"
-guide_finish_menu,"Clic derecho en un arma y luego Configurar: elige un acabado desbloqueado. Gratis y solo estético: sin bonus de estilo ni de valor."
+guide_finish_h,Acabados
+guide_finish_menu,Clic derecho en un arma y luego Configurar: elige un acabado desbloqueado. Gratis y solo estético: sin bonus de estilo ni de valor.
 guide_finish_camos,"Cada modelo tiene los suyos: véndelo a clientes para desbloquear sus 6 camuflajes uno tras otro (hasta 10 ventas, dos en estado Nuevo) y luego Oro."
 guide_finish_mastery,"Oro en 3 / 6 / 10 modelos desbloquea Diamante, Púlsar y Vacío en todas las armas con Oro."
-guide_finish_refused,"Un arma hecha sobre todo de piezas de color no admite acabado."
+guide_finish_refused,Un arma hecha sobre todo de piezas de color no admite acabado.
 # ---- Expertise d'armes anciennes (lot appraisal, GSX_APPRAISAL) ----
-appraisal_antique_type,"Revólveres antiguos"
-gsx_antique_guide_name,"Guía de tasación de revólveres antiguos"
-gsx_antique_guide_desc,"Una guía que te ayudará a determinar el valor de tasación de los revólveres antiguos."
-appraisal_guide_title,"Tasación de revólveres antiguos"
-appraisal_guide_base,"Valor base"
+appraisal_antique_type,Revólveres antiguos
+gsx_antique_guide_name,Guía de tasación de revólveres antiguos
+gsx_antique_guide_desc,Una guía que te ayudará a determinar el valor de tasación de los revólveres antiguos.
+appraisal_guide_title,Tasación de revólveres antiguos
+appraisal_guide_base,Valor base
 appraisal_guide_base_body,"El campo de tasación muestra el valor base del modelo. Suma o resta cada ajuste de abajo, en créditos."
-appraisal_guide_model,"{0} — {1} créditos"
-appraisal_guide_condition,"2. Estado"
-appraisal_guide_condition_body,"Consulta el estado en la información del revólver. Uno en buen estado puede verse igual que uno en excelente estado bajo la lupa."
-appraisal_guide_factor,"{0} — {1} créditos"
-appraisal_guide_series,"3. Sello de serie"
-appraisal_guide_series_body,"Busca el sello grabado en el armazón: un número romano o tantas estrellas del fabricante. Las primeras series valen más. Un número limado hace ilegible la serie."
-appraisal_guide_parts,"4. Piezas reemplazadas"
-appraisal_guide_parts_body,"Una empuñadura de madera clara y un tambor brillante indican que se han reemplazado piezas."
-appraisal_guide_original,"Piezas originales"
-appraisal_guide_replaced,"Piezas reemplazadas — {0} créditos"
-appraisal_guide_example,"Ejemplo de tasación"
+appraisal_guide_model,{0} — {1} créditos
+appraisal_guide_condition,2. Estado
+appraisal_guide_condition_body,Consulta el estado en la información del revólver. Uno en buen estado puede verse igual que uno en excelente estado bajo la lupa.
+appraisal_guide_factor,{0} — {1} créditos
+appraisal_guide_series,3. Sello de serie
+appraisal_guide_series_body,Busca el sello grabado en el armazón: un número romano o tantas estrellas del fabricante. Las primeras series valen más. Un número limado hace ilegible la serie.
+appraisal_guide_parts,4. Piezas reemplazadas
+appraisal_guide_parts_body,Una empuñadura de madera clara y un tambor brillante indican que se han reemplazado piezas.
+appraisal_guide_original,Piezas originales
+appraisal_guide_replaced,Piezas reemplazadas — {0} créditos
+appraisal_guide_example,Ejemplo de tasación
 appraisal_guide_example_body,"{0}, estado {1}, serie II, con piezas reemplazadas.\n{2} {3} {4} {5} = {6} créditos."
-appraisal_guide_make,"1. Fabricación"
+appraisal_guide_make,1. Fabricación
 appraisal_guide_make_body,"Un armazón de aleación de competición es claro y brillante. Una copia de contrabando es de fundición marrón, con poros y un número de serie torcido."
-appraisal_make_original,"Original"
-appraisal_make_alloy,"Aleación de competición"
-appraisal_make_copy,"Copia de contrabando"
-appraisal_guide_symbol,"Estrellas del fabricante: mismo valor"
-appraisal_guide_scrubbed,"Número limado — {0} créditos"
-appraisal_guide_addons,"5. Modificaciones"
+appraisal_make_original,Original
+appraisal_make_alloy,Aleación de competición
+appraisal_make_copy,Copia de contrabando
+appraisal_guide_symbol,Estrellas del fabricante: mismo valor
+appraisal_guide_scrubbed,Número limado — {0} créditos
+appraisal_guide_addons,5. Modificaciones
 appraisal_guide_addons_body,"Un martillo y un gatillo nuevos y brillantes, o un cañón con orificios y una mira verde. Estas bonificaciones se suman."
-appraisal_addon_trigger,"Martillo y gatillo de competición"
-appraisal_addon_ported,"Cañón perforado y mira de tritio"
-appraisal_guide_sets,"6. Combinaciones"
+appraisal_addon_trigger,Martillo y gatillo de competición
+appraisal_addon_ported,Cañón perforado y mira de tritio
+appraisal_guide_sets,6. Combinaciones
 appraisal_guide_sets_body,"Ciertas combinaciones aumentan el valor del revólver, además de los demás ajustes."
-appraisal_set_match,"Tirador de competición"
+appraisal_set_match,Tirador de competición
 appraisal_set_match_body,"Aleación de competición, martillo y gatillo de competición, cañón perforado, estado bueno o excelente, sin piezas reemplazadas."
-appraisal_set_museum,"Pieza de museo"
+appraisal_set_museum,Pieza de museo
 appraisal_set_museum_body,"Original, serie I legible, estado excelente, sin modificaciones ni piezas reemplazadas."
-appraisal_guide_minimum,"Valor mínimo"
+appraisal_guide_minimum,Valor mínimo
 appraisal_guide_minimum_body,"Sea cual sea su estado, un revólver antiguo vale al menos la mitad del valor base de su modelo."
-gsx_ammo_10_subsonic_name,"Munición del calibre 10 (subsónica)"
+gsx_ammo_10_subsonic_name,Munición del calibre 10 (subsónica)
 gsx_ammo_10_subsonic_flavor,"Balas pesadas del calibre 10 con poca carga, más lentas que el sonido: tras un silenciador, apenas un susurro. Nadie honrado las necesita."
-gsx_ammo_12_flechette_name,"Munición del calibre 12 (dardos)"
+gsx_ammo_12_flechette_name,Munición del calibre 12 (dardos)
 gsx_ammo_12_flechette_flavor,"Cada cartucho lleva un puñado de dardos de acero. Atraviesan blindajes, y lo que haya detrás. Hasta el mercado negro los vende en voz baja."
-ammochip_press_name,"Chip de impresora 3D: prensa ({0})"
-ammochip_press_desc,"Permite a la impresora fabricar {0}: {1} dan {2} cartuchos. No requiere módulo."
-ammochip_press_desc_metal,"Permite a la impresora fabricar {0}: {1} dan {2} cartuchos. Requiere el módulo de impresión de metales."
+ammochip_press_name,Chip de impresora 3D: prensa ({0})
+ammochip_press_desc,Permite a la impresora fabricar {0}: {1} dan {2} cartuchos. No requiere módulo.
+ammochip_press_desc_metal,Permite a la impresora fabricar {0}: {1} dan {2} cartuchos. Requiere el módulo de impresión de metales.
 guide_ammochips_presses,"Prensas de munición especial (Vex): del 22 no letal desde el principio; del calibre 10 no letal y perforante, del 22 perforante y del calibre 10 subsónica con el contrato II; calibre 12 de dardos con el contrato III. La perforante y los dardos gastan un lingote."
 guide_ammochips_rounds,"La munición subsónica (contrabando 2) y la de dardos (contrabando 3) se vende a los compradores de munición y al comprador que se queda tras un encargo, con el recargo de contrabando. Un permiso de armas del mismo nivel la cubre."
-guide_vchips_h,"Chips de objetos del juego"
+guide_vchips_h,Chips de objetos del juego
 guide_vchips_mods,"Vex vende chips para los accesorios del juego que no tenían, al rango del vendedor del juego: contratos I a III, los de subfusil y escopeta en el III."
 guide_vchips_guns,"Chips de armazón para la Centinela III (contrato II), la Pacificadora y la Escopeta de doble acción Rampart (contrato III). Módulos de impresora de metal y CNC; una pieza de arma convierte el armazón en un arma nueva."
-guide_vchips_note,"Los vendedores del juego siguen siendo más baratos por pieza: un chip se amortiza tras varias impresiones."
-guide_ammochips_h,"Munición especial"
+guide_vchips_note,Los vendedores del juego siguen siendo más baratos por pieza: un chip se amortiza tras varias impresiones.
+guide_ammochips_h,Munición especial
 # ---- Explosives (Explosives.cs, lot explosives, GSX_EXPLOSIVES) ----
-gsx_charge_mold_name,"Molde para cargas"
-gsx_charge_mold_desc,"Molde para cargas explosivas. Sobre un recipiente seco con agente reductor y algo de ácido, saca cargas en bruto."
-gsx_charge_mold_wet,"Molde para cargas: carga en bruto x{0} al secarse (Vaporizador)"
+gsx_charge_mold_name,Molde para cargas
+gsx_charge_mold_desc,"Llena un recipiente (no de vino) con agente reductor (25 mL) y ácido (10 mL) por cada carga en bruto, seca toda el agua en un vaporizador (0 mL) y arrastra este molde encima."
+gsx_charge_mold_wet,Molde para cargas: carga en bruto x{0} al secarse (Vaporizador)
 gsx_charge_mold_acid,"Molde para cargas: carga en bruto x{0}, falta ácido"
 gsx_charge_mold_ready,"Molde para cargas: lista, carga en bruto x{0}"
-gsx_raw_charge_name,"Carga en bruto"
-gsx_raw_charge_desc,"Una carga explosiva sin terminar. La Impresora 3D la acaba."
-gsx_improvised_charge_name,"Carga casera"
-gsx_improvised_charge_desc,"Un explosivo casero en una carcasa impresa. Más flojo que un explosivo plástico."
+gsx_raw_charge_name,Carga en bruto
+gsx_raw_charge_desc,"Una carga explosiva sin terminar. Úsala en una Impresora 3D con componentes electrónicos, filamento y un chip de carga casera o explosivo plástico."
+gsx_improvised_charge_name,Carga casera
+gsx_improvised_charge_desc,Un explosivo casero en una carcasa impresa. Más flojo que un explosivo plástico.
 explo_order_nightlog,"Vex ha enviado hoy a tu tienda a un comprador de {0} explosivos: paga bien, pero Seguridad se enterará."
-explo_order_hello,"Me manda Vex. Necesito explosivos."
-explo_order_budget,"Quiero {0}. Tengo {1} créditos."
-explo_order_right,"Esto servirá."
-explo_order_wrong,"Eso no. Solo explosivos."
-explo_order_premium,"Prima del encargo de Vex"
-shop_return_pending,"Tu tienda está llena. Vex guarda el resto de tus cosas. Haz sitio y abre la tienda para recibirlas."
-gsx_pipe_gun_name,"Fusil de chatarra"
-gsx_pipe_gun_desc,"Un arma artesanal de calibre .22 con restos de pintura en la culata."
-gsx_pipe_gun_flavor,"Todo chatarrero recuerda su primer fusil."
-gsx_liberation_edge_name,"Filo de la Liberación"
-gsx_liberation_edge_desc,"Una katana con el sello de Ninth Banner Forgeworks."
-gsx_liberation_edge_flavor,"Alguien pensó que bastaría con una espada."
-samm_edge_request_title,"La hoja del Noveno Estandarte"
-samm_edge_request_desc,"Buscamos la katana con el sello de Ninth Banner Forgeworks. Nuestra célula ofrece 500 créditos por recuperarla."
-samm_pipe_found,"Ha encontrado un fusil de chatarra desgastado."
+explo_order_hello,Me manda Vex. Necesito explosivos.
+explo_order_budget,Quiero {0}. Tengo {1} créditos.
+explo_order_right,Esto servirá.
+explo_order_wrong,Eso no. Solo explosivos.
+explo_order_premium,Prima del encargo de Vex
+shop_return_pending,Tu tienda está llena. Vex guarda el resto de tus cosas. Haz sitio y abre la tienda para recibirlas.
+gsx_pipe_gun_name,Fusil de chatarra
+gsx_pipe_gun_desc,Un arma artesanal de calibre .22 con restos de pintura en la culata.
+gsx_pipe_gun_flavor,Todo chatarrero recuerda su primer fusil.
+gsx_liberation_edge_name,Filo de la Liberación
+gsx_liberation_edge_desc,Una katana con el sello de Ninth Banner Forgeworks.
+gsx_liberation_edge_flavor,Alguien pensó que bastaría con una espada.
+samm_edge_request_title,La hoja del Noveno Estandarte
+samm_edge_request_desc,Buscamos la katana con el sello de Ninth Banner Forgeworks. Nuestra célula ofrece 500 créditos por recuperarla.
+samm_pipe_found,Ha encontrado un fusil de chatarra desgastado.
 # ---- Manual: explosives (lot explosives), underbarrel and impulse arms (lots masterkey, stun) ----
-guide_explo_h,"Explosivos"
-guide_explo_mold,"Molde para cargas (Vex, contrato II): úsalo en un recipiente seco con agente reductor y ácido. 25 mL + 10 mL = 1 carga en bruto."
+guide_explo_h,Explosivos
+guide_explo_mold,"Molde para cargas (Vex, contrato II): echa agente reductor (25 mL) + ácido (10 mL) por carga en bruto en una botella (no de vino), seca el agua en un vaporizador (0 mL) y arrastra el molde encima."
 guide_explo_charge,"Chip de carga casera (Vex, contrato II): 3 cargas en bruto, 1 componente electrónico, 1 filamento = 3 cargas."
 guide_explo_c4,"Chip de explosivo plástico (Vex, contrato III): 6 cargas en bruto, 2 componentes electrónicos, 2 filamentos = 2 explosivos plásticos, 2 noches."
 guide_explo_orders,"Contrabando 2 (cargas) y 3 (explosivo plástico). Desde el contrato III, Vex puede enviar a un comprador de 2 a 4: tráfico de armas."
-guide_gear_h,"Bajo el cañón e impulsos"
+guide_gear_h,Bajo el cañón e impulsos
 guide_gear_masterkey,"Escopeta bajo el cañón, calibre 12 (Vex, rango III): para armas largas como la Pacificadora y el Longsight. Potencia +55 %, ergonomía -60 %."
 guide_gear_impulse,"Armas de impulsos (chips de Vex, rangos I a III): Picana eléctrica improvisada, Porra de impulsos y pistola de impulsos. No son armas de fuego: sin permiso."
 guide_gear_taser,"Táser bajo el cañón (Vex, rango II): para armas largas como la Pacificadora y el Longsight. Estilo +15 %, ergonomía -15 %."
 guide_gear_melee,"Los compradores de armas cuerpo a cuerpo, tras un encargo, se las llevan. Contrabando: la Porra de impulsos (nivel 1) y un arma con Anulador de voltaje (nivel 2)."
-print_quality_value,"Calidad de impresión ({0} %)"
+print_quality_value,Calidad de impresión ({0} %)
 # ---- Lot supply ----
-vex_phone_choice_buyer_busy,"[Pedir un comprador de armas (ocupado {0} días más)]"
-vex_phone_choice_courier_busy,"[Pedir materiales (mensajero ocupado {0} días más)]"
+vex_phone_choice_buyer_busy,[Pedir un comprador de armas (ocupado {0} días más)]
+vex_phone_choice_courier_busy,[Pedir materiales (mensajero ocupado {0} días más)]
 vex_phone_courier_size,¿Un lote o dos?
 vex_phone_choice_lots_1,"[Un lote, mañana]"
-vex_phone_choice_lots_2,"[Dos lotes: mañana y pasado mañana]"
-vex_phone_courier_ok_2,"Hecho. Mi mensajero pasará mañana y pasado mañana."
+vex_phone_choice_lots_2,[Dos lotes: mañana y pasado mañana]
+vex_phone_courier_ok_2,Hecho. Mi mensajero pasará mañana y pasado mañana.
 supply_1_title,Proveedor de piezas I
 supply_2_title,Proveedor de piezas II
 supply_3_title,Proveedor de piezas III
 supply_desc,"Wild te pondrá en contacto con un proveedor de accesorios: cada noche, +{0} % de probabilidad de encontrar una caja de piezas en el mostrador trasero. Se suma a Proveedor generoso."
-supply_bought,"Este proveedor ya trabaja para ti."
+supply_bought,Este proveedor ya trabaja para ti.
 guide_7_card_supply,"Vex te da su tarjeta en la armería: marca el 8390. Tras un comprador, ese servicio queda ocupado 4 días; el mensajero vuelve a estar libre el día después de su última entrega."
 guide_7_courier_supply,"«Tráeme materiales»: un lote mañana, o dos lotes (mañana y pasado mañana). Compra pieza a pieza con sus precios +20 %, o todo el lote con un 15 % de descuento."
 gsx_finish_woodland,Bosque
@@ -1058,10 +1061,15 @@ gsx_finish_diamond,Diamante
 gsx_finish_pulsar,Púlsar
 gsx_finish_void,Vacío
 gsx_finish_none,Metal desnudo
-gsx_finish_refused,"Esta arma tiene sobre todo piezas de color: no admite acabados."
+gsx_finish_refused,Esta arma tiene sobre todo piezas de color: no admite acabados.
 gsx_finish_unlocked,Acabado desbloqueado
-gsx_finish_sell,"Vende esta arma {0} veces ({1}/{0})"
-gsx_finish_sell_new,"Vende esta arma {0} veces en estado {2} ({1}/{0})"
+gsx_finish_sell,Vende esta arma {0} veces ({1}/{0})
+gsx_finish_sell_new,Vende esta arma {0} veces en estado {2} ({1}/{0})
 gsx_finish_camos,Desbloquea los 6 camuflajes de esta arma
-gsx_finish_golds,"Consigue Oro en {0} armas ({1}/{0})"
+gsx_finish_golds,Consigue Oro en {0} armas ({1}/{0})
 gsx_finish_every_gold,todas las armas con Oro
+guide_credits_h,Créditos
+guide_credits_intro,"Gracias a todos los que juegan, comparten comentarios, proponen nuevas ideas y apoyan el mod."
+guide_credits_supporters,Apoyos
+guide_credits_supporters_v,Bangles
+guide_credits_note,Siempre 100 % gratis. Apoya el mod y aparece aquí: ko-fi.com/probablymazz

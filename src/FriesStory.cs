@@ -855,6 +855,7 @@ namespace GunsmithExpansion
                 OnClientChanged(before, lastBlueprint);
             }
 
+            if (pending == null && devLines.Count == 0 && heatCheckDay != today && !Fries.AnyOwned()) return;
             if (Fries.ScreenOpen() || FriesVoice.Talking) return;
             GameItemElement gun = FriesStory.Speaker() ?? (pending != null && Fries.IsShown(pendingFrom) ? pendingFrom : null);
             if (gun == null) return;

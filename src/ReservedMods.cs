@@ -60,39 +60,13 @@ namespace GunsmithExpansion
         /// <summary>True when a game attachment is taken off this gun at load (an older version let it in).</summary>
         internal static bool IsUnfit(string mod, string gun) => Array.Exists(UNFIT, u => u.mod == mod && u.gun == gun) || UnfitSlide(mod, gun);
 
-        /// <summary>Anything under a gun whose drawing already has an underbarrel part (Guns.BUILT_IN_UNDERBARREL).</summary>
-        private static bool UnfitUnderbarrel(GameItem item, string gun) =>
-            gun != null && item.IsTag(GunModHelper.MOD_UNDER_RAIL_TAG) && Array.IndexOf(Guns.BUILT_IN_UNDERBARREL, gun) >= 0;
-
-        /// <summary>Anything on the muzzle of a gun that takes none (Guns.NO_MUZZLE).</summary>
-        private static bool UnfitMuzzle(GameItem item, string gun) =>
-            gun != null && item.IsTag(GunModHelper.MOD_BARREL_TAG) && Array.IndexOf(Guns.NO_MUZZLE, gun) >= 0;
+        private static readonly string[] VANILLA_GUNS = { "printed_gun", "handmade_pistol", "heavy_handmade_pistol", "glock_receiver", "smg", "shotgun", "revolver", "stun_gun" };
 
         /// <summary>Polished slide on non-slide guns, the game's and ours only (other mods' guns keep theirs).</summary>
         private static bool UnfitSlide(string mod, string gun)
         {
             if (mod != GunMods.POLISHED_SLIDE || gun == null || Array.IndexOf(Guns.SLIDE_GUNS, gun) >= 0) return false;
             return gun.StartsWith("gsx_") || Array.IndexOf(VANILLA_GUNS, gun) >= 0;
-        }
-
-        private static readonly string[] VANILLA_GUNS = { "printed_gun", "handmade_pistol", "heavy_handmade_pistol", "glock_receiver", "smg", "shotgun", "revolver", "stun_gun" };
-
-        private static int ReliabilityPriority(string id)
-        {
-            if (id == GunMods.ALLOY_LINER) return 3;
-            if (id == GunMods.REINFORCED_FRAME) return 2;
-            return id == "internal_springs" || id == "internal_springs_improved" ? 1 : 0;
-        }
-
-        private static bool UnfitReliabilityPart(GameItem item, GameItem gun)
-        {
-            int priority = ReliabilityPriority(item.identifier);
-            if (priority == 0 || gun == null || !gun.IsTag("ADV_GUN_TAG")) return false;
-            foreach (GameItem attached in gun.FindAllChildItems())
-            {
-                if (attached != null && ReliabilityPriority(attached.identifier) > priority) return true;
-            }
-            return false;
         }
 
         /// <summary>Takes each unfit attachment off its gun into the store; with no room it stays and retries next load.</summary>
@@ -106,10 +80,8 @@ namespace GunsmithExpansion
                 foreach (GameItem item in store.GetAllOwnedItems())
                 {
                     if (item?.identifier == null || !(item.parentInventory is GameSlotInventory slot)) continue;
-                    GameItem parent = slot.GetParentItem();
-                    string gun = parent?.identifier;
-                    if (IsUnfit(item.identifier, gun) || UnfitUnderbarrel(item, gun) || UnfitMuzzle(item, gun)
-                        || UnfitReliabilityPart(item, parent)) found.Add((item, slot));
+                    string gun = slot.GetParentItem()?.identifier;
+                    if (Array.Exists(UNFIT, u => u.mod == item.identifier && u.gun == gun)) found.Add((item, slot));
                 }
                 foreach (var (item, slot) in found)
                 {
@@ -148,7 +120,7 @@ namespace GunsmithExpansion
             {
                 GameItem gun = inv?.GetParentItem();
                 if (gun != null && Array.IndexOf(guns, gun.identifier) >= 0 && GunModHelper.MayModGun(gun)) return true;
-                return accepts(mod, inv);
+                return accepts.InvokeAllReduce(mod, inv, InvokeFuncExtensions.BoolReduceOR);
             };
         }
     }

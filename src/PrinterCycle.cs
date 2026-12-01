@@ -287,7 +287,7 @@ namespace GunsmithExpansion
                 if (!(s is GameGridInventory rack) || rack.identifier != VGE_RACK) continue;
                 Func<GameItem, GameInventory, bool> before = rack.mayInventoryAddItemFunc;
                 rack.mayInventoryAddItemFunc = (GameItem item, GameInventory inv) =>
-                    (ChipPouch.Is(item) && GeneralHelper.IsItemOwned(item)) || before == null || before(item, inv);
+                    (ChipPouch.Is(item) && GeneralHelper.IsItemOwned(item)) || before == null || before.InvokeAllReduce(item, inv, InvokeFuncExtensions.BoolReduceOR);
             }
         }
 

@@ -57,84 +57,94 @@ namespace GunsmithExpansion
             var fresh = new Dictionary<string, GameItem>();
             var updatedGuns = new HashSet<GameItem>();
             int attachments = 0;
-            foreach (GameItem item in store.GetAllItems())
+            try
             {
-                if (item == null || item.identifier == null) continue;
-                if (!item.identifier.StartsWith("gsx_", System.StringComparison.Ordinal))
+                foreach (GameItem item in store.GetAllItems())
                 {
-                    if (CapConverted(item)) capped++;
-                    continue;
-                }
-                if (item.identifier == Bench.ID)
-                {
-                    if (Bench.Migrate(item)) benches++;
-                    continue;
-                }
-                if (Crates.IsCrate(item.identifier)) ContainerHelper.AddContainerTooltipTag(item);   // the tag is saved, so older crates lack it
-                if (OldAttachments.TryGetValue(item.identifier, out var oldAttachment))
-                {
-                    try
+                    if (item == null || item.identifier == null) continue;
+                    if (!item.identifier.StartsWith("gsx_", System.StringComparison.Ordinal))
                     {
-                        GameItem attachmentModel = GetModel(item.identifier, fresh);
-                        if (RestatAttachment(item, attachmentModel, oldAttachment.stats, oldAttachment.value))
+                        if (CapConverted(item)) capped++;
+                        continue;
+                    }
+                    if (item.identifier == Bench.ID)
+                    {
+                        if (Bench.Migrate(item)) benches++;
+                        continue;
+                    }
+                    if (Crates.IsCrate(item.identifier)) ContainerHelper.AddContainerTooltipTag(item);   // the tag is saved, so older crates lack it
+                    if (OldAttachments.TryGetValue(item.identifier, out var oldAttachment))
+                    {
+                        try
                         {
-                            attachments++;
-                            GameItem gun = item.parentInventory?.GetParentItem();
-                            if (gun != null && gun.IsTag("ADV_GUN_TAG")) updatedGuns.Add(gun);
+                            GameItem attachmentModel = GetModel(item.identifier, fresh);
+                            if (RestatAttachment(item, attachmentModel, oldAttachment.stats, oldAttachment.value))
+                            {
+                                attachments++;
+                                GameItem gun = item.parentInventory?.GetParentItem();
+                                if (gun != null && gun.IsTag("ADV_GUN_TAG")) updatedGuns.Add(gun);
+                            }
+                        }
+                        catch (System.Exception e)
+                        {
+                            Gsx.Log.Error("Attachment balance: " + e);
+                        }
+                        continue;
+                    }
+                    if (item.IsTag("ADV_GUN_TAG") && item.IsTag("manufacturer"))
+                    {
+                        // the saved maker tag keeps the old value when Guns.Maker changes
+                        string maker = Guns.Maker(item.identifier);
+                        if (item.GetTagReadonly("manufacturer").GetString() != maker)
+                        {
+                            item.EnableManufacturer(maker);
+                            makers++;
                         }
                     }
-                    catch (System.Exception e)
+                    if (Retype(item)) retyped++;
+                    if (RestatViper(item)) restated++;
+                    if (CapConverted(item)) capped++;   // after RestatViper, which takes the kit's changes out first
+                    if (Recaliber(item)) recalibered++;
+                    if (GunValues.TryGetValue(item.identifier, out var value))
                     {
-                        Gsx.Log.Error("Attachment balance: " + e);
+                        if (Caliber.IsConverted(item)) continue;   // a converted gun's value includes the kit, not the old base
+                        if (item.unitValue == value.old)
+                        {
+                            item.SetValue(value.now);
+                            guns++;
+                        }
+                        continue;
                     }
-                    continue;
-                }
-                if (item.IsTag("ADV_GUN_TAG") && item.IsTag("manufacturer"))
-                {
-                    // the saved maker tag keeps the old value when Guns.Maker changes
-                    string maker = Guns.Maker(item.identifier);
-                    if (item.GetTagReadonly("manufacturer").GetString() != maker)
+                    if (!item.IsTag("PRINTER_CHIP_TAG")) continue;
+                    GameItem model = GetModel(item.identifier, fresh);
+                    if (model == null) continue;
+                    if (GeneralHelper.IsItemLocked(item))
                     {
-                        item.EnableManufacturer(maker);
-                        makers++;
+                        if (!SameRecipe(item, model)) busy++;
+                        continue;
                     }
-                }
-                if (Retype(item)) retyped++;
-                if (RestatViper(item)) restated++;
-                if (CapConverted(item)) capped++;   // after RestatViper, which takes the kit's changes out first
-                if (Recaliber(item)) recalibered++;
-                if (GunValues.TryGetValue(item.identifier, out var value))
-                {
-                    if (Caliber.IsConverted(item)) continue;   // a converted gun's value includes the kit, not the old base
-                    if (item.unitValue == value.old)
+                    // Metal and plastic chips are both one cell of the game's tool atlas: only the picture changes.
+                    if (!item.useSpriteFromMod && !model.useSpriteFromMod && item.spriteAtlasPath == model.spriteAtlasPath
+                        && item.spritePath != model.spritePath)
                     {
-                        item.SetValue(value.now);
-                        guns++;
+                        item.SetSprite(model.spriteAtlasPath, model.spritePath);
                     }
-                    continue;
+                    if (SameRecipe(item, model)) continue;
+                    CopyRecipe(model, item);
+                    chips++;
                 }
-                if (!item.IsTag("PRINTER_CHIP_TAG")) continue;
-                GameItem model = GetModel(item.identifier, fresh);
-                if (model == null) continue;
-                if (GeneralHelper.IsItemLocked(item))
+                foreach (GameItem gun in updatedGuns)
                 {
-                    if (!SameRecipe(item, model)) busy++;
-                    continue;
+                    try { GunHelper.UpdateCurrentGunStats(gun); }
+                    catch (System.Exception e) { Gsx.Log.Error("Attachment stats: " + e); }
                 }
-                // Metal and plastic chips are both one cell of the game's tool atlas: only the picture changes.
-                if (!item.useSpriteFromMod && !model.useSpriteFromMod && item.spriteAtlasPath == model.spriteAtlasPath
-                    && item.spritePath != model.spritePath)
-                {
-                    item.SetSprite(model.spriteAtlasPath, model.spritePath);
-                }
-                if (SameRecipe(item, model)) continue;
-                CopyRecipe(model, item);
-                chips++;
             }
-            foreach (GameItem gun in updatedGuns)
+            finally
             {
-                try { GunHelper.UpdateCurrentGunStats(gun); }
-                catch (System.Exception e) { Gsx.Log.Error("Attachment stats: " + e); }
+                foreach (GameItem m in fresh.Values)
+                {
+                    if (m != null) GraphUtils.DestroyIfUnplaced(m);
+                }
             }
             if (attachments > 0) Gsx.Log.Log("Rebalance: " + attachments + " attachment(s) updated.");
             if (makers > 0) Gsx.Log.Log("Rebalance: " + makers + " gun(s) now show their maker (Guns.Maker).");

@@ -32,6 +32,23 @@ namespace GunsmithExpansion
             ModHelper.SetModData(Gsx.MOD_ID, KEY, ledger.parcels.Count == 0 ? "" : JsonUtility.ToJson(ledger));
 
         // Only whole stacks move: a failed delivery leaves exactly what was recorded.
+        /// <summary>After returning from any afterhour trip, rescues owned mod items (e.g. Crucible) still left in a pocket/bag slot.</summary>
+        internal static void RescuePockets(string locationId)
+        {
+            EmporiumEntry store = EmporiumEntry.Instance;
+            if (store == null) return;
+            bool rescued = false;
+            foreach (GameSlotInventory slot in new[] { store.afterhourPocketSlotInvBackpack, store.afterhourPocketSlotInvLeft, store.afterhourPocketSlotInvRight })
+            {
+                GameItem item = slot?.childItem;
+                if (item == null || item.identifier == null || !item.identifier.StartsWith("gsx_", StringComparison.Ordinal) || !GeneralHelper.IsItemOwned(item)) continue;
+                Gsx.Log.Log("Afterhour pocket rescue (" + (locationId ?? "?") + "): " + item.identifier + ".");
+                BringHome(item, store);
+                rescued = true;
+            }
+            if (rescued && locationId != NightShop.LOCATION_ID) NotifyPending();
+        }
+
         private static bool Place(GameItem item, EmporiumEntry store)
         {
             foreach (GameGridInventory grid in new[] { store.backInvinvElement, store.invElement, store.showcaseElement })

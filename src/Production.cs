@@ -42,15 +42,15 @@ namespace GunsmithExpansion
         /// silencer and sight (2) and springs (4).</summary>
         private static readonly AttachmentChip[] Chips =
         {
-            new AttachmentChip { mod = GunMods.MATCH_TRIGGER, input = new[] { ("scrap_metal", 8) }, progress = 20, count = 2, value = 250 },
+            new AttachmentChip { mod = GunMods.MATCH_TRIGGER, input = new[] { ("metal_ingot", 1), ("scrap_metal", 2) }, progress = 20, count = 2, value = 250 },
             new AttachmentChip { mod = GunMods.ANGLED_GRIP, input = new[] { ("printer_plastic", 4) }, progress = 20, count = 2, value = 220 },
             new AttachmentChip { mod = GunMods.MUZZLE_BRAKE, input = new[] { ("scrap_metal", 4) }, progress = 24, count = 2, value = 260 },   // 3.5x
-            new AttachmentChip { mod = GunMods.FOLDING_STOCK, input = new[] { ("scrap_metal", 6) }, progress = 30, count = 2, value = 300, metal = true },
+            new AttachmentChip { mod = GunMods.FOLDING_STOCK, input = new[] { ("metal_ingot", 1), ("scrap_metal", 1) }, progress = 30, count = 2, value = 300, metal = true },
             // Polymer body from filament, steel spring from scrap, on any printer: 2.5x like the angled grip.
             new AttachmentChip { mod = GunMods.MAG_10_EXT, input = new[] { ("printer_plastic", 4), ("scrap_metal", 2) }, progress = 60, count = 2, value = 350 },
-            new AttachmentChip { mod = GunMods.REINFORCED_FRAME, input = new[] { ("scrap_metal", 8) }, progress = 40, count = 2, value = 350, metal = true },
-            // The input grid (9x6) holds at most 9 scrap (3x2): 8 scrap and a polymer wipe, 3.5x.
-            new AttachmentChip { mod = GunMods.HEAVY_SUPPRESSOR, input = new[] { ("scrap_metal", 8), ("printer_plastic", 1) }, progress = 30, count = 2, value = 400, metal = true },
+            new AttachmentChip { mod = GunMods.REINFORCED_FRAME, input = new[] { ("metal_ingot", 1), ("scrap_metal", 2) }, progress = 40, count = 2, value = 350, metal = true },
+            // Two metal ingots (100) for two suppressors worth 320 (3.2x).
+            new AttachmentChip { mod = GunMods.HEAVY_SUPPRESSOR, input = new[] { ("metal_ingot", 2) }, progress = 30, count = 2, value = 400, metal = true },
             // An ingot and 3 scrap (80) for two kits worth 180 (2.25x): a converted Guardian-10 (3 filament + half this)
             // costs 76, not less than a Nestfire (ingot + gun part, 75).
             new AttachmentChip { mod = LessLethal.KIT, input = new[] { ("metal_ingot", 1), ("scrap_metal", 3) }, progress = 36, count = 2, value = 275, metal = true },
@@ -85,7 +85,9 @@ namespace GunsmithExpansion
         {
             GameItem chip = ItemDirectory.CreateEmptyItem(AttachmentChipId(spec.mod))
                 .SetSpriteAndShape("Items/items_tool", spec.metal ? "printer_chip4" : "printer_chip2");
-            chip.name = Gsx.L("attachment_chip_name", Gsx.L(spec.mod + "_name"));
+            chip.name = spec.count > 1
+                ? Gsx.L("attachment_chip_count_name", Gsx.L(spec.mod + "_name"), spec.count)
+                : Gsx.L("attachment_chip_name", Gsx.L(spec.mod + "_name"));
             chip.shortDescription = LocHelper.GetLocalizedItem("item_printer_chip_desc");
             chip.unitValue = spec.value;
             chip.EnableTag("PRINTER_CHIP_TAG");

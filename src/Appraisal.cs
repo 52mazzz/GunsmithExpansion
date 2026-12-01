@@ -17,13 +17,20 @@ namespace GunsmithExpansion
         public const string SERIES_TAG = "GSX_ANTIQUE_SERIES";      // 1-3
         public const string REPLACED_TAG = "GSX_ANTIQUE_REPLACED";  // 1: parts replaced
 
-        /// <summary>Old Frontier Arms designs and their reference value (the gun's own value).</summary>
+        /// <summary>Old Frontier Arms designs (collector base values live in BASE_VALUE, scaled for Master rank).</summary>
         public static readonly (string id, int weight)[] MODELS = { ("revolver", 50), (Guns.SNUB_REVOLVER, 25), (Guns.HAND_CANNON, 25) };
+        public static readonly System.Collections.Generic.Dictionary<string, int> BASE_VALUE =
+            new System.Collections.Generic.Dictionary<string, int>
+            {
+                { "revolver", 450 },
+                { Guns.SNUB_REVOLVER, 550 },
+                { Guns.HAND_CANNON, 600 },
+            };
         public static readonly (Cond cond, int weight)[] CONDITIONS = { (Cond.Poor, 30), (Cond.Fair, 35), (Cond.Good, 25), (Cond.Excellent, 10) };
         public static readonly (int series, int weight)[] SERIES = { (1, 20), (2, 35), (3, 45) };
-        public static readonly int[] SERIES_ADJUSTMENT = { 50, 25, 0 };   // credits, series I, II, III
+        public static readonly int[] SERIES_ADJUSTMENT = { 100, 50, 0 };   // credits, series I, II, III
         public const int REPLACED_CHANCE = 30;
-        public const int REPLACED_ADJUSTMENT = -50;
+        public const int REPLACED_ADJUSTMENT = -100;
 
         // Modifiers modelled on the game's hand appraisal (AppHandHelper: material, interface, add-ons, sets, MIN_VALUE).
         // A gun without these tags (older saves) is an original, unmodified, Roman-stamped piece.
@@ -33,16 +40,16 @@ namespace GunsmithExpansion
         public const string TRIGGER_TAG = "GSX_ANTIQUE_TRIGGER";    // 1: match hammer and trigger
         public const string PORTED_TAG = "GSX_ANTIQUE_PORTED";      // 1: ported barrel, tritium sight
         public static readonly (int make, int weight)[] MAKES = { (0, 70), (1, 15), (2, 15) };
-        public static readonly int[] MAKE_ADJUSTMENT = { 0, 75, -100 };   // original, match alloy, bootleg copy
+        public static readonly int[] MAKE_ADJUSTMENT = { 0, 150, -150 };   // original, match alloy, bootleg copy
         public const int SCRUBBED_CHANCE = 10;   // never on a copy: it carries its own fake number
-        public const int SCRUBBED_ADJUSTMENT = -75;
+        public const int SCRUBBED_ADJUSTMENT = -100;
         public const int SYMBOL_CHANCE = 40;
         public const int TRIGGER_CHANCE = 20;
-        public const int TRIGGER_ADJUSTMENT = 40;
+        public const int TRIGGER_ADJUSTMENT = 75;
         public const int PORTED_CHANCE = 20;
-        public const int PORTED_ADJUSTMENT = 60;
-        public const int MATCH_SET_ADJUSTMENT = 100;    // alloy, both add-ons, good or better, nothing replaced
-        public const int MUSEUM_SET_ADJUSTMENT = 150;   // original series I in excellent condition, untouched
+        public const int PORTED_ADJUSTMENT = 100;
+        public const int MATCH_SET_ADJUSTMENT = 350;    // alloy, both add-ons, good or better, nothing replaced
+        public const int MUSEUM_SET_ADJUSTMENT = 500;   // original series I in excellent condition, untouched
 
         /// <summary>What the inspection drawing shows of one gun.</summary>
         internal struct Antique
@@ -90,9 +97,9 @@ namespace GunsmithExpansion
 
         internal static int ConditionAdjustment(Cond condition) => condition switch
         {
-            Cond.Poor => -50,
-            Cond.Fair => -25,
-            Cond.Excellent => 25,
+            Cond.Poor => -100,
+            Cond.Fair => -50,
+            Cond.Excellent => 50,
             _ => 0,
         };
 
@@ -134,13 +141,15 @@ namespace GunsmithExpansion
 
         private static int ReferenceValue(GameItem gun) => ReferenceValue(gun.identifier, (int)gun.unitValue);
 
-        /// <summary>Value of a new-built gun of that model.</summary>
+        /// <summary>Collector base value for appraisal (falls back to a new gun's unitValue for unknown ids).</summary>
         internal static int ReferenceValue(string id, int fallback = 0)
         {
+            if (BASE_VALUE.TryGetValue(id, out int fixedBase)) return fixedBase;
             if (reference.TryGetValue(id, out int v)) return v;
             GameItem model = DirectoryMaster.Has<GameItem>(id) ? DirectoryMaster.Item(id) : null;
             if (model == null) return fallback;
             v = (int)model.unitValue;
+            GraphUtils.DestroyIfUnplaced(model);
             reference[id] = v;
             return v;
         }

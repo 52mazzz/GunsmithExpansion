@@ -1,3 +1,20 @@
+3.0.1
+Changements
+* Sprites de la Sentinelle 10, de la Longue-Vue, de l'Aurore, du Marteau-Pilon et du Bouledogue retravaillés, et description bullpup de la Longue-Vue précisée.
+* Le Crucible passe de 10x3 à 9x3 pour tenir dans les poches et petits sacs.
+* Coût des puces d'accessoires réduit : Détente de compétition, Crosse pliante, Carcasse renforcée, Silencieux lourd et chargeurs SMG 10 mm grande capacité et tambour utilisent désormais des lingots avec 0 à 2 ferrailles.
+* Contrats de lots d'armes de faction rééquilibrés : paie à 60 % de la valeur, délai de 10 jours, réputation +8 / +12 / +16.
+* Barème d'expertise des revolvers anciens relevé au rang d'analyste en chef jusqu'à 1 425 crédits, et schémas du Lancewell et du Bouledogue ajoutés au guide d'expertise.
+* Précisions sur le Moule à charge, la Charge brute et le Manuel : évaporateur jusqu'à 0 mL d'eau et bouteille hors vin, et mention plus claire des acheteurs de Vex sans permis sur l'écran de commande.
+* Les chats porte-bonheur de Vex se rangent désormais dans l'armoire à dossiers, et les répliques de FR1-T3 sont enregistrées dans le magnétophone.
+Corrections de bugs
+* Les armes sauvegardées avant la 3.0.0 retrouvent leur menu clic droit Configurer pour les finitions au chargement, et la vente d'armes ne répète plus le son de finition.
+* Les objets restés en poche en quittant le stand de tir de Vex ou la boutique après l'heure sont rapatriés au magasin au lieu de disparaître.
+* Les puces multi-objets comme l'Aiguillon électrique bricolé et les explosifs affichent leur quantité produite dans leur nom, et la clé manquante de nom de puce d'arme est ajoutée.
+* Les accessoires déjà montés dans une sauvegarde restent en place au chargement, et les emplacements d'armes, de puces et d'imprimante respectent les vérifications multi-mods.
+* Baisse des saccades liées aux objets temporaires et aux boucles d'attente.
+* Un immense merci à Bangles pour le ventilo de GPU ! Le mod reste 100 % gratuit ; si les mises à jour vous plaisent, vous pouvez le soutenir et apparaître dans le Manuel de l'armurier sur Ko-fi : https://ko-fi.com/probablymazz
+
 3.0.0
 
 Nouveautés
