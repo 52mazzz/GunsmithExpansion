@@ -1,3 +1,11 @@
+3.0.2
+변경
+* Vex와 Nutrifruit 포스터가 이제 3x3 대신 3x1로 접힌다.
+버그 수정
+* 총기 주문으로 판 무기와 낮에 들어온 손님에게 판 무기도 이제 마감 판매 수에 집계된다(Viper .22, Liberator 3D Printed Pistol 등 모든 총기).
+* Melee Batch Module이 이제 Improvised Stun Prod, Shock Baton, Pulse Pistol 출력에도 적용된다: 출력마다 무기 1개 추가.
+* GPU 팬을 후원해 준 Mike g에게 감사합니다! 이 모드는 언제나 100% 무료입니다. 업데이트가 마음에 드신다면 Ko-fi에서 후원하고 Gunsmith's Manual 크레딧에 이름을 올릴 수 있습니다: https://ko-fi.com/probablymazz
+
 3.0.1
 변경
 * Sentinel 10, Longsight, Bastion, Aurora, Pile Driver, Bulldog 스프라이트를 다듬고 Longsight의 불펍 표현을 분명히 했다.

@@ -203,7 +203,7 @@ namespace GunsmithExpansion
 
         // ---- item sprites, made in game from the wall posters ----
 
-        private const int ITEM = 48, ITEM_W = 40, ITEM_H = 46, PALETTE = 24;
+        private const int ITEM = 48, ITEM_ROWS = 16, ITEM_W = 46, ITEM_H = 14, PALETTE = 24;   // 3 x 1 cells
         private static readonly Color32 Outline = new Color32(0x29, 0x22, 0x34, 255);
         private static bool warnedSprite;
 
@@ -246,7 +246,7 @@ namespace GunsmithExpansion
                     warnedSprite = true;
                     return false;
                 }
-                mod.Sprites[id] = PixelUtil.MakeSprite(id, px, ITEM, ITEM);
+                mod.Sprites[id] = PixelUtil.MakeSprite(id, px, ITEM, ITEM_ROWS);
                 return true;
             }
             catch (System.Exception e)
@@ -264,8 +264,9 @@ namespace GunsmithExpansion
             return PixelUtil.FindLoaded("poster", 960, 540, s => !Gsx.IsModSprite(s));
         }
 
-        /// <summary>The poster's box in its layer, shrunk to ITEM_W x ITEM_H (area average, snapped to the poster's PALETTE
-        /// commonest colors), centered in ITEM x ITEM with an outline.</summary>
+        /// <summary>The poster folded in three, middle panel up (its emblem): the poster's box shrunk to ITEM_W wide (area
+        /// average, snapped to the poster's PALETTE commonest colors), its middle ITEM_H rows in ITEM_W+2 x ITEM_H+2
+        /// (3 cells) with an outline, the fold's edge shaded.</summary>
         internal static Color32[] Shrink(Color32[] src, int sw, int sh)
         {
             int bx0 = sw, by0 = sh, bx1 = -1, by1 = -1;
@@ -291,11 +292,11 @@ namespace GunsmithExpansion
             if (bx1 < 0 || counts.Count == 0) return null;
             int bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
             Color32[] pal = counts.OrderByDescending(kv => kv.Value).Take(PALETTE).Select(kv => PixelUtil.Unpack(kv.Key)).ToArray();
-            var outPx = new Color32[ITEM * ITEM];
-            int ox = (ITEM - ITEM_W) / 2, oy = (ITEM - ITEM_H) / 2;
+            var outPx = new Color32[ITEM * ITEM_ROWS];
+            int scaledH = (int)System.Math.Round((double)ITEM_W * bh / bw), start = System.Math.Max(0, (scaledH - ITEM_H) / 2);
             for (int y = 0; y < ITEM_H; y++)
             {
-                double fy0 = y * (double)bh / ITEM_H, fy1 = (y + 1) * (double)bh / ITEM_H;
+                double fy0 = (start + y) * (double)bh / scaledH, fy1 = (start + y + 1) * (double)bh / scaledH;
                 for (int x = 0; x < ITEM_W; x++)
                 {
                     double fx0 = x * (double)bw / ITEM_W, fx1 = (x + 1) * (double)bw / ITEM_W;
@@ -320,17 +321,18 @@ namespace GunsmithExpansion
                         double d = (q.r - r) * (q.r - r) + (q.g - g) * (q.g - g) + (q.b - b) * (q.b - b);
                         if (d < bestD) { bestD = d; best = q; }
                     }
-                    outPx[(oy + y) * ITEM + ox + x] = best;
+                    if (y == ITEM_H - 1) best = new Color32((byte)(best.r * 0.72), (byte)(best.g * 0.72), (byte)(best.b * 0.72), 255);
+                    outPx[(1 + y) * ITEM + 1 + x] = best;
                 }
             }
             var filled = (Color32[])outPx.Clone();
-            for (int y = 0; y < ITEM; y++)
+            for (int y = 0; y < ITEM_ROWS; y++)
             {
                 for (int x = 0; x < ITEM; x++)
                 {
                     if (filled[y * ITEM + x].a != 0) continue;
                     if ((x > 0 && filled[y * ITEM + x - 1].a == 255) || (x < ITEM - 1 && filled[y * ITEM + x + 1].a == 255)
-                        || (y > 0 && filled[(y - 1) * ITEM + x].a == 255) || (y < ITEM - 1 && filled[(y + 1) * ITEM + x].a == 255))
+                        || (y > 0 && filled[(y - 1) * ITEM + x].a == 255) || (y < ITEM_ROWS - 1 && filled[(y + 1) * ITEM + x].a == 255))
                     {
                         outPx[y * ITEM + x] = Outline;
                     }

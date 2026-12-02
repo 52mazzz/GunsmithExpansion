@@ -1,3 +1,11 @@
+3.0.2
+Cambios
+* Los carteles de Vex y de nutrifruta ahora se doblan en 3x1 en lugar de 3x3.
+Correcciones de errores
+* Los acabados ahora cuentan las armas vendidas por encargo y a los clientes que llegan a mitad del día (Viper .22, Pistola Liberator de plástico y todas las demás).
+* El Módulo de armas cuerpo a cuerpo en lote ahora también funciona con la Picana eléctrica improvisada, la Porra de impulsos y la Pistola de impulsos: un arma más por impresión.
+* ¡Muchas gracias a Mike g por el ventilador de GPU! Este mod seguirá siendo 100 % gratis; si disfrutas de las actualizaciones, puedes apoyarlo y aparecer en el Manual del armero en Ko-fi: https://ko-fi.com/probablymazz
+
 3.0.1
 Cambios
 * Sprites revisados y pulidos para Sentinel 10, Longsight, Aurora, Pile Driver y Bulldog, con descripción bullpup de la Longsight aclarada.

@@ -159,8 +159,8 @@ namespace GunsmithExpansion
                 "Mount the Masterkey on the Peacemaker and the Longsight. Check refusal on the shotgun and Hornet."));
             gear.Add(B("Impulse weapons", () => Spawn("impulse", Impulse.WEAPONS, new[] { Production.AttachmentChipId(Impulse.PROD), Production.AttachmentChipId(Impulse.BATON),
                     Production.AttachmentChipId(Impulse.PISTOL), GunMods.TASER_MODULE, "smg", "shotgun",
-                    Impulse.BATTERY, Impulse.DELIMITER, Production.AttachmentChipId(Impulse.BATTERY), Production.AttachmentChipId(Impulse.DELIMITER) }),
-                "The three weapons, their chips, the underbarrel taser, a gun that takes it (SMG) and one that refuses it (shotgun). Battery (drop on the baton) and delimiter (drop on the prod or the pistol: contraband 2) with their chips."));
+                    Impulse.BATTERY, Impulse.DELIMITER, Production.AttachmentChipId(Impulse.BATTERY), Production.AttachmentChipId(Impulse.DELIMITER), "printer_module_melee_batch" }),
+                "The three weapons, their chips, the underbarrel taser, a gun that takes it (SMG) and one that refuses it (shotgun). Battery (drop on the baton) and delimiter (drop on the prod or the pistol: contraband 2) with their chips. A Melee Batch Module: +1 weapon per print."));
             gear.Add(B("High-end guns", () => Spawn("high-end guns", RareMaterials.GUNS, new[] { GunMods.ALLOY_LINER, GunMods.BALLISTIC_SIGHT }),
                 "The high-end guns, the alloy liner and the ballistic sight."));
             production.Add(B("Perfect ingots", SpawnPerfect, "6 Perfect Purity ingots, 4 electronic parts and a tagged parcel."));

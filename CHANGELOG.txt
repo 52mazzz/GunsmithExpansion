@@ -1,3 +1,11 @@
+3.0.2
+Changes
+* The Vex and Nutrifruit posters now fold to 3x1 instead of 3x3.
+Bug Fixes
+* Finishes now count weapons sold through gun orders and to customers who arrive mid-day (Viper .22, Liberator 3D Printed Pistol and every other gun).
+* The Melee Batch Module now also works on Improvised Stun Prod, Shock Baton and Pulse Pistol prints: one more weapon per print.
+* Huge thanks to Mike g for the GPU fan! This mod stays 100% free; if you enjoy the updates, you can support it and get your name in the Gunsmith's Manual on Ko-fi: https://ko-fi.com/probablymazz
+
 3.0.1
 Changes
 * Redrawn and refined Sentinel 10, Longsight, Bastion, Aurora, Pile Driver and Bulldog sprites, and clarified Longsight's bullpup description.

@@ -18,8 +18,9 @@ namespace GunsmithExpansion
         private static readonly HashSet<string> Resized = new HashSet<string>
         {
             Guns.CARBINE, Guns.COMPACT_SMG, Guns.SERVICE_10, Guns.LL_PISTOL, Guns.MALORIAN, Crucible.ID,
-            Printing.FrameId(Guns.CARBINE), Printing.FrameId(Guns.SERVICE_10),
+            Printing.FrameId(Guns.CARBINE), Printing.FrameId(Guns.SERVICE_10), VexPoster.ITEM_VEX, VexPoster.ITEM_GAME,
         };
+        private static readonly string[] Posters = { VexPoster.ITEM_VEX, VexPoster.ITEM_GAME };   // folded: 9 -> 3 cells
 
         private static Exception Cleanup(Exception error) => PatchGuard.Skip(error, nameof(SavedShapesPatch));
 
@@ -48,7 +49,7 @@ namespace GunsmithExpansion
                     RailSlot.Migrate(node, f.railMap);
                     if (!Resized.Contains(node.identifier) || node.itemShape == null) continue;
                     GridShape shape = f.shape;
-                    if (shape == null || Same(node.itemShape, shape)) continue;
+                    if (shape == null || Same(node.itemShape, shape) || !f.fromMod && Array.IndexOf(Posters, node.identifier) >= 0) continue;   // poster drawing not made yet: deed fallback
                     // Only shrink / keep within transformed global bounds before grid placement; growing or shifted
                     // orientations are repaired after load (RepairGrown) so a resized item never overlaps neighbours.
                     GridShape transform = (GridShape)node.itemModifiedShape ?? node.itemShape;
@@ -137,7 +138,8 @@ namespace GunsmithExpansion
                     if (!targets.TryGetValue(item.identifier, out GridShape freshShape))
                     {
                         GameItem fresh = DirectoryMaster.Item(item.identifier);
-                        freshShape = fresh?.shape != null ? new GridShapeBuilder(fresh.shape) : null;
+                        freshShape = fresh?.shape != null && (fresh.useSpriteFromMod || Array.IndexOf(Posters, item.identifier) < 0)
+                            ? new GridShapeBuilder(fresh.shape) : null;   // poster drawing not made yet: keep its shape
                         GraphUtils.DestroyIfUnplaced(fresh);
                         targets[item.identifier] = freshShape;
                     }

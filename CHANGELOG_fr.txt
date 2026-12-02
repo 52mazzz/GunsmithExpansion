@@ -1,3 +1,11 @@
+3.0.2
+Changements
+* Les affiches de Vex et Nutrifruit se plient désormais en 3x1 au lieu de 3x3.
+Corrections de bugs
+* Les finitions comptent désormais les armes vendues par commande d'armes et aux clients arrivés en cours de journée (Vipère .22, Pistolet 3D Liberator et toutes les autres).
+* Le Module de corps à corps en série fonctionne désormais aussi sur l'Aiguillon électrique bricolé, la Matraque à impulsion et le Pistolet à impulsion : une arme de plus par impression.
+* Un immense merci à Mike g pour le ventilo de GPU ! Le mod reste 100 % gratuit ; si les mises à jour vous plaisent, vous pouvez le soutenir et apparaître dans le Manuel de l'armurier sur Ko-fi : https://ko-fi.com/probablymazz
+
 3.0.1
 Changements
 * Sprites de la Sentinelle 10, de la Longue-Vue, de l'Aurore, du Marteau-Pilon et du Bouledogue retravaillés, et description bullpup de la Longue-Vue précisée.

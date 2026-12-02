@@ -11,7 +11,7 @@ Source code of Vanilla Overhaul - Gunsmith, the gun module of Vanilla Overhaul, 
 Players: get it from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3834619049).
 This repository is for modders who want to read the code or make their mod work alongside it.
 
-Current version: **3.0.1** (game 0.46 / 0.46D). `main` follows development, so it can be a little
+Current version: **3.0.2** (game 0.46 / 0.46D). `main` follows development, so it can be a little
 ahead of the Workshop release; see `CHANGELOG.txt`.
 
 ## Building
@@ -75,6 +75,8 @@ Don't keep a local build and the Workshop subscription active at the same time: 
   - `ModUIManager.ShowMod` (`ModDescription.cs`)
   - `MultiPageUIManager.OpenUI` (`Guide.cs`)
   - `NegociationUIManager.BuildGunOrder` (`ShadyBuyerUI.cs`)
+  - `NegociationUIManager.OnOfferAcceptClick` (`Finish.cs`)
+  - `PlayerStore.SellItem` (`Finish.cs`)
   - `RunStats.OnItemSold` (`Fries.cs`, `FriesTrouble.cs`)
   - `SaveManager.DecodeNodes` (`SavedShapes.cs`, `SavedTexts.cs`)
   - `ScavHelper.ScavengeDumpingGrounds` (`SammWeapons.cs`)

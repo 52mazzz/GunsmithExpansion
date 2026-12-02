@@ -1,4 +1,5 @@
 using System;
+using HarmonyLib;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -223,15 +224,11 @@ namespace GunsmithExpansion
         public static void Register()
         {
             ModHook.OnGameLoadedLate += RestoreMenuTags;
-            ModHook.OnGenerateCustomerVeryLate += WireClients;
-            ModHook.OnShutterOpenedLate += WireClients;   // also after a load
         }
 
         public static void Unregister()
         {
             ModHook.OnGameLoadedLate -= RestoreMenuTags;
-            ModHook.OnGenerateCustomerVeryLate -= WireClients;
-            ModHook.OnShutterOpenedLate -= WireClients;
             End();
         }
 
@@ -257,22 +254,16 @@ namespace GunsmithExpansion
             }
         }
 
-        private static void WireClients(StoreClientManager _) => WireClients();
-
-        /// <summary>Sales to the day's customers (onItemBought: the client buys; onItemSold is the client selling to us).</summary>
-        private static void WireClients()
+        /// <summary>Wires the client at the counter right before a sale, so clients added during the day count too
+        /// (onItemBought: the client buys; onItemSold is the client selling to us).</summary>
+        internal static void Wire(StoreClient c)
         {
-            List<StoreClient> stack = PlayerStore.Instance?.storeClientManager?.clientStack;
-            if (stack == null) return;
-            foreach (StoreClient c in stack)
-            {
-                if (c == null || c.identifier == "businessPermitOfficial") continue;
-                c.onItemBought -= OnSold;   // the same client can be queued again
-                c.onItemBought += OnSold;
-            }
+            if (c == null || c.identifier == "businessPermitOfficial") return;
+            c.onItemBought -= OnSold;
+            c.onItemBought += OnSold;
         }
 
-        private static void OnSold(GameItem item, int cost)
+        internal static void OnSold(GameItem item, int cost)
         {
             try
             {
@@ -836,5 +827,42 @@ namespace GunsmithExpansion
         private static Color32[] Ramp(params int[] hex) => Array.ConvertAll(hex, Hex);
 
         private static Color32 Hex(int v) => new Color32((byte)(v >> 16), (byte)(v >> 8), (byte)v, 255);
+    }
+
+    /// <summary>No ModHook for sales: wire the client at the counter before the game calls its onItemBought.</summary>
+    [HarmonyPatch(typeof(PlayerStore), nameof(PlayerStore.SellItem))]
+    internal static class FinishSalePatch
+    {
+        private static Exception Cleanup(Exception error) => PatchGuard.Skip(error, nameof(FinishSalePatch));
+
+        private static void Prefix()
+        {
+            try { Finish.Wire(PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint()); }
+            catch (Exception e) { PatchGuard.Fail(nameof(FinishSalePatch), e); }
+        }
+    }
+
+    /// <summary>A delivered gun order pays with ModCash and destroys the gun, without onItemBought: count it here.
+    /// Service orders are the client's own gun, not a sale.</summary>
+    [HarmonyPatch(typeof(NegociationUIManager), nameof(NegociationUIManager.OnOfferAcceptClick))]
+    internal static class FinishOrderPatch
+    {
+        private static Exception Cleanup(Exception error) => PatchGuard.Skip(error, nameof(FinishOrderPatch));
+
+        [HarmonyPriority(Priority.Last)]
+        private static void Prefix(bool __runOriginal)
+        {
+            if (!__runOriginal) return;   // another mod's prefix stopped the delivery
+            try
+            {
+                StoreClient c = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
+                GunOrderData order = c?.gunOrderData;
+                if (order == null || c.clientIntent != StoreClient.ClientIntent.GUNSMITH || c.isBusinessComplete
+                    || order.isServiceOrder || !order.IsAccepted() || NegociationUIManager.IsTradeLocked()) return;
+                GameItem gun = GunOrderData.ResolveOrderGun();
+                if (gun != null) Finish.OnSold(gun, order.GetTotalReward(gun));
+            }
+            catch (Exception e) { PatchGuard.Fail(nameof(FinishOrderPatch), e); }
+        }
     }
 }

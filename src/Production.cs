@@ -382,7 +382,7 @@ namespace GunsmithExpansion
 
     /// <summary>
     /// MachinePrinter.FinishPrinting. The game's code ends every print, so other mods' patches on it apply. Postfix: the
-    /// Serial Reloading Module's extra rounds and the Serial CNC Module's extra frames (Production.PlaceFrames).
+    /// Serial Reloading Module's extra rounds, the Melee Batch Module's extra Impulse weapons and the Serial CNC Module's extra frames (Production.PlaceFrames).
     /// Prefix, frame prints only: when the frame fits nowhere (the game would destroy it), the print is not ended yet and
     /// is tried again at the next cycle end (no new materials). Also ends a wait saved by an older version
     /// (WAITING_FRAMES_TAG), whose frames the game would print twice.
@@ -397,17 +397,16 @@ namespace GunsmithExpansion
             , GameItem __state
             )
         {
-            GameItem chip = chipInv?.childItem;
-            // the chip that printed, taken before any postfix could swap the slot; a cheap copy wears by one print (own try)
+            GameItem chip = chipInv?.childItem;            // the chip that printed, taken before any postfix could swap the slot; a cheap copy wears by one print (own try)
             if (__runOriginal) LimitedChip.OnPrinted(__state);
             if (!__runOriginal || chip == null || item == null) return;
             try
             {
-                if (Workshop.IsPress(chip.identifier))
+                if (!chip.IsTag("PRINTER_FRAME_CHIP_TAG"))
                 {
-                    AddRounds(item, chip, itemInventoryRight);
+                    AddExtras(item, chip, itemInventoryRight);
                 }
-                else if (chip.IsTag("PRINTER_FRAME_CHIP_TAG"))
+                else
                 {
                     int extra = Production.CountModules(item, Production.SERIAL_CNC_TAG);
                     if (extra <= 0) return;
@@ -423,23 +422,16 @@ namespace GunsmithExpansion
             }
         }
 
-        internal static void AddRounds(GameItem item, GameItem chip, GameGridInventory tray)
+        /// <summary>Copies added by print modules: rounds (Serial Reloading) and Impulse weapons (the game's Melee Batch
+        /// Module only counts its own melee chips, PRINTER_MELEE_CHIP_TAG, which would also roll wear on them).</summary>
+        internal static void AddExtras(GameItem item, GameItem chip, GameGridInventory tray)
         {
-            int extra = Production.CountModules(item, Production.AMMO_BATCH_TAG) * Production.AMMO_BATCH_ROUNDS;
-            string roundId = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
-            if (!DirectoryMaster.Has<GameItem>(roundId)) return;   // its mod is gone (Item never returns null)
-            for (int i = 0; i < extra; i++)
-            {
-                GameItem round = DirectoryMaster.Item(roundId);
-                if (tray != null && GraphUtils.CanAccept(tray, round))
-                {
-                    GraphUtils.TryAcceptAll(tray, round);
-                }
-                else
-                {
-                    GraphUtils.EmporiumTryAdd(round);
-                }
-            }
+            if (!chip.IsTag("PROGRESS_ITEM_TARGET_ITEM_ID_TAG") || chip.IsTag("PRINTER_MELEE_CHIP_TAG")) return;   // the game counts those
+            string id = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
+            int extra = Workshop.IsPress(chip.identifier) ? Production.CountModules(item, Production.AMMO_BATCH_TAG) * Production.AMMO_BATCH_ROUNDS
+                : Array.IndexOf(Impulse.WEAPONS, id) >= 0 ? MachinePrinter.CountMeleeBatchModules(item) * MachinePrinter.MELEE_BATCH_OUTPUT_BONUS : 0;
+            if (extra <= 0 || !DirectoryMaster.Has<GameItem>(id)) return;   // its mod is gone (Item never returns null)
+            for (int i = 0; i < extra; i++) GraphUtils.EmporiumTryAdd(tray, DirectoryMaster.Item(id));   // as the game places its prints: tray, hopper, counters, store
         }
 
         private static bool Prefix(GameItem item, GameSlotInventory chipInv, GameGridInventory itemInventoryRight, GameGridInventory itemInventoryModule, bool __runOriginal

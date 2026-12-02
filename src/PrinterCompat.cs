@@ -7,7 +7,7 @@ namespace GunsmithExpansion
     /// <summary>
     /// Printers whose mod ends a print with its own code instead of MachinePrinter.FinishPrinting (Extended 3D Printing:
     /// its premium and industrial printers, and the game's printer while its batch control runs). FinishPrintingPatch
-    /// never sees those prints, so the Serial CNC and Serial Reloading Modules added nothing there. Such code ends a print
+    /// never sees those prints, so the Serial CNC, Serial Reloading and Melee Batch (Impulse weapons) Modules added nothing there. Such code ends a print
     /// like the game does: FinishProgressTypeMachine, then GeneralHelper.UnlockItem on the chip. No hook marks the end of
     /// a print, so the chip's unlock is the signal; prints the game's code ends stay with FinishPrintingPatch.
     /// </summary>
@@ -17,17 +17,15 @@ namespace GunsmithExpansion
 
         internal static void OnChipUnlocked(GameItem chip)
         {
-            GameItem printer = PrinterOf(chip);
-            // a cancelled print unlocks its chip while the machine still works; a finished one is back to ready
+            GameItem printer = PrinterOf(chip);            // a cancelled print unlocks its chip while the machine still works; a finished one is back to ready
             if (printer == null || MachineProgressHelper.GetMachineState(printer) != "STATE_READY") return;
             LimitedChip.OnPrinted(chip);
             var tray = MachineHelper.GetBodyStorage(printer, 4) as GameGridInventory;   // the game's output grid
-            if (Workshop.IsPress(chip.identifier))
+            if (!chip.IsTag("PRINTER_FRAME_CHIP_TAG"))
             {
-                FinishPrintingPatch.AddRounds(printer, chip, tray);
+                FinishPrintingPatch.AddExtras(printer, chip, tray);
                 return;
             }
-            if (!chip.IsTag("PRINTER_FRAME_CHIP_TAG")) return;
             int extra = Production.CountModules(printer, Production.SERIAL_CNC_TAG);
             if (extra <= 0) return;
             string frameId = chip.GetTagReadonly("PROGRESS_ITEM_TARGET_ITEM_ID_TAG").GetString();
