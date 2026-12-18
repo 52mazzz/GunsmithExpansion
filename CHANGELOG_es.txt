@@ -1,3 +1,39 @@
+3.0.3
+Cambios
+* Nuevo ajuste «Aviso de desbloqueo» (sección Acabados): quita el cartel y el sonido cuando un arma desbloquea un acabado. El acabado se desbloquea igual.
+* Equilibrio: la Viper .22 y la Hornet son menos fiables (plástico), la Sentinel 10 pierde algo de potencia de fuego, fiabilidad, ergonomía y precisión, y el retroceso y la fiabilidad de la Five-Seven bajan al nivel de la Mk. III.
+* La Boquilla de precisión ahora da +10 % por boquilla (máximo +20 %).
+* Las armas que ya tienes reciben las nuevas estadísticas solas.
+* Los contratos de armas de facción ahora pagan el 80 % del valor de las armas (antes 60 %).
+* Las copias limitadas de chips de Vex ahora cuestan un tercio del chip: 120 la Viper .22, 100 la Warden-10 y el Gatillo de competición.
+* El Mecenas ahora solo trata con armeros: viene por primera vez cuando el local es tuyo y firmaste el Contrato de Vex I.
+* Guía de tasación de revólveres antiguos: la página del estado muestra los tres revólveres en los cuatro estados, un revólver en buen estado ahora tiene algunas marcas de uso, la página de los sellos tiene títulos y el gatillo de competición está chapado en oro para verse sobre la aleación de competición.
+* La galería de tiro de Vex ordena tus armas por nombre y luego por valor.
+* Adaptado a la actualización del juego del 12 de diciembre: se admiten las nuevas armas y accesorios del juego, y los accesorios del mod ya no encajan en el subfusil Decker, el subfusil Stinger ni la escopeta de dos cañones.
+* Vex vende las tolvas a 140 cada una (el juego ahora las valora en 100).
+* El Kit de conversión letal cuesta 155 en Vex (antes 125): un arma de Vex más el kit ya no rinde más que el mejor encargo.
+Correcciones de errores
+* Los encargos pagados con un objeto vuelven a contar su valor para los retos de acabado, los compradores de Vex y la línea «vale».
+* Los objetos comprados a Vex y llevados en la mano con la tienda llena ya no se pierden: Vex los entrega al abrir la tienda si hay sitio, incluidos los que ya guardaba.
+* Al salir de lo de Vex, el juego y otros mods como Transit Quota devuelven primero tu bolsa.
+* Los mods que recuperan objetos perdidos ya no duplican los objetos temporales del mod.
+* Tras visitar a Vex, los mostradores, los créditos y la pestaña del tablón de la tienda siempre vuelven a su estado de día, también con mods que encadenan varios lugares por noche.
+* Fuera de los inicios de Armero, Vex también pasa en cuanto tienes un permiso de armas, y como muy tarde el día 7.
+* El destornillador en la FR1-ES ya no termina la partida: tras los avisos, Seguridad requisa la FR1-ES y su chip, y lo que llevaba montado vuelve a ti.
+* El representante corporativo que busca la FR1-ES ya solo vuelve una vez, y una mentira con éxito con todas las FR1-ES escondidas ahora da el chip, que va primero al mostrador.
+* Los personajes de la historia que compran una FR1-ES ya no vuelven a pedir un reembolso con frases que no son suyas.
+* El bocadillo de la FR1-ES ahora se oculta tras el menú de pausa, el mapa, el cuaderno y otras pantallas completas, y queda bajo las ventanas del juego.
+* La Cápsula de carga acepta balas sueltas apiladas por otros mods y las de cajas de munición del juego abiertas. El manual explica qué significa el %.
+* El Kit de suministros también toma productos terminados de la salida de las máquinas, como los lingotes del horno.
+* El Kit de suministros funciona en impresoras sin ranura de módulo.
+* Un Armero de pared con armas se vende a un cliente que compraría cada una de ellas.
+* Las ranuras del Armero de pared son más anchas: cabe una pistola con el silenciador Owl.
+* El Mecenas ya no vuelve a pedir una pieza ya entregada, enumera los modelos del fabricante que aún busca y acepta armas Redbriar por Frontier.
+* La línea «Estado: Nuevo» del Mecenas dice cómo lograrlo: impresa, o renovada en el Banco de renovación.
+* Los acabados de las hojas ya no esperan una venta en estado Nuevo.
+* Los encargos de servicio ya no piden potencia de fuego en armas sin pieza de potencia de fuego; piden otra estadística.
+* ¡Muchas gracias a AlberTTT y Rommel por los ventiladores de GPU! Este mod seguirá siendo 100 % gratis; si disfrutas de las actualizaciones, puedes apoyarlo y aparecer en el Manual del armero en Ko-fi: https://ko-fi.com/probablymazz
+
 3.0.2
 Cambios
 * Los carteles de Vex y de nutrifruta ahora se doblan en 3x1 en lugar de 3x3.

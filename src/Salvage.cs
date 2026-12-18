@@ -20,7 +20,7 @@ namespace GunsmithExpansion
 
         private static readonly HashSet<string> Electronic = new HashSet<string>
         {
-            "rds", "laser", "laser2", "ammo_display",
+            "rds", "laser", "laser2", "ammo_display", "sight_ar_reflex",
         };
 
         public static bool CanSalvage(GameItem tool, GameItem target) =>

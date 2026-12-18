@@ -209,9 +209,13 @@ namespace GunsmithExpansion
             item != null && BASES.Contains(item.identifier) && item.IsTag("GUN_CALIBER_TAG")
             && ROUNDS.ContainsKey(item.GetTagReadonly("GUN_CALIBER_TAG").GetInt());
 
-        // never stacked (mayStackItemFunc false by default), always in an inventory
+        // always in an inventory; plain rounds may be stacked by other mods, ours are treated one at a time
         private static bool IsAmmoTarget(GameItem item) =>
-            item != null && (IsBase(item) || IsRound(item)) && item.parentInventory != null && item.unitCount <= 1;
+            item != null && (IsBase(item) || (IsRound(item) && item.unitCount <= 1)) && item.parentInventory != null;
+
+        // our case, or the game's ammo box once unpacked (a packed one is sealed)
+        private static bool IsBox(GameItem item) =>
+            AmmoCase.IsCase(item) || (item.IsTag("AMMO_BOX_TAG") && !item.IsTag("AMMO_BOX_PACKAGED_TAG"));
 
         private static bool MayUse(GameItem capsule, GameItem target)
         {
@@ -220,7 +224,7 @@ namespace GunsmithExpansion
                 if (capsule?.identifier != CAPSULE || !Owned(capsule, target)) return false;
                 if (ChargeOf(capsule) == null)
                     return target.IsTag("LIQUID_CONTAINER_TAG") && !target.IsTag("WINE_CONTAINER_TAG") && WaterHelper.GetTotalVolume(target) >= CHARGE_UL;
-                return IsAmmoTarget(target) || AmmoCase.IsCase(target);
+                return IsAmmoTarget(target) || IsBox(target);
             }
             catch (Exception e) { PatchGuard.Fail("ChemAmmo.MayUse", e); return false; }
         }
@@ -232,7 +236,7 @@ namespace GunsmithExpansion
                 if (!MayUse(capsule, target)) return false;
                 string charge = ChargeOf(capsule);
                 if (charge == null) return MixTrait(target) != null;
-                if (AmmoCase.IsCase(target)) return RoundsIn(target).Any(r => Accepts(r, charge));
+                if (IsBox(target)) return RoundsIn(target).Any(r => Accepts(r, charge));
                 return Accepts(target, charge);
             }
             catch (Exception e) { PatchGuard.Fail("ChemAmmo.CanUse", e); return false; }
@@ -265,7 +269,9 @@ namespace GunsmithExpansion
                     AudioHelper.DropperDraw();
                     return;
                 }
-                List<GameItem> rounds = AmmoCase.IsCase(target) ? RoundsIn(target) : new List<GameItem> { target };
+                // a stack counts once per round
+                List<GameItem> rounds = (IsBox(target) ? RoundsIn(target) : new List<GameItem> { target })
+                    .SelectMany(r => Enumerable.Repeat(r, Math.Max(1, r.unitCount))).ToList();
                 foreach (GameItem round in rounds)
                 {
                     if (DosesOf(capsule) <= 0) break;
@@ -299,9 +305,16 @@ namespace GunsmithExpansion
             Apply(chem, round.unitValue, new List<string> { trait });
             // a stolen round stays stolen (fencing crime, StolenHelper / SecData)
             if (StolenHelper.IsStolenItem(round)) StolenHelper.SetHeat(chem, round.GetTagReadonly("STOLEN_VALUE_INT").GetInt());
+            if (round.unitCount > 1)
+            {
+                // a stack: ours goes in first, then one round leaves the stack
+                if (where == null || GraphUtils.TryAcceptAll(where, chem) > 0) { Gsx.Discard(chem); return false; }
+                Gsx.Discard(round.GetSplitItem(1));
+                return true;
+            }
             if (where == null || !where.Expel(round))
             {
-                GraphUtils.DestroyIfUnplaced(chem);
+                Gsx.Discard(chem);
                 return false;
             }
             if (GraphUtils.TryAcceptAll(where, chem) == 0)   // returns what it could not place
@@ -310,7 +323,7 @@ namespace GunsmithExpansion
                 return true;
             }
             // ours does not fit (another mod's filter, a shape that changed): put the round back, drop ours
-            GraphUtils.DestroyIfUnplaced(chem);
+            Gsx.Discard(chem);
             if (GraphUtils.TryAcceptAll(where, round) > 0 || round.parentInventory == null) Gsx.Give(round);
             return false;
         }

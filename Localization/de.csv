@@ -205,7 +205,7 @@ module_effect_nozzle,Komplett aus Kunststoff gedruckte Waffen: Werte +{0} %
 gsx_module_cnc_series_name,Serien-CNC-Modul
 gsx_module_cnc_series_desc,"Ein Druckermodul, das jedem Gehäusedruck ein weiteres Gehäuse aus demselben Material hinzufügt. Wirkt nicht bei Waffen, die komplett aus Kunststoff gedruckt werden (Viper, Hornet, Liberator). Langsam und stromhungrig. Stapelbar. Überschuss geht in deinen Laden."
 gsx_module_nozzle_name,Präzisionsdüse
-gsx_module_nozzle_desc,"Verbessert Waffen, die in einem Stück aus Kunststoff gedruckt werden (Warden-10, Viper, Hornet, Liberator). Eine Düse erhöht die Waffenwerte um 20 %, zwei um 40 %. Der Druck dauert etwas länger."
+gsx_module_nozzle_desc,"Verbessert Waffen, die in einem Stück aus Kunststoff gedruckt werden (Warden-10, Viper, Hornet, Liberator). Eine Düse erhöht die Waffenwerte um 10 %, zwei um 20 %. Der Druck dauert etwas länger."
 printer_frame_moved,Drucker: Ausgabefach voll. In deinen Laden gestellt: Gehäuse „{1}“ x{0}.
 printer_frame_waiting,"Drucker: Ausgabefach und Laden voll. Wartet im Drucker: Gehäuse „{1}“ x{0}. Kommt in der nächsten Nacht heraus, in der Platz ist."
 printer_stalled_nightlog,"Drucker: Seine Module senken die Geschwindigkeit auf 0, daher wurde nichts gedruckt. Nimm ein Modul heraus."
@@ -213,27 +213,22 @@ guide_name,Waffenschmied-Handbuch
 guide_desc,"Ein praktisches Handbuch mit allen Informationen zu Vex’ Verträgen, Waffenscheinen und zum Waffendruck."
 guide_title,Waffenschmied-Handbuch
 guide_h1,Vex und ihre Verträge
-guide_1_intro,"Vex besucht deinen Laden, sobald du ins Waffengeschäft einsteigst, und öffnet dann nachts ihre Waffenkammer. Ihre Verträge werden im Netzwerk verkauft."
-guide_1_price,"Vex verkauft teuer: Sie liefert, was sonst niemand verkauft, keine Ware zum Weiterverkauf."
-guide_1_c1,"Vertrag I (250): Viper, Präzisionsaufsätze, 3D-Drucker, Präzisionsdüse, Überholungswerkbank."
-guide_1_c2,"Vertrag II (500): Sentinel, Blunderpipe, Bajonett, .45-Munition, Metall- und CNC-Module, Waffenkiste."
-guide_1_c3,"Vertrag III (800): Hornet, Pile Driver, Longsight, .12-Munition, Serien-CNC-Modul, Goldeinlagen, Sammlerkiste."
-guide_1_note,"Ein Vertrag zählt nur, solange du für seinen Rang abgesichert bist."
+guide_1_intro,"Vex kommt, sobald du mit Waffen handelst; ihre Waffenkammer öffnet nachts."
+guide_1_c1,"Vertrag I (250): Viper, Präzisionsaufsätze, 3D-Drucker, Überholungswerkbank."
+guide_1_c2,"Vertrag II (500): Sentinel, Blunderpipe, Druckermodule, Waffenkiste."
+guide_1_c3,"Vertrag III (800): Hornet, Pile Driver, Longsight, Sammlerkiste."
 guide_h2,Abgesichert sein
 guide_2_permit,Waffen­schein
 guide_2_permit_v,Security 20 / 50 / 80: legale Waffen
 guide_2_bm,Schwarz­markt
 guide_2_bm_v,"Ansehen 20 / 40 / 60: Schmuggelware, Vex’ Katze"
-guide_2_showcase,Ein Waffenschein oder eine von Vex’ Katzen im Schaufenster bringt Waffenkäufer.
-guide_2_note_buyers,"Kein Waffenschein: Vex’ Glückskatzen (weiß, schwarz, gold: Stufen I bis III) ziehen ihre Käufer an (+25 %), so oft wie ein Waffenschein."
-guide_2_note_buyers_papers,"Vex’ Glückskatzen (weiß, schwarz, gold: Stufen I bis III) ziehen ihre Käufer an (+25 %): ohne Waffenschein so oft wie ein Waffenschein, mit einem halb so oft. Diese Käufer haben keine Papiere: Jede an sie verkaufte Waffe erzeugt Beweise."
-guide_2_note_risk,"Jede ohne Waffenschein verkaufte Waffe erzeugt Beweise; bei 100 droht eine Geldstrafe oder Festnahme. Abhilfe: Wilds Fixer (Netzwerk), eine Stufe pro Rang."
+guide_2_showcase,Schaufenster: Ein Waffenschein oder eine Glückskatze (I-III) bringt Waffenkäufer.
+guide_2_note_risk,Ohne Waffenschein: Jede verkaufte Waffe erzeugt Beweise. Wilds Fixer senken sie.
 guide_h3,Drucken
 guide_3_printer,Vex verkauft den 3D-Drucker aus Vertrag I.
 guide_3_plastic,Viper und Hornet werden komplett aus Kunststoff gedruckt.
 guide_3_frame,Gehäuse + Waffenteil = eine Waffe. Für Gehäuse braucht es das Metalldruckmodul und das CNC-Modul.
-guide_3_ingot,"Je reiner die Metallbarren, desto besser die Waffe: bis zu +100 % Werte."
-guide_3_note,Präzisionsdüse: +20 %. Serien-CNC: 2 Gehäuse pro Druck.
+guide_3_ingot,Metallbarren: reinere geben bis zu +100 % Werte; Präzisionsdüse +10 %.
 guide_h4,Ränge und Auftragsbuch
 guide_4_r1,Rang I
 guide_4_r1_v,Viper
@@ -242,12 +237,6 @@ guide_4_r2_v,"Sentinel, Blunderpipe, Five-Seven, Fries, Aurora"
 guide_4_r3,Rang III
 guide_4_r3_v,"Hornet, Pile Driver, Longsight, Bulldogge, Malorian"
 guide_4_rule,"Der Rang einer Waffe ist zugleich ihre Schmuggelstufe, ihr Waffenschein und ihr Vertrag."
-guide_4_note_book,"Jeder gelieferte Auftrag bringt Punkte: seinen Rang (1, 2 oder 3), plus 1, wenn alle Boni erfüllt sind. 10 Punkte = 5 % Rabatt auf Vex’ Waffen und Chips, bis zu 20 %. Zeig bei Vex auf die Preisliste, um deine Punkte zu sehen."
-guide_4_parts,Der Schraubenzieher zerlegt eine Waffe in Teile.
-guide_1_pic,"Vex, die Waffenschmiedin der Nacht. Niemand hat je ihr Gesicht gesehen."
-guide_2_pic,"Ein Waffenschein, eine Sentinel, eine Blunderpipe: weswegen Käufer kommen."
-guide_3_pic,Gedrucktes Gehäuse + Waffenteil = funktionierende Waffe.
-guide_4_pic,"Ränge I, II und III: Viper, Sentinel, Longsight."
 gsx_refurb_bench_name,Überholungswerkbank
 gsx_refurb_bench_desc,"Verbessert jede Nacht eine deiner Waffen sicher um eine Zustandsstufe: {0} Waffenteile pro Stufe, {1} Teile und {2} Metallbarren für „Neu“."
 gsx_refurb_bench_desc2,"Hebt jede Nacht eine deiner Waffen um eine Zustandsstufe an, ohne Fehlschlag. Kostet Metallbarren (ein Barren zählt als {0} Waffenteile, {1} bei sehr hoher Reinheit, {2} bei perfekter Reinheit) oder Waffenteile. Wertvolle Waffen kosten mehr."
@@ -472,6 +461,9 @@ config_order_day_tip,Die Waffenaufträge des Mods kommen erst ab diesem Tag. Sta
 config_section_clients,Kunden
 config_tinkerer_rate,Besuche des Waffenbastlers (%)
 config_tinkerer_rate_tip,"Wie oft der Waffenbastler kommt, in % des Normalwerts: 50 % pro Tag, wenn ein Aufsatz im Schaufenster liegt, ohne nie. 0 = nie. Standard: 100."
+config_section_finish,Finishes
+config_finish_notice,Freischalt-Hinweis
+config_finish_notice_tip,"Banner und Ton, wenn eine Waffe ein Finish freischaltet. Aus: Das Finish wird trotzdem freigeschaltet."
 gsx_printed_part_name,Kunststoff-Waffenteil
 gsx_printed_part_desc,Ein Waffenteil aus Kunststoff. Repariert gedruckte Kunststoffwaffen bis zum Zustand „Gut“.
 gsx_printed_part_flavor,"Gut genug für eine Waffe, die ohnehin aus einem Drucker kam."
@@ -498,14 +490,10 @@ gsx_autoloader_auto_off,Auto: Aus
 gsx_autoloader_auto_tip,An: Vor jedem Druck holt der Drucker seine Materialien aus deinem Laden.
 gsx_autoloader_installed,Nachschubsatz installiert
 guide_h5,Erste Tage
-guide_h5b,Erste Wochen
-guide_5_viper,"3 Filamentspulen drucken eine Viper im Wert von 120: verkaufen, die nächste drucken."
-guide_5_buyers,Vex’ Käufer zahlen 25 % mehr. Start als Waffenschmied im Untergrund: Zwei kommen an Tag 3 und 5; ihre Leitung (8390) schickt mehr.
-guide_5_tinkerer,"Der Waffenbastler kauft lose Aufsätze. Er kommt nur, wenn einer im Schaufenster liegt."
-guide_5_hopper,"Einlauftrichter (Vex, Vertrag II) füttern einen Drucker aus einem Behälter: kein Nachladen von Hand mehr."
-guide_5_orders,"Ab Tag 4 kann ein Käufer eine Waffe bestellen: 25 % Anzahlung und ein Waffenauftrag, Rückkehr nach 3 Tagen."
-guide_5_resell,Mit „Neonschild: Schusswaffen“ im Schaufenster bringen Verkäufer gebrauchte Waffen mit 20 % Rabatt: Repariere sie mit Waffenteilen und liefere sie dann aus.
-guide_5_note,"Aufsatz-Chips amortisieren sich in 1 bis 2 Wochen, Waffen-Chips in 3 bis 5 (Druckermodule eingerechnet). Mit Waffenschein hinterlassen gedruckte Waffen keine Beweise."
+guide_5_viper,Viper: 3 Filamentspulen drucken eine im Wert von 120.
+guide_5_buyers,"Vex’ Käufer: +25 %; zwei kommen an Tag 3 und 5, danach wähle 8390."
+guide_5_orders,"Waffenauftrag (ab Tag 4): 25 % Anzahlung, der Käufer holt die Waffe 3 Tage später ab."
+guide_5_resell,„Neonschild: Schusswaffen“: gebrauchte Waffen mit 20 % Rabatt; Waffenteile reparieren sie.
 range_title,Vex’ Schießstand
 range_desc,"Vex eröffnet in ihrem Hinterzimmer einen Schießstand. Teste dort eine Waffe für {0} Credits und eine Patrone: Ein gutes Ergebnis bringt einen Beschussstempel, der den Wert um +5 % bis +15 % steigert."
 range_bought,Du hast bereits Zugang zu Vex’ Schießstand.
@@ -562,29 +550,23 @@ gsx_attach_any_except,"Passt auf jede Waffe mit diesem Platz, außer: {0}"
 gsx_attach_sep,","
 shop_vex_syndicate,Syndikat-Ausrüstung ist im Umlauf. Eine C20-R nimmt meine Visiere und Schalldämpfer problemlos.
 guide_h6,Syndikat-Ausrüstung
-guide_6_c20r,"Die C20-R nimmt Vex’ Visiere, Schalldämpfer, Bremse & Licht (kein 10-mm-Satz). Die Überholungswerkbank repariert Syndikat-Waffen."
-guide_6_pen,Der Cybersun Pen wirkt wie ein Schraubenzieher und zerlegt auch lose Aufsätze.
-guide_6_press,Vex’ Presse für hülsenlose .22-Munition druckt Cobra-Patronen: 4 für 2 Metallschrott und 1 Filament.
-guide_6_vex,"Ab Rang 2 bietet Vex’ Syndikat-Bestand Cobra, C20-R, Magazine & Munition. Sprengstoffaufträge nehmen Minibomben."
-guide_6_crates,"Rang-2-Aufträge können hülsenlose Waffen fordern. Waffenkisten liefern Cobra, C20-R oder eine Syndikatskiste (Rang 3)."
-guide_6_note,Ab Tag 14 (40 Schwarzmarkt-Ansehen) verkaufen Ex-Syndikatsagenten Uplinks und Telekristalle.
+guide_6_c20r,"C20-R: nimmt Vex’ Visiere, Schalldämpfer, Bremse & Licht; die Überholungswerkbank repariert sie."
+guide_6_pen,"Cybersun Pen: ein Schraubenzieher, der auch lose Aufsätze zerlegt."
+guide_6_press,Presse für hülsenlose .22 (Vex): Cobra-Patronen.
+guide_6_vex,"Vex’ Syndikat-Bestand (Rang 2): Cobra, C20-R, Magazine, Munition; auch Waffenkisten."
 guide_h7,Vex bei Nacht
-guide_7_card,Vex gibt dir ihre Karte in der Waffenkammer: Wähle 8390. Nach jeder Leistung ist die Leitung 4 Tage lang besetzt.
-guide_7_buyer,"„Schick mir einen Käufer“: 25 / 50 / 90 Credits je nach Rang, er kommt morgen. Mit Waffenschein keine Beweise; ohne +25 % und Beweise."
-guide_7_courier,„Material liefern“: Ihr Kurier kommt morgen. Einzeln zu ihren Preisen +20 % kaufen oder die ganze Lieferung mit 15 % Rabatt nehmen.
-guide_7_events,"In manchen Nächten ist ihre Waffenkammer geschlossen (Razzia, Abriegelung); andere bringen ein seltenes Stück oder eine Rabattnacht."
-guide_7_discount,"Auftragsbuch und Schwarzmarktkontakte senken nur ihre Waffen und Chips: Munition, Material und Aufsätze behalten ihren Preis."
+guide_7_buyer,"„Schick mir einen Käufer“: 25 / 50 / 90 je nach Rang, er kommt morgen."
+guide_7_events,"Manche Nächte: Waffenkammer zu (Razzia, Abriegelung), ein seltenes Stück oder Rabatte."
 guide_h8,Ausrüstung für deinen Laden
-guide_8_bench,"Überholungswerkbank (Vex, Rang I): verbessert jede Nacht eine Waffe um eine Zustandsstufe, bis „Neu“. Kostet Waffenteile (oder Barren) und Strom."
-guide_8_locker,"Waffenschrank (Vex): fasst 4 Waffen, eine pro Fach. Wird mit dem Inhalt verkauft."
-guide_8_ammo,"Munitionskoffer (Vex): fasst bis zu 10 Patronen eines Kalibers. Wird samt Inhalt an Käufer verkauft, die Munition wollen."
-guide_8_lethal,Warden-10 und Riotbreaker sind nicht tödlich: kein Waffenschein nötig. Ein Umrüstsatz macht echte Waffen daraus (Rang I).
-guide_8_crates,Kisten (Vex): Teilekiste = 2 Aufsätze; Versiegelte Waffenkiste = 1 zufällige Waffe; Sammlerkiste = eine neue Spitzenwaffe und 2 seltene Aufsätze.
+guide_8_bench,"Überholungswerkbank: +1 Zustandsstufe pro Nacht, bis „Neu“; braucht Waffenteile und Barren."
+guide_8_locker,"Waffenschrank: 4 Waffen, wird mit ihnen verkauft."
+guide_8_ammo,"Munitionskoffer: 10 Patronen eines Kalibers, wird mit ihnen verkauft."
+guide_8_lethal,Umrüstsatz: Warden-10 oder Riotbreaker → Waffe von Rang I.
 guide_h9,Druckerzubehör
-guide_9_press,Presschips stellen Munition aus Metallschrott her (Kaliber 12: plus Filament). Nur die .22-Presse läuft ohne das Metalldruckmodul.
-guide_9_batch,"Serien-Lademodul: +1 Munitionspackung pro Pressdruck aus denselben Materialien. Langsam, stromhungrig, stapelbar."
-guide_9_pouch,Chiptasche (Vex): fasst 16 Chips. Steck sie in den Chipschacht des Druckers und wähle dann das Rezept daraus.
-guide_9_kit,"Nachschubsatz (Vex, Rang II): auf den Drucker anwenden. Er holt dann die Materialien des Chips aus deinem Laden und listet die Chips deines Ladens auf."
+guide_9_press,Presschips: Munition aus Metallschrott; alle außer .22 brauchen das Metalldruckmodul.
+guide_9_batch,Serien-Lademodul: +1 Munitionspackung pro Druck. Langsam; stapelbar.
+guide_9_pouch,Chiptasche: 16 Chips; wähle das Rezept daraus im Chipschacht.
+guide_9_kit,"Nachschubsatz: versorgt einen Drucker aus deinem Laden, listet seine Chips."
 order_syndicate,"Ich brauche ein hülsenloses Stück. Kein Messing auf dem Boden, nichts bleibt zurück."
 event_vex_syndicate_desc,"Vex hat Syndikat-Ausrüstung in die Hände bekommen: eine Cobra, hülsenlose Patronen und eine C20-R aus Vertrag III."
 shop_vex_event_syndicate,"Eine Syndikat-Kiste ist durchgekommen. Cobra, hülsenlose Patronen. Greifen Sie zu, solange sie da sind."
@@ -607,13 +589,11 @@ gsx_tagged_parcel_flavor,"Vex verkauft es, wie es ist. „Ich öffne die nicht. 
 rare_crate_weapon,{0} % Chance auf einen Metallbarren perfekter Reinheit.
 parcel_opened,Der Tracker des Pakets hat ausgelöst. Security verbucht den Besitz gestohlener Ware in deinem Laden.
 guide_rare_h,Metall perfekter Reinheit
-guide_rare_ore,"Metallbarren perfekter Reinheit: für Spitzengehäuse, den Legierungseinsatz und das Ballistische Visier. Jeder Barren im Druckereingang muss perfekte Reinheit haben, sonst startet der Druck nicht."
-guide_rare_elec,Elektronikteile (gewöhnlich): für Lancet und Ballistisches Visier.
+guide_rare_ore,"Barren perfekter Reinheit: Spitzengehäuse, Legierungseinsatz, Ballistisches Visier; der ganze Druck braucht sie."
+guide_rare_elec,Elektronikteile (gewöhnlich): Lancet und Ballistisches Visier.
 guide_rare_guns,Rang III
 guide_rare_guns_v,"Lancet, Stampede, Bastion"
-guide_rare_sources,"Quellen: ein Schmelzofen, der nur mit Metallerz gefüttert wird, mit hohem Qualitätsbonus; Versiegelte Waffenkisten (kleine Chance). Eine zerlegte Spitzenwaffe gibt kein perfektes Metall zurück. Verkäufer von Rang III bringen manchmal eine abgenutzte mit."
-guide_rare_chips,"Baupläne: Niemand verkauft die Spitzenchips. Vex verkauft die Waffen; die erste jedes Modells, die du mit dem Schraubenzieher zerlegst, liefert ihren Chip."
-guide_rare_parcel,"Vex’ Markiertes Paket ist der eigene Bestand von Security an perfekten Barren, aber sein Öffnen zählt für Security als Besitz gestohlener Ware."
+guide_rare_sources,Quellen: ein Schmelzofen nur mit Metallerz; Versiegelte Waffenkisten. Chips: zerlege die erste Waffe jedes Modells.
 rare_tag_perfect,Nur Metallbarren perfekter Reinheit im Eingang
 gsx_fries_display_line,Im Schaufenster: ruft Augmentierte und gesuchte Kriminelle laut aus (Risiko zurück auf {0} %).
 fries_aug_1,"AUG-ALARM! AUG-ALARM! Der hier hat mehr Chrom als ich, Depp!"
@@ -699,7 +679,7 @@ fries_beacon_again,"Zu spät, Depp. Sie kommen."
 fries_officer_greet,"Das ist er! Er hat versucht, MICH AUSEINANDERZUNEHMEN!"
 fries_officer_1,Security. An dieser Adresse wurde das Notsignal eines Konzerns ausgelöst.
 fries_officer_2,"Diese Pistole ist ein geheimer Prototyp. Als gestohlen gemeldet. Und Sie haben versucht, sie zu öffnen."
-fries_officer_3,Besitz eines gestohlenen Prototyps. Sie sind verhaftet. Hände auf den Tresen.
+fries_officer_3,"Besitz eines gestohlenen Prototyps. Wir beschlagnahmen ihn, samt Chip. Seien Sie froh, dass wir Sie nicht gleich mitnehmen."
 fries_muffle_1,mf
 fries_muffle_2,mmf
 fries_muffle_3,mmmmf
@@ -741,7 +721,8 @@ patron_hello_1,Ich bin wegen meines Stücks gekommen.
 patron_hello_2,"Mal sehen, was Sie für mich gefunden haben."
 patron_hello_3,Meine Sammlung wartet. Zeigen Sie her.
 patron_row_maker,Hersteller: {0}
-patron_row_new,Zustand: Neu
+patron_row_new,Zustand: Neu (gedruckt oder auf der Überholungswerkbank aufgewertet)
+patron_from,Ihr Sortiment: {0}.
 patron_row_model,Ein Modell noch nicht in seiner Sammlung
 patron_row_inlay,Goldeinlage montiert
 patron_row_crown,Ein Sammlerstück
@@ -785,13 +766,12 @@ patron_gallery_bonus,"Besucher, die deine Arbeit dort gesehen haben: Alle {0} Ta
 patron_gallery_none,"Sobald ein Kreis komplett ist, kommen die Besucher seiner Galerie in deinen Laden."
 patron_gallery_nightlog,"Ein Besucher der Galerie des Patrons, begeistert von deiner Arbeit, kommt heute, um eine Waffe zu kaufen."
 guide_patron_h,Der Patron
-guide_patron_list,"Sobald du den Laden besitzt, legt der Patron seine Liste auf den Tresen: das gewünschte Stück, seinen nächsten Besuch und das Vermögen, auf das er wartet."
-guide_patron_circles,"Vier Kreise, geöffnet durch dein geschätztes Gesamtvermögen: 15.000, 40.000, 100.000, 175.000. Jeder abgeschlossene Kreis erhöht dein Ansehen auf den Oberdecks und bringt ein Sammlerstück."
-guide_patron_auction,"Ab Kreis III öffnet sein Auktionshaus samstagabends: bezahlter Eintritt, drei Lose, Gebote gegen einen Sammler. Gewonnene Lose werden in den Laden geliefert."
-guide_patron_gallery,"Seine Galerie zeigt die Stücke, die du ihm gegeben hast. Jeder abgeschlossene Kreis bringt mehr Besucher: Ein Bürger der Oberdecks kauft alle 7, 6, 5, dann 4 Tage eine Waffe."
-guide_patron_fee,"Der Eintritt kostet 2.000, dann 3.500 ab Kreis IV und 5.000, sobald die Sammlung komplett ist; die Reise verbraucht deine Nacht. Der Sammler bietet oft deutlich über dem Schätzwert."
+guide_patron_list,"Patron: Sobald du den Laden besitzt und den Vertrag mit Vex I unterschrieben hast, nennt seine Liste auf dem Tresen seinen Wunsch."
+guide_patron_circles,Kreise (Vermögen 15.000 / 40.000 / 100.000 / 175.000): Ansehen auf den Oberdecks und ein Sammlerstück.
+guide_patron_auction,"Auktion (Kreis III, Samstagabend): Eintritt ab 2.000, drei Lose gegen einen Sammler."
+guide_patron_gallery,"Beispiel: Nach Kreis I kauft ein Bürger der Oberdecks alle 7 Tage; dann 6, 5, 4."
 gsx_chem_capsule_name,Ladungskapsel
-gsx_chem_capsule_desc,"Auf einen Flüssigkeitsbehälter anwenden, um 25 ml aufzuziehen, dann auf Munition: Die Mischung verleiht 5 Patronen ein Merkmal."
+gsx_chem_capsule_desc,"Auf einen Flüssigkeitsbehälter anwenden, um 25 ml aufzuziehen, dann auf normale .22- oder 10-mm-Patronen oder eine offene Munitionsschachtel: Die Mischung verleiht 5 Patronen ein Merkmal."
 gsx_chem_round_22_name,.22-SR-Munition
 gsx_chem_round_10_name,10-mm-Munition
 gsx_chem_round_45_name,.45-AFP-Munition
@@ -818,15 +798,14 @@ chem_buyer_right,Das ist das Zeug.
 chem_buyer_wrong,Nicht das. Nur Patronen mit dem Merkmal „{0}“.
 chem_buyer_premium,Prämie für Spezialmunition
 guide_chem_h,Chemische Munition
-guide_chem_capsule,"Ladungskapsel (Vex, Vertrag I): auf einen Behälter mit 25 ml einer Mischung anwenden, dann auf normale Munition. Eine Ladung = 5 Patronen."
+guide_chem_capsule,"Ladungskapsel (Vex, Vertrag I): lädt normale .22/10-mm-Munition (nicht panzerbrechend, nicht nicht-tödlich), lose oder in offener Schachtel."
 guide_chem_mixes,Beruhigungsmittel: Traumkappenextrakt 30 %\nGiftig: Albtraumextrakt 30 %\nBrand: Alkohol 40 % + Fettbinder 15 %\nÄtzend: Säure 60 %
-guide_chem_rounds,"Normale Munition: .22, 10 mm, .45 und Kaliber 12. Jedes Merkmal erhöht Wert und Schmuggelware. Munitionskäufer nehmen sie ab; ein Spezialkäufer zahlt mehr für das Merkmal, nach dem er fragt."
-guide_chem_rules,Zwei Merkmale pro Patrone. Beruhigungsmittel verträgt kein anderes; Brand und Giftig mischen sich nie.
+guide_chem_rules,Merkmale erhöhen Wert und Schmuggelstufe. Höchstens zwei; Beruhigungsmittel allein; nie Brand mit Giftig.
 guide_fil_h,3D-Druck-Filament
-guide_fil_blend,Nutrifrucht im Mixer verarbeiten: Der Behälter füllt sich mit Stärke und Wasser. Etwas Säure dazugeben.
-guide_fil_dry,Trockne den Behälter im Verdampfer: Er entzieht pro Nacht 300 ml Wasser oder mehr.
-guide_fil_die,"Filamentform (Vex, Vertrag I): auf den Behälter mit der Trockenmischung anwenden. 25 ml Stärke + 2 ml Säure = 1 Filament."
-guide_fil_note,"Bewegen Sie über den Behälter: Es zeigt an, wie viele Filamente es geben wird oder was fehlt."
+guide_fil_blend,Mixer: Nutrifrucht gibt Stärke und Wasser; gib etwas Säure dazu.
+guide_fil_dry,"Verdampfer: trocknet den Behälter, 300 ml Wasser oder mehr pro Nacht."
+guide_fil_die,"Filamentform (Vex, Vertrag I): auf den trockenen Behälter, 25 ml Stärke + 2 ml Säure = 1 Filament."
+guide_fil_note,Beispiel: 100 ml Stärke + 8 ml Säure = 4 Filamente (mit der Maus darüber zeigen).
 arms_rev_title,Gartengeräte
 arms_rev_desc_1,"Neue Gartengeräte, klein genug für die Tasche."
 arms_rev_desc_2,"Robustere Gartengeräte, die lange halten."
@@ -873,10 +852,10 @@ arms_letter_body_rev,"Die Waffen, die Sie uns verkauft haben, haben die Unterdec
 arms_letter_body_sec,"Im Namen des Kommandos danke ich Ihnen für Ihren Dienst an der Security-Abteilung. Ihre Ausrüstung hat unsere Offiziere versorgt, als wir sie am dringendsten brauchten."
 arms_letter_body_bm,"Sie hätten an jeden verkaufen können. Sie haben an meine Leute verkauft, und jetzt läuft dieses Deck auf unseren Geschäften. Werden Sie deswegen bloß nicht sentimental. - V"
 guide_arms_h,Eine Fraktion bewaffnen
-guide_arms_lots,"Ab Tag 10 stellen die Revolution, Security (mit dem Waffenschein dieses Rangs) und der Schwarzmarkt Waffenlose auf deinem PC ein, dazu die Marktplatz-Anfragen."
-guide_arms_pay,"Ein Los zahlt weniger als der Ladenverkauf (deckt aber ungefähr die Herstellungskosten), erhöht dein Ansehen bei dieser Fraktion und senkt es bei ihrem Feind."
-guide_arms_end,"Sobald du den Laden kaufst, kommt die Fraktion, die du am meisten bewaffnet hast, um dir zu danken."
-guide_arms_note,"Ein Los nimmt die ersten Waffen dieses Modells aus deinem Laden, Aufsätze inklusive: Befülle es erst, wenn nur noch die zu liefernden Waffen übrig sind."
+guide_arms_lots,"Waffenlose (Tag 10): Revolution, Security, Schwarzmarkt, in den Marktplatz-Anfragen."
+guide_arms_pay,"Zahlung: 60 % ihres Werts; die Fraktion mag dich mehr, ihr Feind weniger."
+guide_arms_end,"Kauf den Laden: Die Fraktion, die du am meisten bewaffnet hast, kommt dir danken."
+guide_arms_note,"Ein Los nimmt die ersten passenden Waffen aus deinem Laden, Aufsätze inklusive."
 gsx_renegade_name,Renegade (ohne Begrenzung)
 gsx_renegade_desc,"Hohe Leistung, aber instabil und illegal. Eine .45-AFP-Pistole um einen Hypertech-Rückstoßregler, dem die Sicherungen entfernt wurden."
 gsx_renegade_flavor,"Schlägt härter und trifft genauer als jede Pistole der Station, wenn sie nicht klemmt. Niemand repariert, was niemand besitzen darf."
@@ -891,35 +870,35 @@ uncapped_buyer_1,"Man hört, Sie haben Hardware ohne Begrenzung. Meine Kunden za
 uncapped_buyer_2,Ich habe {0} Credits und zahle eine Prämie. Nur Stücke ohne Begrenzung.
 uncapped_buyer_premium,Schwarzmarktprämie
 guide_uncapped_h,Waffen ohne Begrenzung
-guide_uncapped_rule,"Kritische Schmuggelware: Kein Waffenschein deckt sie ab. Weit stärker als jede andere Waffe, aber kaum zuverlässig und schwer zu reparieren."
-guide_uncapped_where,"Kein Chip. Ein Waffenschmuggler bringt eine, sobald der Schwarzmarkt dir vertraut (Ansehen 60), und Vex hat ab Rang III in Nächten mit Sonderwaren eine."
-guide_uncapped_sell,"Solange du eine besitzt, kann ein Schwarzmarkt-Makler sie kaufen und zahlt eine Prämie auf den Aufschlagpreis."
-guide_uncapped_risk,"Bei einer Inspektion gefunden: Festnahme, außer du hast Freunde in hohen Positionen. Jeder Verkauf ist ein Waffenhandelsdelikt auf Basis des Aufschlagpreises."
+guide_uncapped_rule,"Waffen ohne Begrenzung: kritische Schmuggelware, kein Waffenschein deckt sie ab. Weit stärker, kaum zuverlässig."
+guide_uncapped_where,"Quellen: ein Waffenschmuggler (Schwarzmarkt 60), Vex’ Sonderwaren ab Rang III."
+guide_uncapped_sell,Beispiel: Ein Makler zahlt vielleicht 50 % ihres Werts auf den Aufschlagpreis drauf.
+guide_uncapped_risk,Bei einer Inspektion gefunden: Festnahme. Jeder Verkauf ist Waffenhandel.
 limited_chip_name,"{0}, Begrenzte Kopie"
 limited_chip_desc,Eine billige Kopie eines 3D-Drucker-Bauplans. Sie nutzt sich bei jedem Druck ab und ist danach unbrauchbar.
 limited_chip_spent,eine unverbrauchte Kopie
 limited_chip_bagged,eine ausgepackte Kopie
 guide_limited_h,Begrenzte Kopien
-guide_limited_copies,"Begrenzte Kopien (Vex, bis Vertrag II): Warden-10 von Anfang an, Viper .22 und Matchabzug mit Vertrag I. Halber Preis des Chips, für 3 Drucke (Waffen) oder 4 (Abzug)."
-guide_limited_bag,"In einer Tüte verkauft: Zum Öffnen doppelklicken, vorher nimmt der Drucker sie nicht. Jeder fertige Druck kostet einen Punkt Haltbarkeit."
-guide_limited_note,"Abgenutzt druckt eine Kopie nicht mehr und ist nur noch ein Zehntel ihres Werts wert. Zwei Kopien kosten so viel wie der Chip, der sich nie abnutzt."
+guide_limited_copies,"Begrenzte Kopien (Vex, bis Vertrag II): Warden-10, Viper .22, Matchabzug, zum halben Preis."
+guide_limited_bag,Tüte: zum Öffnen doppelklicken. 1 Haltbarkeit pro Druck; abgenutzt ein Zehntel des Werts.
+guide_limited_note,"Beispiel: Eine Waffenkopie druckt 3 Mal; zwei Kopien kosten so viel wie der Chip, der sich nie abnutzt."
 guide_range_h,Vex' Schießstand
-guide_range_test,"Wild-Netzwerk, nach Vertrag II (400). Am nächsten Tag kommt Vex vorbei; danach klickst du sie in ihrer Waffenkammer an und wählst die Waffe zum Testen."
-guide_range_game,"15 Credits und eine Patrone, deine oder Vex'. 10 Ziele fallen nacheinander herab: schieß mit der Maus. 3 Zivilisten kosten je 2 Punkte; 3 Treffer in Folge geben 1 dazu."
-guide_range_mark,"Bronze, Silber oder Gold: ein Beschusszeichen, +5 / +10 / +15 % des Waffenwerts. Die Schwellen hängen von der Waffe ab. Dein Bestwert mit jeder Waffe bleibt; Vex hat ihren zum Schlagen."
+guide_range_test,"Schießstand: Wild-Netzwerk, nach Vertrag II (400); wähle eine Waffe in Vex’ Waffenkammer."
+guide_range_game,"Test: 15 Credits und eine Patrone. Triff 10 Ziele, verschone die 3 Zivilisten."
+guide_range_mark,"Beispiel: Beschusszeichen Gold: +15 % Wert (Silber +10 %, Bronze +5 %)."
 guide_fries_h,FR1-ES
-guide_fries_case,In der Vitrine verrät FR1-ES lautstark getarnte Augs und gesuchte Kriminelle: seine Heat steigt wieder auf 100 %.
-guide_fries_screw,"Es lässt sich nicht zerlegen: zwei Warnungen, dann ruft sein Notsender Security."
-guide_fries_muffle,Ein Schalldämpfer dämpft seine Sprüche.
+guide_fries_case,In der Vitrine verrät FR1-ES lautstark Augs und gesuchte Kriminelle; seine Heat steigt wieder auf 100 %.
+guide_fries_screw,"Nicht zerlegbar: zwei Warnungen, dann ruft sein Notsender Security."
+guide_fries_muffle,Ein Schalldämpfer dämpft seine Sprüche; ein improvisierter lässt jedes dritte Wort durch.
 guide_samm_h,Rohrgewehr und Klinge der Befreiung
-guide_samm_pipe,"Rohrgewehr: eine selbstgebaute .22 von Rang I. Ein Unterdecks-Bewohner, der eine Waffe verkauft, hat manchmal eines (20 %); eine Suche auf der Müllhalde findet selten eines in Zustand Mangelhaft (1 %)."
-guide_samm_edge,Klinge der Befreiung: ein Katana von Rang III. Mit Diebesgut bringen die Plünderer der Revolution manchmal eine mit (15 %).
-guide_samm_request,"Mit Marktplatz-Anfrage: Revolution fragt eine Zelle der Revolution zwei Tage nach dem Angebot eines Plünderers am Laden-PC nach der Klinge: 500 Credits, 7 Tage."
+guide_samm_pipe,"Rohrgewehr: selbstgebaute .22, Rang I. Verkäufer der Unterdecks (20 %), Suche auf der Müllhalde (1 %, Mangelhaft)."
+guide_samm_edge,Klinge der Befreiung: ein Katana von Rang III. Plünderer der Revolution bringen eine mit Diebesgut (15 %).
+guide_samm_request,"Beispiel: Zwei Tage nach dem Angebot eines Plünderers will eine Zelle der Revolution die Klinge: 500 Credits, 7 Tage."
 guide_finish_h,Lackierungen
-guide_finish_menu,"Rechtsklick auf eine Waffe, dann Konfigurieren: wähle eine freigeschaltete Lackierung. Kostenlos und nur optisch: kein Bonus auf Stil oder Wert."
-guide_finish_camos,"Jedes Modell hat eigene: verkaufe es an Kunden, um seine 6 Tarnmuster nacheinander freizuschalten (bis zu 10 Verkäufe, zwei davon in Zustand Neu), dann Gold."
-guide_finish_mastery,"Gold auf 3 / 6 / 10 Modellen schaltet Diamant, Pulsar und Leere für jede Gold-Waffe frei."
-guide_finish_refused,"Eine Waffe, die größtenteils aus farbigen Teilen besteht, kann keine Lackierung erhalten."
+guide_finish_menu,"Lackierungen: Rechtsklick auf eine Waffe, Konfigurieren. Kostenlos, nur optisch."
+guide_finish_camos,"Tarnmuster: Verkaufe ein Modell, um seine 6 freizuschalten, dann Gold (bis zu 10 Verkäufe, zwei in Neu)."
+guide_finish_mastery,"Gold auf 3 / 6 / 10 Modellen schaltet Diamant, Pulsar, Leere für alle Gold-Waffen frei."
+guide_finish_refused,Größtenteils farbige Teile: keine Lackierung.
 appraisal_antique_type,Antike Revolver
 gsx_antique_guide_name,Schätzleitfaden für antike Revolver
 gsx_antique_guide_desc,Ein Leitfaden zur Wertermittlung antiker Revolver.
@@ -928,10 +907,10 @@ appraisal_guide_base,Grundwert
 appraisal_guide_base_body,Im Schätzfeld steht der Grundwert des Modells. Rechne jeden Auf- und Abschlag unten in Credits dazu oder ab.
 appraisal_guide_model,{0} — {1} Credits
 appraisal_guide_condition,2. Zustand
-appraisal_guide_condition_body,Der Zustand steht in der Gegenstandsinfo. Ein Revolver in gutem Zustand kann unter der Lupe genauso aussehen wie einer in ausgezeichnetem Zustand.
+appraisal_guide_condition_body,"Lies die Spuren am Metall: in gutem Zustand ein paar Gebrauchsspuren, in ausgezeichnetem keine. Die Gegenstandsinfo nennt den Zustand auch."
 appraisal_guide_factor,{0} — {1} Credits
 appraisal_guide_series,3. Serienprägung
-appraisal_guide_series_body,Such die Prägung auf dem Gehäuse: eine römische Zahl oder ebenso viele Sterne des Herstellers. Frühere Serien sind mehr wert. Bei abgeschliffener Seriennummer ist die Serie nicht mehr lesbar.
+appraisal_guide_series_body,Such die Prägung auf dem Gehäuse. Frühere Serien sind mehr wert. Bei abgeschliffener Seriennummer ist die Serie nicht mehr lesbar.
 appraisal_guide_parts,4. Ausgetauschte Teile
 appraisal_guide_parts_body,"Ein heller Holzgriff und eine glänzende Trommel zeigen an, dass Teile ausgetauscht wurden."
 appraisal_guide_original,Originalteile
@@ -943,10 +922,11 @@ appraisal_guide_make_body,"Ein Gehäuse aus Wettkampflegierung ist hell und glä
 appraisal_make_original,Original
 appraisal_make_alloy,Wettkampflegierung
 appraisal_make_copy,Schmuggelkopie
+appraisal_guide_numeral,Römische Zahl
 appraisal_guide_symbol,Herstellersterne: gleicher Wert
 appraisal_guide_scrubbed,Abgeschliffene Nummer — {0} Credits
 appraisal_guide_addons,5. Umbauten
-appraisal_guide_addons_body,"Ein neuer, heller Hahn und Abzug oder Gasauslässe im Lauf mit grünem Korn. Diese Aufschläge werden addiert."
+appraisal_guide_addons_body,"Ein vergoldeter Hahn und Abzug oder Gasauslässe im Lauf mit grünem Korn. Diese Aufschläge werden addiert."
 appraisal_addon_trigger,Wettkampf-Hahn und -Abzug
 appraisal_addon_ported,Lauf mit Gasauslässen und Tritiumkorn
 appraisal_guide_sets,6. Kombinationsbonus
@@ -964,12 +944,12 @@ gsx_ammo_12_flechette_flavor,"Jede Patrone enthält eine Handvoll Stahlpfeile. S
 ammochip_press_name,3D-Druckerchip (Presse für {0})
 ammochip_press_desc,Der Drucker kann {0} herstellen: {1} ergeben {2} Patronen. Kein Modul erforderlich.
 ammochip_press_desc_metal,Der Drucker kann {0} herstellen: {1} ergeben {2} Patronen. Benötigt das Metalldruckmodul.
-guide_ammochips_presses,"Pressen für Spezialmunition (Vex): nicht tödliche .22 von Anfang an; nicht tödliche und panzerbrechende (AP) 10 mm, AP-.22 und 10 mm Unterschall mit Vertrag II; Flechettes Kaliber 12 mit Vertrag III. AP und Flechettes verbrauchen einen Barren."
-guide_ammochips_rounds,"Unterschall-Munition (Schmuggelware 2) und Flechettes (Schmuggelware 3) verkaufen sich zum Schmuggelaufschlag an Munitionskäufer und an den Käufer, der nach einer Bestellung bleibt. Ein Waffenschein derselben Stufe deckt sie ab."
+guide_ammochips_presses,"Pressen für Spezialmunition (Vex, Anfang bis Vertrag III): nicht tödlich, AP, Unterschall, Flechettes; AP und Flechettes brauchen einen Barren."
+guide_ammochips_rounds,Unterschall und Flechettes: Schmuggelware 2 und 3; Munitionskäufer zahlen den Schmuggelaufschlag.
 guide_vchips_h,Chips aus dem Grundspiel
-guide_vchips_mods,"Vex verkauft Chips für die Aufsätze des Spiels, die keinen hatten, im Rang des Verkäufers des Spiels: Vertrag I bis III, SMG- und Schrotflinten-Ausrüstung bei III."
-guide_vchips_guns,"Gehäusechips für die Sentinel Mk. III (Vertrag II), die Schwere „Peacemaker“-MP und die DA-Schrotflinte „Rampart“ (Vertrag III). Metalldruckmodul und CNC-Modul; mit einem Waffenteil wird das Gehäuse zur fertigen Waffe."
-guide_vchips_note,Die Verkäufer des Spiels bleiben pro Stück billiger: Ein Chip zahlt sich nach mehreren Drucken aus.
+guide_vchips_mods,"Chips für die Aufsätze des Spiels (Vex): Vertrag I bis III, im Rang des Verkäufers des Spiels."
+guide_vchips_guns,"Gehäusechips: Sentinel Mk. III (Vertrag II), Peacemaker, Rampart (Vertrag III); ein Waffenteil macht sie fertig."
+guide_vchips_note,"Beispiel: Chips kosten 200-500; Verkäufer bleiben pro Stück billiger, ein Chip lohnt sich über viele Drucke."
 guide_ammochips_h,Spezialmunition
 gsx_charge_mold_name,Ladungsform
 gsx_charge_mold_desc,"Füll eine Nicht-Wein-Flasche mit Reduktionsmittel (25 ml) und Säure (10 ml) pro Rohladung, entzieh alles Wasser im Verdampfer (0 ml) und zieh diese Gießform auf die Flasche."
@@ -998,15 +978,15 @@ samm_edge_request_desc,Wir suchen das Katana mit dem Zeichen von Ninth Banner Fo
 samm_pipe_found,Du findest ein abgenutztes Rohrgewehr.
 # ---- Manual: explosives (lot explosives), underbarrel and impulse arms (lots masterkey, stun) ----
 guide_explo_h,Sprengstoffe
-guide_explo_mold,"Ladungsform (Vex, Vertrag II): Reduktionsmittel (25 ml) + Säure (10 ml) pro Rohladung in eine Nicht-Wein-Flasche füllen, im Verdampfer auf 0 ml Wasser trocknen, dann Form daraufziehen."
-guide_explo_charge,"Chip für Improvisierte Sprengladung (Vex, Vertrag II): 3 Rohladungen, 1 Elektronikteil, 1 Filament = 3 Ladungen."
-guide_explo_c4,"Chip für Plastiksprengstoff (Vex, Vertrag III): 6 Rohladungen, 2 Elektronikteile, 2 Filament = 2 Plastiksprengstoffe, 2 Nächte."
-guide_explo_orders,Schmuggelware Stufe 2 (Ladungen) und 3 (Plastiksprengstoff). Ab Vertrag III schickt Vex vielleicht einen Käufer für 2 bis 4: Waffenhandel.
+guide_explo_mold,"Ladungsform (Vex, Vertrag II): getrocknetes Reduktionsmittel → Rohladungen."
+guide_explo_charge,"Chip für Improvisierte Sprengladung (Vertrag II): kleine Ladungen, eine Nacht."
+guide_explo_c4,"Chip für Plastiksprengstoff (Vertrag III): stärker, zwei Nächte."
+guide_explo_orders,Ab Vertrag III schickt Vex vielleicht einen Käufer für 2 bis 4: Waffenhandel.
 guide_gear_h,Unterlauf und Impuls
-guide_gear_masterkey,"Unterlauf-Pumpflinte, Kaliber 12 (Vex, Rang III): für lange Waffen wie Peacemaker und Longsight. Feuerkraft +55 %, Ergonomie -60 %."
-guide_gear_impulse,"Impulswaffen (Chips bei Vex, Rang I bis III): Improvisierter Elektro-Viehtreiber, Elektroschlagstock, Pulspistole. Keine Feuerwaffen: kein Waffenschein nötig."
-guide_gear_taser,"Unterlauf-Taser (Vex, Rang II): für lange Waffen wie Peacemaker und Longsight. Stil +15 %, Ergonomie -15 %."
-guide_gear_melee,"Käufer, die nach einer Bestellung eine Nahkampfwaffe wollen, nehmen Impulswaffen. Schmuggelware: der Elektroschlagstock (Stufe 1) und jede Waffe mit Spannungsbegrenzer-Umgehung (Stufe 2)."
+guide_gear_masterkey,"Unterlauf-Pumpflinte, Kaliber 12 (Rang III): nur lange Waffen; Feuerkraft +55 %, Ergonomie -60 %."
+guide_gear_impulse,"Impulswaffen (Rang I-III): Elektro-Viehtreiber, Elektroschlagstock, Pulspistole; keine Feuerwaffen, kein Waffenschein."
+guide_gear_taser,"Unterlauf-Taser (Rang II): nur lange Waffen; Stil +15 %, Ergonomie -15 %."
+guide_gear_melee,Beispiel: Ein Nahkampf-Käufer nimmt einen Elektroschlagstock (Schmuggelware 1).
 print_quality_value,Druckqualität ({0} %)
 # ---- Lot supply ----
 vex_phone_choice_buyer_busy,[Nach einem Waffenkäufer fragen (noch {0} Tage besetzt)]
@@ -1020,8 +1000,8 @@ supply_2_title,Teilelieferant II
 supply_3_title,Teilelieferant III
 supply_desc,Wild vermittelt dir einen Aufsatzlieferanten: Jede Nacht +{0} % Chance auf eine Teilekiste auf dem hinteren Tresen. Addiert sich mit „Großzügiger Lieferant“.
 supply_bought,Dieser Lieferant arbeitet bereits für dich.
-guide_7_card_supply,Vex gibt dir ihre Karte in der Waffenkammer: Wähle 8390. Nach einem Käufer ist dieser Dienst 4 Tage besetzt; der Kurier ist am Tag nach seiner letzten Lieferung wieder frei.
-guide_7_courier_supply,„Material liefern“: eine Lieferung morgen oder zwei (morgen und übermorgen). Einzeln zu ihren Preisen +20 % kaufen oder die ganze Lieferung mit 15 % Rabatt nehmen.
+guide_7_card_supply,Vex’ Karte: Wähle 8390. Nach einem Käufer ruht dieser Dienst 4 Tage.
+guide_7_courier_supply,"„Material liefern“: 1-2 Lieferungen, einzeln +20 %, komplett 15 % Rabatt."
 gsx_finish_woodland,Waldland
 gsx_finish_red_tiger,Roter Tiger
 gsx_finish_splinter,Splitter
@@ -1043,5 +1023,36 @@ gsx_finish_every_gold,jede Gold-Waffe
 guide_credits_h,Credits
 guide_credits_intro,"Vielen Dank an alle, die spielen, Feedback geben, neue Ideen vorschlagen und die Mod unterstützen."
 guide_credits_supporters,Unterstützer
-guide_credits_supporters_v,"Bangles, Mike g"
+guide_credits_supporters_v,"Bangles, Mike g, AlberTTT, Rommel"
 guide_credits_note,Immer 100 % kostenlos. Mod unterstützen & hier genannt werden: ko-fi.com/probablymazz
+# ---- Manual: examples and glossary ----
+guide_5_example,Beispiel: Eine Viper bringt bei Vex’ Käufer 150.
+guide_1_example,Beispiel: Vertrag II zählt mit Waffenschein II oder Schwarzmarkt 40.
+guide_2_example,Beispiel: Security-Ansehen 50 = Waffenschein II: Sentinels verkaufen sich ohne Beweise.
+guide_4_example,Beispiel: ein Auftrag von Rang II mit allen Boni: 3 Punkte im Auftragsbuch.
+guide_3_example,"Beispiel: Serien-CNC-Modul: 2 Gehäuse pro Druck, 2 Waffenteile, 2 Waffen."
+guide_9_example,Beispiel: .22-Presse: 1 Metallschrott = 3 Patronen.
+guide_8_example,Beispiel: Eine Waffe in Zustand Passabel ist nach 3 Nächten Neu.
+guide_7_example,"Beispiel: eine Lieferung für 200: einzeln 240, komplett 170."
+guide_ammochips_example,"Beispiel: Flechettes verkaufen sich ohne Waffenschein +100 %, mit Waffenschein III +50 %."
+guide_explo_example,Beispiel: 6 Rohladungen ergeben 6 Ladungen oder 2 Plastiksprengstoffe.
+guide_rare_example,Beispiel: Vex’ Markiertes Paket enthält 4 perfekte Barren; es zu öffnen ist ein Delikt.
+guide_chem_example,% der Flüssigkeit im Behälter. 25 ml = 5 Patronen.
+guide_arms_example,Beispiel: Waffen im Wert von 1.000 bringen 600.
+guide_6_example,Beispiel: 2 Metallschrott + 1 Filament = 4 Cobra-Patronen.
+guide_gloss_rank,"Rang (I-III): Stufe einer Waffe, ihrer Schmuggelware, ihres Waffenscheins und Vertrags."
+guide_gloss_contraband,"Schmuggelware: ohne passenden Waffenschein verkauft, erzeugt sie Beweise."
+guide_gloss_evidence,Beweise: Bei 100 gibt Security dir eine Geldstrafe oder nimmt dich fest.
+guide_gloss_permit,Waffenschein (I-III): deckt nur Waffen seiner Stufe ab.
+guide_gloss_condition,Zustand: Mangelhaft bis Neu; besser ist mehr wert.
+guide_gloss_purity,Reinheit: wie sauber ein Barren ist; reiner druckt stärkere Waffen.
+guide_gloss_durability,Haltbarkeit: verbleibende Drucke einer begrenzten Kopie.
+guide_gloss_proof,"Beschusszeichen: Bronze, Silber oder Gold, vom Schießstand."
+guide_gloss_book,Punkte im Auftragsbuch: pro gelieferten Auftrag; 10 = 5 % Rabatt bei Vex (max. 20 %).
+guide_gloss_heat,"Heat: Chance, dass Security ein gestohlenes Objekt erkennt; sinkt jede Nacht."
+guide_gloss_h,Glossar
+ponder_bench_1,Leg eine abgenutzte Waffe in die linke Ablage und eine geladene Batterie in den Stromanschluss.
+ponder_bench_2,Fülle die rechte Ablage mit Waffenteilen oder Metallbarren.
+ponder_bench_3,"Jede Nacht steigt die Waffe um eine Zustandsstufe: Mangelhaft, Passabel, Gut, Ausgezeichnet, Neu."
+ponder_bench_4,"Jede Stufe kostet {0} Waffenteile pro {1} Credits Waffenwert (aufgerundet), {2} mehr für „Neu“. Ein Barren zählt als {3} Teile, ein reinerer als mehr."
+ponder_bench_close,Zum Schließen klicken.

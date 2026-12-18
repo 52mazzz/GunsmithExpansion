@@ -20,6 +20,7 @@ namespace GunsmithExpansion
         private const string KEY_MARCO_DAY = "fries_story_marco_day"; // Marco's last visit (told or not)
         private const string KEY_CLAIM_DAY = "fries_story_claim_day"; // first day the claimant may come
         private const string KEY_CLAIM_FACE = "fries_claim_face";     // the claimant's portrait, the same on every visit
+        private const string KEY_CLAIM_VISITS = "fries_claim_visits"; // claimant visits so far: the second one can't be sent away
         // After the story (-1 none, else the first day of the visit).
         private const string KEY_ANGRY_DAY = "fries_marco_angry_day"; // handed over: Marco comes back furious
         private const string KEY_MARCO_GONE = "fries_marco_gone";     // 1: Marco never comes back (no more sales)
@@ -377,7 +378,7 @@ namespace GunsmithExpansion
             a.spriteName = ClaimantFace();
             a.clientIntent = StoreClient.ClientIntent.DIALOGUE;
             a.isBargainAvailable = false;
-            a.dismissable = true;   // sent away before choosing: back in a few days, nothing else
+            a.dismissable = Get(KEY_CLAIM_VISITS, 0) == 0;   // sent away once: back in a few days, then he wants an answer
             a.nonShootable = true;
             string name = a.displayName;
 
@@ -428,7 +429,11 @@ namespace GunsmithExpansion
                 // counted as a visit now: sent away, he is back in RETRY_DAYS
                 Set(KEY_STAGE, STAGE_ANNOUNCED);
                 Set(KEY_CLAIM_DAY, Today + RETRY_DAYS);
-                if (PlayerHasFries()) return;
+                if (PlayerHasFries())
+                {
+                    Set(KEY_CLAIM_VISITS, Get(KEY_CLAIM_VISITS, 0) + 1);
+                    return;
+                }
                 a.mainDialogue = new Dialogue().SetText(name, Gsx.L("fries_story_claimant_none")).SetEndAction(Leave);
                 Gsx.Log.Log("FR1-ES story: the claimant finds no FR1-ES and leaves; back in " + RETRY_DAYS + " days.");
             };
@@ -479,7 +484,8 @@ namespace GunsmithExpansion
             a.nonShootable = true;
             string name = a.displayName;
             a.mainDialogue.SetText(name, Gsx.L("fries_story_check_1"))
-                .NextDialogue().SetText(name, Gsx.L("fries_story_check_clear")).SetEndAction(Leave);
+                .NextDialogue().SetText(name, Gsx.L("fries_story_check_clear"))
+                .SetEndAction(delegate { FriesVoice.Safe("check", TeamGone); Leave(); });   // tracking dropped: same ending as the team leaving
             a.OnArrival = delegate
             {
                 Set(KEY_CHECK_DAY, -1);
@@ -598,17 +604,18 @@ namespace GunsmithExpansion
             Gsx.Log.Log("FR1-ES story: FR1-ES spat out a corpo data chip.");
         }
 
-        /// <summary>A new chip of the player's in the store, the counter last; null if there is no room.</summary>
+        /// <summary>A new chip of the player's on the counter, where it is seen (the store if full); null if there is no room.</summary>
         public static GameItem PlaceChip()
         {
             GameItem chip = DirectoryMaster.Item(CHIP_ID);
             if (chip == null) return null;
+            if (PlayerStore.Instance.TryAddDirectSellingItemToTable(chip, isOwend: true, ignorePerk: true)
+                && FriesTrouble.Placed(chip)) return chip;
+            chip = DirectoryMaster.Item(CHIP_ID);
+            if (chip == null) return null;
             GeneralHelper.SetItemOwned(chip, true);
             GraphUtils.EmporiumTryAdd(chip);
             if (FriesTrouble.Placed(chip)) return chip;
-            chip = DirectoryMaster.Item(CHIP_ID);
-            if (chip != null && PlayerStore.Instance.TryAddDirectSellingItemToTable(chip, isOwend: true, ignorePerk: true)
-                && FriesTrouble.Placed(chip)) return chip;
             Gsx.Log.Log("FR1-ES story: no room anywhere for the data chip.");
             return null;
         }
@@ -670,6 +677,16 @@ namespace GunsmithExpansion
             gun.Destroy();
         }
 
+        /// <summary>Security answers her beacon: every FR1-ES and her chip leave the store, mounted parts come back. Story settled.</summary>
+        public static void SeizeAll()
+        {
+            foreach (GameItem g in AllFries().FindAll(GeneralHelper.IsItemOwned))
+            {
+                if (!(g is GameItemElement e && e.IsDestroyed())) GiveUp(g);
+            }
+            if (Stage < STAGE_OVER) End(END_GIVEN);
+        }
+
         /// <summary>Kept (or a lie its own voice gave away): the claimant reports a stolen prototype.</summary>
         private static void Keep(int ending)
         {
@@ -718,6 +735,7 @@ namespace GunsmithExpansion
             Set(KEY_SEEN_DAY, Today - MARCO_AFTER_DAYS);
             Set(KEY_MARCO_DAY, -1);
             Set(KEY_CLAIM_DAY, -1);
+            Set(KEY_CLAIM_VISITS, 0);
             Set(KEY_ANGRY_DAY, -1);
             Set(KEY_MARCO_GONE, 0);
             Set(KEY_CHECK_DAY, -1);

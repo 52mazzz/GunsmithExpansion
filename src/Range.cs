@@ -435,7 +435,7 @@ namespace GunsmithExpansion
         public static bool IsGun(GameItem item) =>
             item != null && item.IsTag("GUN_CURRENT_ACCURACY_TAG") && item.IsTag("GUN_CALIBER_TAG") && !item.IsTag("AMMUNITION");
 
-        /// <summary>Guns to test, most valuable first; gold-marked ones are counted apart (nothing left to earn).</summary>
+        /// <summary>Guns to test, by name then most valuable first; gold-marked ones are counted apart (nothing left to earn).</summary>
         private static List<GameItem> Guns(out int gold)
         {
             gold = 0;
@@ -446,7 +446,11 @@ namespace GunsmithExpansion
                 if (MarkOf(item) >= 3) gold++;
                 else guns.Add(item);
             }
-            guns.Sort((a, b) => b.unitValue.CompareTo(a.unitValue));
+            guns.Sort((a, b) =>
+            {
+                int byName = string.Compare(a.GetDisplayName(), b.GetDisplayName(), StringComparison.CurrentCulture);
+                return byName != 0 ? byName : b.unitValue.CompareTo(a.unitValue);
+            });
             return guns;
         }
 

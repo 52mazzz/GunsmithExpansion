@@ -18,6 +18,7 @@ namespace GunsmithExpansion
         private static readonly string[] GAME_10MM_PISTOL = { "heavy_handmade_pistol", "glock_receiver" };
         private static readonly string[] GAME_22 = { "printed_gun", "handmade_pistol" };
         private static readonly string[] GAME_STOCK = { "smg", "shotgun" };
+        private static readonly string[] GAME_DOUBLE_BARREL = { "double_barrel_shotgun" };
 
         /// <summary>The game's reserved attachments and the guns they fit.</summary>
         private static readonly Dictionary<string, string[]> GAME_ONLY = new Dictionary<string, string[]>
@@ -38,6 +39,9 @@ namespace GunsmithExpansion
             { "mag_10mm_smg_box", GAME_SMG },
             { "stock", GAME_STOCK },
             { "short_stock", GAME_STOCK },
+            { "grip_express", GAME_GRIP },
+            { "double_barrel_stock", GAME_DOUBLE_BARREL },
+            { "double_barrel_pistol_grip", GAME_DOUBLE_BARREL },
         };
 
         /// <summary>The game's attachments that fit any moddable gun.</summary>
@@ -45,6 +49,7 @@ namespace GunsmithExpansion
         {
             "rds", "rds_makeshift", "silencer", "silencer2", "silencer_makeshift", "compensator", "laser", "laser2",
             "laser_toy", "internal_springs", "internal_springs_improved", "trigger_group", "match_barrel", "ammo_display", "grip_gel",
+            "scope_compact", "scope_variable", "sight_ar_reflex",
         };
 
         /// <summary>Our attachments: id -> onlyFor (null = any gun with the slot). Filled when each item is made.</summary>

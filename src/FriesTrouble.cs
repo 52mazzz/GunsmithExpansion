@@ -8,7 +8,7 @@ namespace GunsmithExpansion
 {
     /// <summary>More FR1-ES trouble:
     /// - Screwdriver: it cannot be taken apart. Two warnings, then its emergency beacon calls Security, who walks in at once
-    ///   and arrests the player for holding a stolen corporate prototype (game over, the game's arrest ending).
+    ///   and seizes every FR1-ES and her chip as a stolen corporate prototype (mounted parts come back).
     /// - Suppressor: its lines come out muffled (makeshift one: one word in three gets through). No other effect.
     /// - Refund: a buyer may come back a few days after the sale and want his money back.</summary>
     internal static class FriesTrouble
@@ -18,7 +18,7 @@ namespace GunsmithExpansion
 
         // Game data (SetModData).
         private const string KEY_SCREW = "fries_screw_tries";       // screwdriver tries so far
-        private const string KEY_BEACON = "fries_beacon";           // 1: Security is on the way (until the arrest)
+        private const string KEY_BEACON = "fries_beacon";           // 1: Security is on the way (until the seizure)
         private const string KEY_REFUND_DAY = "fries_refund_day";   // -1 none; else first day the buyer comes back
         private const string KEY_REFUND_COST = "fries_refund_cost"; // what he paid
         private const string KEY_REFUND_FACE = "fries_refund_face"; // his portrait
@@ -130,7 +130,7 @@ namespace GunsmithExpansion
         private static bool OfficerHere(PlayerStore store) =>
             store.currentClientInstance?.GetClientBlueprint()?.identifier == OFFICER_ID;
 
-        /// <summary>Built like the game's own Security officers (Serpico's return); his lines end on the game's arrest ending.</summary>
+        /// <summary>Built like the game's own Security officers (Serpico's return); his lines end on a seizure.</summary>
         public static StoreClient CreateOfficer()
         {
             StoreClient o = new StoreClient();
@@ -150,8 +150,12 @@ namespace GunsmithExpansion
                 .NextDialogue().SetText(name, Gsx.L("fries_officer_3"))
                 .SetEndAction(delegate
                 {
-                    Gsx.Log.Log("FR1-ES: arrested for holding a stolen prototype.");
-                    PlayerStore.Instance.ExecuteGameOver("arrest");
+                    // a seizure like the game's own (SecurityDialogInspectionSeizureStolen), not a game over
+                    FriesStory.SeizeAll();
+                    Set(KEY_SCREW, 0);
+                    Set(KEY_BEACON, 0);
+                    Gsx.Log.Log("FR1-ES: Security seized the stolen prototype.");
+                    PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
                 });
             return o;
         }
@@ -283,7 +287,7 @@ namespace GunsmithExpansion
         {
             if (!RefundBody(item) || !Fries.Awake || client == null || cost <= 0 || RefundPending || Get(KEY_REFUND_DONE, 0) == 1) return;
             // named characters (not shootable, like the game's) never come back as a plain customer
-            if (client.identifier == Fries.SELLER_ID || client.identifier == FriesStory.CLAIMANT_ID || client.isSecurity || client.nonShootable) return;
+            if (client.identifier == Fries.SELLER_ID || client.identifier == FriesStory.CLAIMANT_ID || client.isSecurity || client.nonShootable || IsStoryCharacter(client)) return;
             if (!RNG.Roll(REFUND_CHANCE)) return;
             int day = Today + RNG.GetRandomInt(REFUND_MIN_DAYS, REFUND_MAX_DAYS);
             Set(KEY_REFUND_DONE, 1);   // once per game: refusing gets a free broken FR1-ES back
@@ -295,6 +299,22 @@ namespace GunsmithExpansion
             Set(KEY_REFUND_COND, (int)GunFrameHelper.GetCondition(item));
             ModHelper.SetModData(Gsx.MOD_ID, KEY_REFUND_REP, saleRepGain.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
             Gsx.Log.Log("FR1-ES sold for " + cost + "; its buyer comes back for a refund on day " + day + ".");
+        }
+
+        // the game's named characters keep their own lines: no refund visit under their face.
+        // Plain customers wear a pooled face (male*/female*/aug*); the few named ones that borrow one are listed.
+        private static readonly string[] STORY_IDS = { "georgio", "eleanor", "serpico", "nellis", "grandpa_cheng", "officerLun", "lunCriminel",
+            "mentor", "janitor", "wild", "inventor", "loanClerk", "caseEnjoyer", "foodieTourist", "landlord", "sawyer", "evidenceSeller",
+            "insurance", "supplier", "courrier", "wanted", "lou", "story", "Story" };
+
+        private static bool IsStoryCharacter(StoreClient client)
+        {
+            string face = client.spriteName ?? "";
+            if (!face.StartsWith("male") && !face.StartsWith("female") && !face.StartsWith("aug")) return true;
+            string id = client.identifier ?? "";
+            if (id == "") return true;
+            foreach (string s in STORY_IDS) if (id.Contains(s)) return true;
+            return false;
         }
 
         private static void AddVisitors(StoreClientManager manager)
@@ -460,7 +480,7 @@ namespace GunsmithExpansion
                 GameItemElement gun = Fries.Visible();
                 if (gun == null) { Gsx.Log.Log("[dev] no FR1-ES of the player's on screen"); return; }
                 OnScrewdriver(gun);
-            }, "The screwdriver on the FR1-ES on screen (third try = Security, game over)."));
+            }, "The screwdriver on the FR1-ES on screen (third try = Security seizes it)."));
             add(DevWindow.B("FR1-ES: refund buyer", () =>
             {
                 if (!RefundPending)

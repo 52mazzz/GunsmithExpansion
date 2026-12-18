@@ -41,7 +41,7 @@ namespace GunsmithExpansion
                                 atlas = item.spriteAtlasPath, path = item.spritePath,
                                 railMap = node.identifier == Guns.CARBINE ? RailSlot.Map(item) : null }
                             : null;
-                        GraphUtils.DestroyIfUnplaced(item);
+                        Gsx.Discard(item);
                         made[node.identifier] = f;
                     }
                     if (f == null) continue;
@@ -140,7 +140,7 @@ namespace GunsmithExpansion
                         GameItem fresh = DirectoryMaster.Item(item.identifier);
                         freshShape = fresh?.shape != null && (fresh.useSpriteFromMod || Array.IndexOf(Posters, item.identifier) < 0)
                             ? new GridShapeBuilder(fresh.shape) : null;   // poster drawing not made yet: keep its shape
-                        GraphUtils.DestroyIfUnplaced(fresh);
+                        Gsx.Discard(fresh);
                         targets[item.identifier] = freshShape;
                     }
                     if (freshShape != null && !Same(item.shape, freshShape)) toFix.Add((item, freshShape));

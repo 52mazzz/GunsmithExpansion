@@ -6,7 +6,7 @@ namespace GunsmithExpansion
 {
     /// <summary>
     /// Printer side of the trade: attachment chips; Serial CNC Module (+1 gun frame per print, no extra material,
-    /// -50% speed and power); Precision Nozzle (+20% base stats each, max +40%, for guns printed whole in plastic);
+    /// -50% speed and power); Precision Nozzle (+10% base stats each, max +20%, for guns printed whole in plastic);
     /// Serial Reloading Module (+1 ammo box per press print and module, -30% speed, -50% efficiency).
     /// Sprites are rebuilt from the game's atlases at run time.
     /// </summary>
@@ -24,8 +24,8 @@ namespace GunsmithExpansion
         /// joined by ';' (PlaceFrames, DeliverPending).</summary>
         public const string PENDING_FRAMES_TAG = "GSX_PENDING_FRAMES";
         public const int AMMO_BATCH_ROUNDS = 1;
-        public const int NOZZLE_BONUS = 20;
-        public const int NOZZLE_MAX_BONUS = 40;
+        public const int NOZZLE_BONUS = 10;
+        public const int NOZZLE_MAX_BONUS = 20;
 
         public static string AttachmentChipId(string modId) => "gsx_modchip_" + modId.Substring("gsx_".Length);
 
@@ -334,7 +334,7 @@ namespace GunsmithExpansion
                     if (frame == null || frame.parentInventory == null)
                     {
                         kept.Add(frame == null ? ids[done] : Entry(FrameId(ids[done]), frame));
-                        GraphUtils.DestroyIfUnplaced(frame);
+                        Gsx.Discard(frame);
                     }
                     for (int i = done + 1; i < ids.Count; i++) kept.Add(ids[i]);
                 }
@@ -543,7 +543,7 @@ namespace GunsmithExpansion
         }
     }
 
-    /// <summary>Precision Nozzle: guns printed whole (no frame) get +20% base stats per nozzle, max +40%.</summary>
+    /// <summary>Precision Nozzle: guns printed whole (no frame) get +10% base stats per nozzle, max +20%.</summary>
     [HarmonyPatch(typeof(MachinePrinter), nameof(MachinePrinter.HandlePrintedItemQuality), new[] { typeof(GameItem), typeof(GameItem), typeof(GameGridInventory), typeof(bool) })]
     internal static class NozzlePatch
     {

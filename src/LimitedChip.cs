@@ -29,12 +29,12 @@ namespace GunsmithExpansion
             public long value;
         }
 
-        // Prices and uses: two copies cost a permanent chip.
+        // Prices and uses: three copies cost a permanent chip.
         private static readonly Spec[] Specs =
         {
-            new Spec { chip = Printing.ChipId(Guns.POCKET_PISTOL), uses = 3, value = 150 },
-            new Spec { chip = Printing.ChipId(Guns.LL_PISTOL), uses = 3, value = 125 },
-            new Spec { chip = Production.AttachmentChipId(GunMods.MATCH_TRIGGER), uses = 4, value = 125 },
+            new Spec { chip = Printing.ChipId(Guns.POCKET_PISTOL), uses = 3, value = 100 },
+            new Spec { chip = Printing.ChipId(Guns.LL_PISTOL), uses = 3, value = 85 },
+            new Spec { chip = Production.AttachmentChipId(GunMods.MATCH_TRIGGER), uses = 4, value = 85 },
         };
 
         public static string IdOf(string chip) => PREFIX + chip.Substring("gsx_".Length);

@@ -46,47 +46,34 @@ namespace GunsmithExpansion
         // Notes: the cover's red for rules and warnings, a dark green for good news.
         private static readonly Color NOTE_GREEN = Hex("#4f7d4c"), NOTE_RED = RED;
 
-        /// <summary>One section per page: header key, then blocks from top to bottom.</summary>
+        /// <summary>One section per page: header key, then blocks from top to bottom. Each chapter: one line per thing,
+        /// one worked example in the green box last.</summary>
         private static readonly (string header, Block[] blocks)[] Pages =
         {
-            // first pages: the first days and weeks (how to make money at the start); seven blocks do not fit one page
+            // first days: how to make money at the start
             ("guide_h5", new[]
             {
                 Icon(null, Guns.POCKET_PISTOL, "guide_5_viper"),
                 Icon(null, VexPhone.CARD_ID, "guide_5_buyers"),      // her card carries the line it quotes
                 Icon("Items/items_misc", "slip", "guide_5_orders"),   // made-to-order guns
                 Icon("Items/items_material", "gun_part", "guide_5_resell"),   // the game's gun sellers
-            }),
-            ("guide_h5b", new[]
-            {
-                Icon(null, GunMods.MATCH_TRIGGER, "guide_5_tinkerer"),
-                Icon("Items/items_tool", "hopper_in", "guide_5_hopper"),
-                Note(NOTE_GREEN, "guide_5_note"),
+                Note(NOTE_GREEN, "guide_5_example"),
             }),
             ("guide_h1", new[]
             {
                 Text("guide_1_intro"),
-                Text("guide_1_price"),
                 Icon(null, "gsx_net_contract_1", "guide_1_c1"),
                 Icon(null, "gsx_net_contract_2", "guide_1_c2"),
                 Icon(null, "gsx_net_contract_3", "guide_1_c3"),
-                Note(NOTE_RED, "guide_1_note"),
+                Note(NOTE_GREEN, "guide_1_example"),
             }),
             ("guide_h2", new[]
             {
                 Row(GREEN, "guide_2_permit", "guide_2_permit_v"),
                 Row(ORANGE, "guide_2_bm", "guide_2_bm_v"),
                 Icon("Items/items_misc", "permit_gun_1", "guide_2_showcase"),
-                Note(NOTE_GREEN, "guide_2_note_buyers_papers"),
                 Note(NOTE_RED, "guide_2_note_risk"),
-            }),
-            ("guide_h3", new[]
-            {
-                Icon("Items/items_tool2", "printer_off", "guide_3_printer"),
-                Icon(null, Guns.POCKET_PISTOL, "guide_3_plastic"),
-                Icon(null, Printing.FrameId(Guns.SERVICE_10), "guide_3_frame"),
-                Icon("Items/items_material", "metal_ingot", "guide_3_ingot"),
-                Note(NOTE_GREEN, "guide_3_note"),
+                Note(NOTE_GREEN, "guide_2_example"),
             }),
             ("guide_h4", new[]
             {
@@ -94,24 +81,15 @@ namespace GunsmithExpansion
                 Row(TIER2, "guide_4_r2", "guide_4_r2_v"),
                 Row(TIER3, "guide_4_r3", "guide_4_r3_v"),
                 Text("guide_4_rule"),
-                Note(NOTE_RED, "guide_4_note_book"),
-                Icon("Items/items_material", "gun_part", "guide_4_parts"),
+                Note(NOTE_GREEN, "guide_4_example"),
             }),
-            ("guide_h7", new[]
+            ("guide_h3", new[]
             {
-                Icon(null, VexPhone.CARD_ID, "guide_7_card_supply"),
-                Icon(null, VexCats.CatId(2), "guide_7_buyer"),
-                Icon("Items/items_material", "metal_ingot", "guide_7_courier_supply"),
-                Note(NOTE_RED, "guide_7_events"),
-                Note(NOTE_GREEN, "guide_7_discount"),
-            }),
-            ("guide_h8", new[]
-            {
-                Icon(null, Bench.ID, "guide_8_bench"),
-                Icon(null, GunRack.ID, "guide_8_locker"),
-                Icon(null, AmmoCase.ID, "guide_8_ammo"),
-                Icon(null, Guns.LL_PISTOL, "guide_8_lethal"),
-                Icon(null, Crates.WEAPON, "guide_8_crates"),
+                Icon("Items/items_tool2", "printer_off", "guide_3_printer"),
+                Icon(null, Guns.POCKET_PISTOL, "guide_3_plastic"),
+                Icon(null, Printing.FrameId(Guns.SERVICE_10), "guide_3_frame"),
+                Icon("Items/items_material", "metal_ingot", "guide_3_ingot"),
+                Note(NOTE_GREEN, "guide_3_example"),
             }),
             ("guide_h9", new[]
             {
@@ -119,12 +97,30 @@ namespace GunsmithExpansion
                 Icon(null, "gsx_module_ammo_batch", "guide_9_batch"),
                 Icon(null, ChipPouch.ID, "guide_9_pouch"),
                 Icon(null, Autoloader.KIT_ID, "guide_9_kit"),
+                Note(NOTE_GREEN, "guide_9_example"),
             }),
-            // special-round presses (AmmoChips.cs): a page of their own, the printer page is full
+            ("guide_h8", new[]
+            {
+                Icon(null, Bench.ID, "guide_8_bench"),
+                Icon(null, GunRack.ID, "guide_8_locker"),
+                Icon(null, AmmoCase.ID, "guide_8_ammo"),
+                Icon(null, Guns.LL_PISTOL, "guide_8_lethal"),
+                Note(NOTE_GREEN, "guide_8_example"),
+            }),
+            ("guide_h7", new[]
+            {
+                Icon(null, VexPhone.CARD_ID, "guide_7_card_supply"),
+                Icon(null, VexCats.CatId(2), "guide_7_buyer"),
+                Icon("Items/items_material", "metal_ingot", "guide_7_courier_supply"),
+                Note(NOTE_RED, "guide_7_events"),
+                Note(NOTE_GREEN, "guide_7_example"),
+            }),
+            // special-round presses (AmmoChips.cs)
             ("guide_ammochips_h", new[]
             {
                 Icon(null, Workshop.PRESS_CHIP_SPRITE, "guide_ammochips_presses"),
                 Note(NOTE_RED, "guide_ammochips_rounds"),
+                Note(NOTE_GREEN, "guide_ammochips_example"),
             }),
             // charge mold, raw charges and the two explosive chips (Explosives.cs)
             ("guide_explo_h", new[]
@@ -133,6 +129,7 @@ namespace GunsmithExpansion
                 Icon(null, Explosives.CHARGE, "guide_explo_charge"),
                 Icon("Items/itematlas", Explosives.C4, "guide_explo_c4"),
                 Note(NOTE_RED, "guide_explo_orders"),
+                Note(NOTE_GREEN, "guide_explo_example"),
             }),
             // underbarrel shotgun (GunMods.cs), impulse weapons and underbarrel taser (Impulse.cs)
             ("guide_gear_h", new[]
@@ -148,16 +145,15 @@ namespace GunsmithExpansion
                 Icon("Items/items_material", "electronic1", "guide_rare_elec"),
                 Row(TIER3, "guide_rare_guns", "guide_rare_guns_v"),
                 Text("guide_rare_sources"),
-                Text("guide_rare_chips"),
-                Note(NOTE_RED, "guide_rare_parcel"),
+                Note(NOTE_GREEN, "guide_rare_example"),
             }),
-            // chemical rounds (ChemAmmo.cs); game sprites until the capsule has its own
+            // chemical rounds (ChemAmmo.cs); game sprite until the capsule has its own
             ("guide_chem_h", new[]
             {
                 Icon("Items/items_medical", "med_bottle_red", "guide_chem_capsule"),
                 Text("guide_chem_mixes"),
-                Icon("Items/items_sec", "heavy_pistol_ammo", "guide_chem_rounds"),
                 Note(NOTE_RED, "guide_chem_rules"),
+                Note(NOTE_GREEN, "guide_chem_example"),
             }),
             // starch filament (ChemFilament.cs)
             ("guide_fil_h", new[]
@@ -179,7 +175,7 @@ namespace GunsmithExpansion
             {
                 Icon(null, LimitedChip.BAG_SPRITE, "guide_limited_copies"),
                 Icon(null, LimitedChip.CHIP_SPRITE, "guide_limited_bag"),
-                Note(NOTE_RED, "guide_limited_note"),
+                Note(NOTE_GREEN, "guide_limited_note"),
             }),
             // Vex's shooting range (Range.cs, RangeGame.cs)
             ("guide_range_h", new[]
@@ -195,6 +191,7 @@ namespace GunsmithExpansion
                 Icon("Items/itematlas", "energy_credit", "guide_arms_pay"),
                 Icon("Items/items_misc", "slip", "guide_arms_end"),
                 Note(NOTE_RED, "guide_arms_note"),
+                Note(NOTE_GREEN, "guide_arms_example"),
             }),
             // FR1-ES (Fries.cs, FriesTrouble.cs): what it does in the store, not its story
             ("guide_fries_h", new[]
@@ -235,9 +232,29 @@ namespace GunsmithExpansion
                 OtherModIcon(ProbablyNuclear.MOD_ID, ProbablyNuclear.CYBERSUN_PEN, "guide_6_pen"),
                 Icon(null, Workshop.PRESS_CHIP_SPRITE, "guide_6_press"),
                 Icon(null, VexPhone.CARD_ID, "guide_6_vex"),
-                Icon(null, Crates.WEAPON, "guide_6_crates"),
-                Note(NOTE_RED, "guide_6_note"),
+                Note(NOTE_GREEN, "guide_6_example"),
             });
+
+        /// <summary>Glossary: the words the chapters use without explaining them.</summary>
+        private static readonly (string header, Block[] blocks)[] GlossaryPages =
+        {
+            ("guide_gloss_h", new[]
+            {
+                Text("guide_gloss_rank"),
+                Text("guide_gloss_contraband"),
+                Text("guide_gloss_evidence"),
+                Text("guide_gloss_permit"),
+                Text("guide_gloss_condition"),
+            }),
+            ("guide_gloss_h", new[]
+            {
+                Text("guide_gloss_purity"),
+                Text("guide_gloss_durability"),
+                Text("guide_gloss_proof"),
+                Text("guide_gloss_book"),
+                Text("guide_gloss_heat"),
+            }),
+        };
 
         /// <summary>Final page of the manual: community supporters and credits.</summary>
         private static readonly (string header, Block[] blocks) CreditsPage =
@@ -253,6 +270,7 @@ namespace GunsmithExpansion
         {
             var pages = new List<(string header, Block[] blocks)>(Pages);
             if (ProbablyNuclear.Enabled) pages.Add(SyndicatePage);
+            pages.AddRange(GlossaryPages);
             pages.Add(CreditsPage);
             return pages.ToArray();
         }
@@ -327,6 +345,7 @@ namespace GunsmithExpansion
             {
                 MultiPageUIManager ui = MultiPageUIManager.Instance;
                 if (ui == null || !EnsureBook(ui)) return;
+                if (ponder != null) ponder.SetActive(false);
                 foreach (var (text, value) in bindings)
                 {
                     if (text == null) continue;
@@ -547,6 +566,7 @@ namespace GunsmithExpansion
                 case Kind.Icon:
                 {
                     RectTransform icon = IconImage(root, block);
+                    if (block.sprite == Bench.ID && icon != null) PonderButton(icon, () => ShowPonder(box, style, width));
                     float tx = ICON + 14f, tw = width - tx;
                     TextMeshProUGUI t = Label(root, style, block.key, tx, 0f, tw, ICON, BODY, CREAM, TextAlignmentOptions.MidlineLeft);
                     l.texts.Add((t, BODY));
@@ -675,6 +695,184 @@ namespace GunsmithExpansion
         }
 
         private static void Bind(TextMeshProUGUI text, Func<string> value) => bindings.Add((text, value));
+
+        // ---- ponder: the bench's use played in a loop over its page -------------------------------
+        private const float PONDER_STEP = 2f;   // seconds per step
+        private static GameObject ponder;
+        private static Action benchPonder;
+
+        /// <summary>Opens the manual on the bench's page and plays its steps.</summary>
+        internal static void OpenBenchPonder()
+        {
+            Open();
+            try
+            {
+                MultiPageUIManager ui = MultiPageUIManager.Instance;
+                if (ui == null || benchPonder == null) return;
+                int page = Array.FindIndex(BookPages(), p => p.header == "guide_h8");
+                for (int i = 0; i < page; i++) ui.FlipRightClicked();
+                benchPonder();
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Gunsmith's Manual: " + e);
+            }
+        }
+
+        /// <summary>The bench's icon becomes a button: orange cell, play mark in its corner.</summary>
+        private static void PonderButton(RectTransform cell, Action show)
+        {
+            benchPonder = show;
+            Image bg = Panel(cell, new Color(ORANGE.r, ORANGE.g, ORANGE.b, 0.35f), 0f, 0f, ICON, ICON, chamfer: true);
+            bg.transform.SetAsFirstSibling();
+            bg.raycastTarget = true;
+            bg.gameObject.AddComponent<Button>().onClick.AddListener(() => show());
+            Image mark = NewRect("GsxPlay", cell).gameObject.AddComponent<Image>();
+            mark.sprite = PlayMark();
+            mark.color = CREAM;
+            mark.raycastTarget = false;
+            Place(mark.rectTransform, ICON - 4f * PIXEL - 4f, ICON - 7f * PIXEL - 4f, 4f * PIXEL, 7f * PIXEL);
+        }
+
+        private static Sprite playMark;
+
+        /// <summary>A 4 x 7 game-pixel triangle pointing right.</summary>
+        private static Sprite PlayMark()
+        {
+            if (playMark != null) return playMark;
+            var tex = new Texture2D(4, 7, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[4 * 7];
+            for (int y = 0; y < 7; y++)
+                for (int x = 0; x < 4; x++) px[y * 4 + x] = new Color32(255, 255, 255, (byte)(x <= 3 - Math.Abs(y - 3) ? 255 : 0));
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            playMark = Sprite.Create(tex, new Rect(0, 0, 4, 7), new Vector2(0.5f, 0.5f), 100f);
+            playMark.name = "GsxPlayMark";
+            return playMark;
+        }
+
+        /// <summary>Covers the bench's page with its four steps in a loop. A click closes it, so does closing the book.</summary>
+        private static void ShowPonder(RectTransform box, TextMeshProUGUI style, float width)
+        {
+            try
+            {
+                if (box == null) return;
+                if (ponder != null && ponder.transform.parent == box)
+                {
+                    ponder.SetActive(false);   // OnEnable restarts it
+                    ponder.SetActive(true);
+                    return;
+                }
+                RectTransform root = NewRect("GsxPonder", box);
+                Place(root, 0f, 0f, width, BOTTOM);
+                ponder = root.gameObject;
+                Image bg = Panel(root, CHARCOAL, 0f, 0f, width, BOTTOM, chamfer: true);
+                bg.raycastTarget = true;
+                bg.gameObject.AddComponent<Button>().onClick.AddListener(() => ponder.SetActive(false));
+
+                float mid = width / 2f;
+                RectTransform bench = PonderIcon(root, null, Bench.ID, mid - ICON, 24f);
+                if (bench != null) bench.localScale = new Vector3(2f, 2f, 1f);
+                RectTransform[] moving =
+                {
+                    PonderIcon(root, null, Guns.SERVICE_10, 0f, 40f),
+                    PonderIcon(root, "Items/items_tool", "battery100", width - ICON, 40f),
+                    PonderIcon(root, "Items/items_material", "gun_part", mid - 70f, 0f),
+                    PonderIcon(root, "Items/items_material", "metal_ingot", mid - 10f, 0f),
+                };
+                Vector2[] to = { new Vector2(mid - ICON / 2f, -40f), new Vector2(mid + 20f, -90f), new Vector2(mid - 50f, -96f), new Vector2(mid - 20f, -96f) };
+                var from = new Vector2[moving.Length];
+                for (int i = 0; i < moving.Length; i++) from[i] = moving[i] != null ? moving[i].anchoredPosition : Vector2.zero;
+
+                var dots = new Image[4];
+                for (int i = 0; i < dots.Length; i++) dots[i] = Panel(root, CREAM, mid - 33f + i * 18f, 214f, 12f, 12f, chamfer: true);
+                TextMeshProUGUI condition = Label(root, style, "bench_cond_fair", 0f, 176f, width, 30f, BOLD, GREEN, TextAlignmentOptions.Center, bold: true);
+                condition.fontStyle |= FontStyles.UpperCase;
+                TextMeshProUGUI caption = Label(root, style, "ponder_bench_1", 10f, 240f, width - 20f, 200f, BODY, CREAM, TextAlignmentOptions.Top);
+                TextMeshProUGUI hint = Label(root, style, "ponder_bench_close", 0f, BOTTOM - 28f, width, 24f, SMALL, new Color(CREAM.r, CREAM.g, CREAM.b, 0.6f), TextAlignmentOptions.Center);
+                foreach (TextMeshProUGUI t in new[] { condition, caption, hint }) { ApplyFont(t); t.raycastTarget = false; }
+                hint.text = Gsx.L("ponder_bench_close");
+
+                PonderPlayer player = root.gameObject.AddComponent<PonderPlayer>();
+                player.moving = moving;
+                player.from = from;
+                player.to = to;
+                player.bench = bench != null ? bench.GetComponentInChildren<Image>() : null;
+                player.dots = dots;
+                player.caption = caption;
+                player.condition = condition;
+            }
+            catch (Exception e)
+            {
+                Gsx.Log.Error("Gunsmith's Manual ponder: " + e);
+            }
+        }
+
+        private static RectTransform PonderIcon(RectTransform root, string atlas, string sprite, float x, float y)
+        {
+            RectTransform cell = IconImage(root, new Block { kind = Kind.Icon, atlas = atlas, sprite = sprite });
+            if (cell != null) cell.anchoredPosition = new Vector2(x, -y);
+            return cell;
+        }
+
+        private static string Caption(int step)
+        {
+            if (step < 3) return Gsx.L("ponder_bench_" + (step + 1));
+            return Gsx.L("ponder_bench_4", Bench.PARTS_PER_STEP, Bench.VALUE_PER_INGOT, Bench.PARTS_EXTRA_NEW, Bench.PARTS_PER_INGOT);
+        }
+
+        /// <summary>Plays the steps: gun and battery slide in, parts drop in, the condition climbs night after night, the cost.</summary>
+        private sealed class PonderPlayer : MonoBehaviour
+        {
+            private static readonly string[] CONDITIONS = { "bench_cond_fair", "bench_cond_good", "bench_cond_excellent", "bench_cond_new" };
+            private static readonly Color NIGHT = new Color(0.55f, 0.6f, 0.9f);
+            internal RectTransform[] moving;   // gun, battery, part, ingot
+            internal Vector2[] from, to;
+            internal Image bench;
+            internal Image[] dots;
+            internal TextMeshProUGUI caption, condition;
+            private float t;
+            private int step, shown;
+
+            private void OnEnable()
+            {
+                t = 0f;
+                step = shown = -1;
+            }
+
+            private void Update()
+            {
+                try
+                {
+                    t += Time.unscaledDeltaTime;
+                    int s = (int)(t / PONDER_STEP) % 4;
+                    float u = t % PONDER_STEP / PONDER_STEP;
+                    float k = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, u * 1.6f));
+                    if (s != step)
+                    {
+                        step = s;
+                        caption.text = Caption(s);
+                        for (int i = 0; i < dots.Length; i++) dots[i].color = i == s ? ORANGE : new Color(CREAM.r, CREAM.g, CREAM.b, 0.4f);
+                        condition.gameObject.SetActive(s >= 2);
+                        for (int i = 2; i < moving.Length; i++)
+                            if (moving[i] != null) moving[i].gameObject.SetActive(s == 1);
+                    }
+                    for (int i = 0; i < moving.Length; i++)
+                        if (moving[i] != null) moving[i].anchoredPosition = Vector2.Lerp(from[i], to[i], i < 2 && s > 0 ? 1f : k);
+                    if (s >= 2)
+                    {
+                        int c = s == 3 ? 3 : Mathf.Min(3, (int)(u * 4f));
+                        if (c != shown) { shown = c; condition.text = Gsx.L(CONDITIONS[c]); }
+                    }
+                    if (bench != null) bench.color = s == 2 ? Color.Lerp(Color.white, NIGHT, Mathf.Sin(u * Mathf.PI)) : Color.white;
+                }
+                catch (Exception e)
+                {
+                    enabled = false;
+                    Gsx.Log.Error("Gunsmith's Manual ponder: " + e);
+                }
+            }
+        }
 
         // ---- UI pieces (top-left anchored inside their parent) ----------------------------------
         private static RectTransform NewRect(string name, Transform parent)

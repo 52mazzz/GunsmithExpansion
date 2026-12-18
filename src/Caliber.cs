@@ -50,7 +50,7 @@ namespace GunsmithExpansion
         }
 
         /// <summary>A 10mm round in a .22 frame is no steadier than the game's 10mm guns: without this cap a steady .22
-        /// (Nestfire 65, Five-Seven 58) out-paid the Glock and SMG on handling orders. Rebalance caps guns converted before.</summary>
+        /// (Nestfire 65) out-paid the Glock and SMG on handling orders. Rebalance caps guns converted before.</summary>
         public static bool CapRecoil(GameItem gun)
         {
             if (gun.GetTagReadonly("GUN_RECOIL_TAG").GetInt() <= MAX_RECOIL) return false;

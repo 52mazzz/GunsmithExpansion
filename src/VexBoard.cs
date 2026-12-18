@@ -348,7 +348,7 @@ namespace GunsmithExpansion
             });
         }
 
-        private static void DestroyChrome()
+        internal static void DestroyChrome()
         {
             foreach (TreeNodeRender n in new[] { tabFrame, tab, tabText, bar, thumb })
                 if (n != null) UnityEngine.Object.Destroy(n.gameObject);

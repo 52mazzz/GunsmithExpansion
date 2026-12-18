@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Cond = ItemFeatureList.EquipmentCondition;
 
@@ -136,6 +137,7 @@ namespace GunsmithExpansion
             GiveGift();
             int day = StoreStation.GetDayCounter();
             PatronAuction.AddVisitor(manager, day);   // the gallery's buyer, from the first closed circle
+            if (!Progression.AnySigned) return;   // he deals with gunsmiths only: waits for the first contract
             int paid = GetInt(KEY_PAID_DAY, -1);
             if (paid < 0)
             {
@@ -164,7 +166,7 @@ namespace GunsmithExpansion
             RefreshSlip();   // the day on his list follows a missed visit
             int tomorrow = StoreStation.GetDayCounter() + 1;
             PatronAuction.Night(tomorrow);
-            if (Done) return;
+            if (Done || !Progression.AnySigned) return;
             if (tomorrow < NextDay || Worth < WORTH[Circle - 1] || GetInt(KEY_ANNOUNCED, -1) == tomorrow) return;
             SetInt(KEY_ANNOUNCED, tomorrow);   // he comes even if the wealth dips overnight
             PlayerStore.Instance.AddNightLog(Gsx.L("patron_nightlog"), Gsx.NIGHTLOG_NOTICE);
@@ -235,11 +237,30 @@ namespace GunsmithExpansion
             return maker == CorporateSheet.FRONTIER ? vanilla + " / " + Gsx.L(Makers.NameKey(Makers.REDBRIAR)) : vanilla;
         }
 
+        /// <summary>The maker's guns, so the player knows what to bring.</summary>
+        private static string[] ModelsOf(string maker)
+        {
+            string[] redbriar = { Guns.SLUG_GUN, Guns.HAND_CANNON, Guns.GILDED_PISTOL, Guns.SNUB_REVOLVER, Guns.STAMPEDE };
+            switch (maker)
+            {
+                case "spacer": return new[] { "printed_gun", "handmade_pistol", "heavy_handmade_pistol", "double_barrel_shotgun", "decker_smg", "stinger_smg", Guns.POCKET_PISTOL, Guns.COMPACT_SMG };
+                case "meridian": return new[] { "glock_receiver", "smg", "shotgun", Guns.MALORIAN };
+                case CorporateSheet.FRONTIER: return redbriar.Concat(new[] { "revolver" }).ToArray();
+                default: return redbriar;
+            }
+        }
+
         private static string AskText(int circle, int piece)
         {
             switch (circle)
             {
-                case 1: return Gsx.L("patron_ask_1", MakerName(Maker));
+                case 1:
+                    var left = new List<string>();
+                    foreach (string id in ModelsOf(Maker))
+                    {
+                        if (!Models().Contains(id)) left.Add(PatronAuction.ItemName(id));
+                    }
+                    return Gsx.L("patron_ask_1", MakerName(Maker)) + " " + Gsx.L("patron_from", string.Join(", ", left));
                 case 2: return Gsx.L("patron_ask_2", GunHelper.GetCaliberName(SeriesCaliber(piece)));
                 case 3: return Gsx.L("patron_ask_3", STYLE_MIN - 1);
                 default:
@@ -340,16 +361,15 @@ namespace GunsmithExpansion
         private static void Advance()
         {
             GameItem gun = GunOrderData.ResolveOrderGun();
-            if (gun == null || Missing(gun) != null)
-            {
-                Gsx.Log.Warning("Patron: the gun given does not fill his piece (order check skipped?), collection unchanged.");
-                SetInt(KEY_NEXT_DAY, StoreStation.GetDayCounter() + VISIT_DAYS);
-                return;
-            }
+            // He paid and took it: the piece counts even if the late check fails, or he would ask for it forever.
+            if (gun == null || Missing(gun) != null) Gsx.Log.Warning("Patron: the gun given does not fill his piece (order check skipped?), counted anyway.");
             int circle = Circle;
             var models = Models();
-            models.Add(gun.identifier);
-            PatronAuction.Record(gun);
+            if (gun != null)
+            {
+                models.Add(gun.identifier);
+                PatronAuction.Record(gun);
+            }
             int next = Piece + 1;
             SetInt(KEY_PIECE, next);
             bool closed = next >= PIECES.Length || PIECES[next] != circle;

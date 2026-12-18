@@ -67,6 +67,7 @@ namespace GunsmithExpansion
         public void OnDisable()
         {
             ModHook.OnModItemDirectoryInit -= RegisterItems;
+            ModHelper.RemoveGunModPlacements(Gsx.MOD_ID);
             ModHook.OnNewGameStarted -= Perks.OnNewGameStarted;
             ModHook.OnGoingSleepLate -= Perks.OnNightEnd;
             Perks.Unregister();

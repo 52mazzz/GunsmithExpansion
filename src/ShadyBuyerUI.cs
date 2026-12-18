@@ -44,7 +44,7 @@ namespace GunsmithExpansion
                 if (gun != null && order.IsAccepted() && !order.isServiceOrder && !order.isBestOrder)
                 {
                     int worth = ShadyPremiumPatch.OwnWorth(gun);
-                    if (worth > 0 && order.GetTotalReward(gun) == worth)
+                    if (worth > 0 && order.GetCreditReward(gun) == worth)
                         Row.Invoke(__instance, new object[] { Gsx.L("order_worth_row"), true, TabletUI.Credits(worth) });
                 }
             }

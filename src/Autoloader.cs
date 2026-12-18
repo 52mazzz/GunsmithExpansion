@@ -14,6 +14,7 @@ namespace GunsmithExpansion
     internal static class Autoloader
     {
         public const string KIT_ID = "gsx_autoloader_kit";
+        // Above a hopper pair (2 x 100): it reaches the whole store. Kept at 300 so kits already fitted keep their printer value.
         public const long KIT_VALUE = 300;
         public const string TAG = "GSX_AUTOLOADER_BOOL";            // on the printer: kit fitted (saved with it)
         public const string OFF_TAG = "GSX_AUTOLOADER_OFF_BOOL";    // on the printer: auto pull turned off
@@ -241,7 +242,8 @@ namespace GunsmithExpansion
         }
 
         /// <summary>Everything in the store's grids (PlayerStore.FindAllItem windows) and the containers there, but not inside
-        /// machines, on the showcase, in the trash or in vending machines (stock for sale or thrown away).</summary>
+        /// machines (except their finished output, such as a furnace's ingots), on the showcase, in the trash or in vending
+        /// machines (stock for sale or thrown away).</summary>
         internal static IEnumerable<GameItem> StoreItems()
         {
             EmporiumEntry e = EmporiumEntry.Instance;
@@ -251,6 +253,9 @@ namespace GunsmithExpansion
                 foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(root, null, (GameItem c) => !IsMachine(c) && !GeneralHelper.IsItemLocked(c)))
                 {
                     yield return item;
+                    if (!IsMachine(item) || GeneralHelper.IsItemLocked(item)) continue;
+                    List<GameItem> output = PrinterCycle.Inv<GameGridInventory>(item.contentWindow?.childElement as MachineryPanelRow, "output")?.childItems;
+                    if (output != null) foreach (GameItem o in output.ToArray()) yield return o;
                 }
             }
         }

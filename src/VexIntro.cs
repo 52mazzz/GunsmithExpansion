@@ -4,10 +4,11 @@ namespace GunsmithExpansion
 {
     /// <summary>Vex visits the store once, like Dr. Jackson's introduction: she presents herself and her night armory, which
     /// opens after her visit or a signed contract. The two Gunsmith starts have scripted timing. On other starts
-    /// she joins the day's customers once the player has taken up gun work.</summary>
+    /// she joins the day's customers once the player has taken up gun work, or after a week.</summary>
     internal static class VexIntro
     {
         public const int INTRO_DAY = 3;   // base-game Gunsmith start
+        private const int FALLBACK_DAY = 7;   // other starts
         private const string KEY_INTRODUCED = "vex_introduced";
         private const string KEY_QUEUED_DAY = "vex_intro_queued_day";
         private const string KEY_RETIRED_GUNSMITH_DAY = "vex_retired_gunsmith_day";
@@ -61,7 +62,8 @@ namespace GunsmithExpansion
         {
             if (PlayerStore.Instance.IsGunsmithStart()) return day >= INTRO_DAY;
             if (Commission.HasAcceptedOrder) return true;
-            return Progression.OrderPoints > 0 || (NetworkUpgrade.IsRetiredGunsmithUnlocked()
+            // Fallbacks so she is never missed: a firearm permit, or one week in.
+            return day >= FALLBACK_DAY || Progression.HasPermit(1) || Progression.OrderPoints > 0 || (NetworkUpgrade.IsRetiredGunsmithUnlocked()
                 && day > ModHelper.GetModDataInt(Gsx.MOD_ID, KEY_RETIRED_GUNSMITH_DAY, -1));
         }
 

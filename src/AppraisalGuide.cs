@@ -170,18 +170,27 @@ namespace GunsmithExpansion
         private static void ConditionPage(Transform page)
         {
             Intro(page, "appraisal_guide_condition_body", 60);
-            Row(page, 292, SNUB, SnubCrop, 212,
-                () => new object[] { Condition("poor"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Poor)) },
-                "_damage", "_series3");
-            Row(page, 411, SNUB, SnubCrop, 212,
-                () => new object[] { Condition("fair"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Fair)) },
-                "", "_wear", "_series3");
-            Label(page, "appraisal_guide_factor", -153, 558, 186, 32, true,
-                () => new object[] { Condition("good"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Good)) });
-            Label(page, "appraisal_guide_factor", -153, 589, 186, 32, true,
-                () => new object[] { Condition("excellent"), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(Cond.Excellent)) });
-            float h = 212f * SnubCrop.height / SnubCrop.width;
-            Draw(page, SNUB, SnubCrop, 110, 530 + (110f - h) * 0.5f, 212, "", "_series3");
+            string[] arts = { REVOLVER, SNUB, CANNON };
+            Rect[] crops = { RevolverCrop, SnubCrop, CannonCrop };
+            var rows = new (string id, Cond cond, string bottom, string[] layers)[]
+            {
+                ("poor", Cond.Poor, "_damage", new[] { "_series3" }),
+                ("fair", Cond.Fair, "", new[] { "_wear", "_series3" }),
+                ("good", Cond.Good, "", new[] { "_light", "_series3" }),
+                ("excellent", Cond.Excellent, "", new[] { "_series3" }),
+            };
+            for (int r = 0; r < rows.Length; r++)
+            {
+                var row = rows[r];
+                float y = 292 + 87 * r;
+                Label(page, "appraisal_guide_factor", -192, y + 20, 140, 47, true,
+                    () => new object[] { Condition(row.id), Appraisal.SignedAdjustment(Appraisal.ConditionAdjustment(row.cond)) });
+                for (int g = 0; g < 3; g++)
+                {
+                    float h = 110f * crops[g].height / crops[g].width;
+                    Draw(page, arts[g], crops[g], -60 + 117 * g, y + (87f - h) * 0.5f, 110, row.bottom, row.layers);
+                }
+            }
         }
 
         private static void SeriesPage(Transform page)
@@ -189,18 +198,19 @@ namespace GunsmithExpansion
             Intro(page, "appraisal_guide_series_body", 58);
             string[] arts = { REVOLVER, SNUB, CANNON };
             Rect[] stamps = { RevolverStamp, SnubStamp, CannonStamp };
+            Heading(page, "appraisal_guide_numeral", 284);
+            Heading(page, "appraisal_guide_symbol", 427);
             for (int series = 1; series <= 3; series++)
             {
                 int number = series;
                 float x = (series - 2) * 163;
-                Draw(page, arts[series - 1], stamps[series - 1], x, 289, 127, "", "_series" + number);
-                Label(page, "appraisal_guide_factor", x, 374, 146, 36, true,
+                Draw(page, arts[series - 1], stamps[series - 1], x, 320, 115, "", "_series" + number);
+                Label(page, "appraisal_guide_factor", x, 395, 146, 30, true,
                     () => new object[] { Gsx.Roman(number), Appraisal.SignedAdjustment(Appraisal.SERIES_ADJUSTMENT[number - 1]) });
-                Draw(page, arts[series - 1], stamps[series - 1], x, 414, 127, "", "_symbol" + number);
+                Draw(page, arts[series - 1], stamps[series - 1], x, 463, 115, "", "_symbol" + number);
             }
-            Label(page, "appraisal_guide_symbol", 0, 499, 506, 32, true);
-            Draw(page, CANNON, CannonStamp, -163, 538, 127, "", "_scrubbed");
-            Label(page, "appraisal_guide_scrubbed", 82, 557, 320, 44, true,
+            Draw(page, CANNON, CannonStamp, -163, 546, 115, "", "_scrubbed");
+            Label(page, "appraisal_guide_scrubbed", 82, 561, 320, 44, true,
                 () => new object[] { Appraisal.SignedAdjustment(Appraisal.SCRUBBED_ADJUSTMENT) });
         }
 

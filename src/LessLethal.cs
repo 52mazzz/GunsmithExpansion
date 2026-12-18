@@ -253,14 +253,37 @@ namespace GunsmithExpansion
     {
         private static System.Exception Cleanup(System.Exception error) => PatchGuard.Skip(error, nameof(ConversionGunPatch));
 
+        // Service guns with no common firepower part: like the game's shotgun, never ask for firepower.
+        private static readonly string[] NO_FIREPOWER_PART =
+            { Guns.POCKET_PISTOL, Guns.SERVICE_10, Guns.SLUG_GUN, Guns.COMPACT_SMG, Guns.HAND_CANNON, Guns.SNUB_REVOLVER };
+        private static readonly string[] SERVICE_STATS = { "GUN_CURRENT_STYLE_TAG", "GUN_CURRENT_RELIABILITY_TAG",
+            "GUN_CURRENT_RECOIL_TAG", "GUN_CURRENT_ERGONOMICS_TAG", "GUN_CURRENT_ACCURACY_TAG" };
+        private const string FIREPOWER = "GUN_CURRENT_FIREPOWER_TAG";
+
+        /// <summary>Moves firepower requirements to a stat the order does not use yet, same step above the gun's value.</summary>
+        private static void SwapFirepower(GunOrderData order, GameItem gun)
+        {
+            string free = System.Array.Find(SERVICE_STATS, s =>
+                !order.mandatoryRequirements.Exists(r => r.id == s) && !order.bonusRequirements.Exists(r => r.id == s));
+            if (free == null) return;   // the game uses at most 5 of the 6 stats
+            int shift = gun.GetTagReadonly(free).GetInt() - gun.GetTagReadonly(FIREPOWER).GetInt();
+            foreach (GunOrderRequirement r in order.mandatoryRequirements.Concat(order.bonusRequirements))
+            {
+                if (r.id != FIREPOWER) continue;
+                r.value += shift;
+                r.id = free;
+            }
+        }
+
         // Right after the game, before other mods' postfixes: MakeConversionOrder replaces the requirements, others' must survive.
         [HarmonyPriority(Priority.First)]
         private static void Postfix(GunOrderData __instance, GameItem __result)
         {
             try
             {
-                if (__result == null || !LessLethal.IsConversionOrder(__instance)) return;
-                LessLethal.MakeConversionOrder(__instance, __result);
+                if (__result == null) return;
+                if (LessLethal.IsConversionOrder(__instance)) LessLethal.MakeConversionOrder(__instance, __result);
+                else if (System.Array.IndexOf(NO_FIREPOWER_PART, LessLethal.ServiceGunId(__instance)) >= 0) SwapFirepower(__instance, __result);
             }
             catch (System.Exception e)
             {

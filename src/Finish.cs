@@ -272,6 +272,7 @@ namespace GunsmithExpansion
                 int golds = GoldCount(), before = Reached(model, Fresh(model, item), golds);
                 Add(SOLD + model, 1);
                 if (HasWear(item)) Add(SOLD_NEW + model, GunFrameHelper.GetCondition(item) == ItemFeatureList.EquipmentCondition.New ? 1 : 0);
+                else ModHelper.SetModDataInt(Gsx.MOD_ID, SOLD_NEW + model, -1);   // clears a counter written by older versions
                 int now = GoldCount(), after = Reached(model, Fresh(model, item), now);
                 string name = item.GetDisplayName();
                 for (int i = before; i < after; i++)
@@ -287,7 +288,9 @@ namespace GunsmithExpansion
 
         private static void Add(string key, int n) => ModHelper.SetModDataInt(Gsx.MOD_ID, key, ModHelper.GetModDataInt(Gsx.MOD_ID, key) + n);
 
-        private static bool HasWear(GameItem item) => item.FindItemFeatureByCategory("CATEGORY_EQUIPMENT_CONDITION") != null;
+        /// <summary>Can reach New. Printed blades get a condition too, but never New.</summary>
+        private static bool HasWear(GameItem item) =>
+            !item.IsGameItemType("MELEE_WEAPON") && item.FindItemFeatureByCategory("CATEGORY_EQUIPMENT_CONDITION") != null;
 
         /// <summary>New-condition sales, or -1 for a weapon without wear (blades: every sale counts).</summary>
         private static int Fresh(string model, GameItem item) =>
@@ -344,6 +347,7 @@ namespace GunsmithExpansion
 
         internal static void Notify(Def def, string line)
         {
+            if (!Settings.FinishNotice) return;
             notices.Enqueue(new KeyValuePair<Def, string>(def, line));
             StartTicker();
         }
@@ -860,7 +864,7 @@ namespace GunsmithExpansion
                 if (order == null || c.clientIntent != StoreClient.ClientIntent.GUNSMITH || c.isBusinessComplete
                     || order.isServiceOrder || !order.IsAccepted() || NegociationUIManager.IsTradeLocked()) return;
                 GameItem gun = GunOrderData.ResolveOrderGun();
-                if (gun != null) Finish.OnSold(gun, order.GetTotalReward(gun));
+                if (gun != null) Finish.OnSold(gun, order.GetCreditReward(gun));   // paid in goods too
             }
             catch (Exception e) { PatchGuard.Fail(nameof(FinishOrderPatch), e); }
         }

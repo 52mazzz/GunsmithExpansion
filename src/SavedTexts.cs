@@ -42,7 +42,7 @@ namespace GunsmithExpansion
                 // an id the mod no longer has gives a nameless dummy (DirectoryMaster.Item): keep the save's texts
                 bool ok = fresh != null && fresh.identifier == id && !string.IsNullOrEmpty(fresh.name);
                 if (ok) texts = (fresh.name, fresh.shortDescription, fresh.flavorText);
-                GraphUtils.DestroyIfUnplaced(fresh);
+                Gsx.Discard(fresh);
                 if (!ok) return;
                 cache[key] = texts;
             }

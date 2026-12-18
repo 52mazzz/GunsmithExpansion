@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 namespace GunsmithExpansion
 {
-    /// <summary>Presses for special rounds. The game's armor-piercing and less-lethal .22 / 10mm rounds have no chip:
-    /// these presses print the game's own items by id. Two contraband rounds of the mod: 10mm subsonic (contraband 2)
+    /// <summary>Presses for special rounds. These presses print the game's armor-piercing and less-lethal
+    /// .22 / 10mm rounds by id (the game's own route is the ammo press). Two contraband rounds of the mod: 10mm subsonic (contraband 2)
     /// and 12 gauge flechette (contraband 3); a gun permit of the same level covers them like the game's rounds
     /// (PermitHelper.OnNewItemCreated: FIREARM and AMMUNITION of that exact level). Outlets are the game's: ammo buyers,
     /// the buyer who stays after a delivered order (same caliber), and the contraband markup when sold uncovered.</summary>

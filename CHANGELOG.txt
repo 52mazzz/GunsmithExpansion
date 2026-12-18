@@ -1,3 +1,39 @@
+3.0.3
+Changes
+* New "Unlock notice" setting (Finishes section): turns off the banner and sound when a weapon unlocks a finish. The finish still unlocks.
+* Balance: the Viper .22 and the Hornet are less reliable (plastic), the Sentinel 10 loses a little firepower, reliability, ergonomics and accuracy, and the Five-seveN's recoil and reliability drop to the Mk. III's level.
+* The Precision Nozzle now gives +10% per nozzle (max +20%).
+* Guns you already own get the new stats automatically.
+* Faction Arms contracts now pay 80% of the guns' value (was 60%).
+* Vex's limited chip copies now cost a third of the full chip: 120 for the Viper .22, 100 for the Warden-10 and the Match Trigger.
+* The Patron now only deals with gunsmiths: he first comes once you own the store and have signed Vex Contract I.
+* Antique appraisal guide: the condition page shows the three revolvers in all four conditions, Good revolvers now show a few handling marks, the stamp page has headings, and the match trigger is gold-plated so it shows on the competition alloy.
+* Vex's shooting range lists your guns by name, then by value.
+* Updated for the December 12 game update: the game's new guns and attachments are supported, and the mod's attachments no longer fit the Decker SMG, the Stinger SMG and the double-barrel shotgun.
+* Vex sells the hoppers at 140 each (the game now values them at 100).
+* The Lethal Conversion Kit costs 155 at Vex (was 125), so a Vex gun plus the kit no longer pays more than the best order.
+Bug Fixes
+* Orders paid with an item count their value again for finish challenges, Vex's buyers and the "worth" line.
+* Items bought at Vex's and left in your hands with a full shop are no longer lost: Vex delivers them when you open the shop with room, including the ones she was already holding.
+* Leaving Vex's lets the game and other mods such as Transit Quota bring your bag home first.
+* Mods that recover lost items no longer duplicate the mod's temporary items.
+* After a visit to Vex, the shop counters, credits and board tab are always set back for the day, also with mods that chain several places a night.
+* On starts other than the Gunsmith ones, Vex now also visits once you hold a firearm permit, and at the latest on day 7.
+* The FR1-ES screwdriver no longer ends the game: after the warnings, Security seizes the FR1-ES and its chip, and what was mounted on it comes back to you.
+* The corporate rep looking for the FR1-ES now comes back at most once, and a successful lie with every FR1-ES hidden now earns the chip, which lands on the counter first.
+* Story characters who buy an FR1-ES no longer come back for a refund with lines that are not theirs.
+* The FR1-ES speech bubble now hides behind the pause menu, map, notebook and other full screens, and stays under the game's own popups.
+* The Charge Capsule now takes plain rounds stacked by other mods and rounds from opened game ammo boxes. The manual explains what the % means.
+* The Supply Kit now also takes finished items from machine outputs, such as the furnace's ingots.
+* The Supply Kit now works on printers without a module slot.
+* A Gun Locker holding guns now sells to a client who would buy each of them.
+* Gun Locker slots are wider: a pistol with the Owl suppressor now fits.
+* The Patron no longer keeps asking for a piece you already handed in, lists the maker's models he still wants, and accepts Redbriar guns for Frontier.
+* The Patron's "Condition: New" line now says how: printed, or raised on the Refurbishing Bench.
+* Blade finishes no longer wait for a sale in New condition.
+* Service orders no longer ask for firepower on guns without a firepower part; they ask for another stat.
+* Huge thanks to AlberTTT and Rommel for the GPU fans! This mod stays 100% free; if you enjoy the updates, you can support it and get your name in the Gunsmith's Manual on Ko-fi: https://ko-fi.com/probablymazz
+
 3.0.2
 Changes
 * The Vex and Nutrifruit posters now fold to 3x1 instead of 3x3.

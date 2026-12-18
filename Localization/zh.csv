@@ -217,7 +217,7 @@ module_effect_nozzle,塑料打印枪械：属性+{0}%
 gsx_module_cnc_series_name,批量数控模组
 gsx_module_cnc_series_desc,一种打印机模组，每次打印枪械框架时多产出一个框架，材料不变。对用塑料整体打印的枪械（“蝰蛇”、“大黄蜂”、“解放者”）无效。速度慢，耗电大。可叠加。输出槽放不下的会放进你的店里。
 gsx_module_nozzle_name,精密喷嘴
-gsx_module_nozzle_desc,一种打印机模组，可提升用塑料整体打印的枪械（“守卫”10、“蝰蛇”、“大黄蜂”、“解放者”）：属性+20%，装两个则+40%。打印速度稍慢。
+gsx_module_nozzle_desc,一种打印机模组，可提升用塑料整体打印的枪械（“守卫”10、“蝰蛇”、“大黄蜂”、“解放者”）：属性+10%，装两个则+20%。打印速度稍慢。
 printer_frame_moved,打印机：{0}个“{1}”框架放不进输出槽，已放进你的店铺。
 printer_frame_waiting,打印机：输出槽和店铺都放不下，{0}个“{1}”框架留在打印机里，等哪晚有空位再出来。
 printer_stalled_nightlog,打印机：模组把速度拖到了0，什么都没打印出来。取下一个模组吧。
@@ -226,27 +226,22 @@ guide_name,枪匠手册
 guide_desc,一本实用手册，收录了维克丝的合同、武器许可证和枪械打印的全部信息。
 guide_title,枪匠手册
 guide_h1,维克丝和她的合同
-guide_1_intro,你开始做枪械生意后，维克丝会来店里找你，之后她的军火铺夜里营业。她的合同在人脉网络中出售。
-guide_1_price,维克丝的东西不便宜：她卖的是别处买不到的货，不是让你倒手转卖的。
-guide_1_c1,合同I（250）：“蝰蛇”、精密配件、3D打印机、精密喷嘴、翻新工作台。
-guide_1_c2,合同II（500）：“哨兵”、“喇叭管”、刺刀、.45弹药、金属和数控模组、武器箱。
-guide_1_c3,合同III（800）：“大黄蜂”、“打桩机”、“远瞻”、12号弹药、批量数控模组、金色镶嵌、收藏家箱子。
-guide_1_note,只有具备对应等级的资格时，合同才算数。
+guide_1_intro,你开始做枪械生意后，维克丝会来找你；她的军火铺夜里营业。
+guide_1_c1,合同I（250）：“蝰蛇”、精密配件、3D打印机、翻新工作台。
+guide_1_c2,合同II（500）：“哨兵”、“喇叭管”、打印机模组、武器箱。
+guide_1_c3,合同III（800）：“大黄蜂”、“打桩机”、“远瞻”、收藏家箱子。
 guide_h2,获得资格
 guide_2_permit,武器许可证
 guide_2_permit_v,治安部 20 / 50 / 80：合法枪械
 guide_2_bm,黑市
 guide_2_bm_v,声望 20 / 40 / 60：违禁品、维克丝的猫
-guide_2_showcase,展示柜里放着许可证或维克丝的猫，买枪的顾客就会上门。
-guide_2_note_buyers,没有许可证：维克丝的招财猫（白、黑、金：I至III级）能招来她的买家（多付25%），来得和有许可证时一样勤。
-guide_2_note_buyers_papers,维克丝的招财猫（白、黑、金：I至III级）能招来她的买家（多付25%）：没有许可证时来得和有许可证时一样勤，有许可证时减半。他们没有证件：卖给他们的每一把枪都会增加证据。
-guide_2_note_risk,每一把无证交付的枪都会增加证据；达到100就罚款或逮捕。解决办法：王尔德的善后人（人脉网络），每个等级对应一级。
+guide_2_showcase,展示柜：放许可证或招财猫（I至III级），买枪的顾客就会上门。
+guide_2_note_risk,没有许可证，每卖一把枪都会增加证据。王尔德的善后人能降低它。
 guide_h3,打印
 guide_3_printer,签下合同I后，维克丝就会出售3D打印机。
 guide_3_plastic,“蝰蛇”和“大黄蜂”用塑料整体打印。
 guide_3_frame,框架 + 枪械零件 = 枪。打印框架需要金属和数控模组。
-guide_3_ingot,金属锭越纯，枪越好：属性最多+100%。
-guide_3_note,精密喷嘴：+20%。批量数控：每次2个框架。
+guide_3_ingot,金属锭：越纯，属性最多+100%；精密喷嘴+10%。
 guide_h4,等级和订单簿
 guide_4_r1,I级
 guide_4_r1_v,“蝰蛇”
@@ -255,12 +250,6 @@ guide_4_r2_v,“哨兵”、“喇叭管”、“五七”、“炸鸡”、“�
 guide_4_r3,III级
 guide_4_r3_v,“大黄蜂”、“打桩机”、“远瞻”、“斗牛犬”、Malorian
 guide_4_rule,枪的等级同时也是它的违禁品等级、对应的许可证和合同。
-guide_4_note_book,每交付一份订单就得积分：积分等于订单等级（1、2或3），达成全部加成再加1。10积分 = 维克丝的枪械和芯片优惠5%，最多20%。将鼠标移到维克丝店里的价目表上即可查看当前积分。
-guide_4_parts,螺丝刀可以把枪拆成零件。
-guide_1_pic,夜间军火商维克丝。没人见过她的脸。
-guide_2_pic,许可证、“哨兵”、“喇叭管”：买家就冲这些来。
-guide_3_pic,打印框架 + 枪械零件 = 一把能用的枪。
-guide_4_pic,I、II、III级：“蝰蛇”、“哨兵”、“远瞻”。
 gsx_refurb_bench_name,翻新工作台
 gsx_refurb_bench_desc,每晚把你的一把枪的状态提升一级，不会失败：每级{0}个枪械零件，升到全新需{1}个零件和{2}个金属锭。
 gsx_refurb_bench_desc2,每晚把你的一把枪的状态提升一级，不会失败。消耗金属锭（一个金属锭算{0}个枪械零件，极高纯度算{1}个，完美纯度算{2}个），也可用枪械零件。枪越值钱，消耗越多。
@@ -489,6 +478,9 @@ config_order_day_tip,从这一天起才会出现模组的枪械订单。默认�
 config_section_clients,顾客群体
 config_tinkerer_rate,枪械改装爱好者来访（%）
 config_tinkerer_rate_tip,枪械改装爱好者来店的频率，按正常值的百分比：展示柜里有配件时每天50%，没有则不来。0 = 不来。默认：100。
+config_section_finish,涂装
+config_finish_notice,解锁提示
+config_finish_notice_tip,武器解锁涂装时的横幅和音效。关闭后涂装照样解锁。
 gsx_printed_part_name,塑料枪械零件
 gsx_printed_part_desc,一个塑料枪械零件。可修理塑料打印枪，最多修到“良好”。
 gsx_printed_part_flavor,反正枪也是打印出来的，够用了。
@@ -515,14 +507,10 @@ gsx_autoloader_auto_off,自动：关
 gsx_autoloader_auto_tip,开：每次打印前，打印机从你的店铺里取材料。
 gsx_autoloader_installed,已安装补给套件
 guide_h5,开局几天
-guide_h5b,开局几周
-guide_5_viper,3卷耗材能打印一把价值120的“蝰蛇”：卖掉，再打印。
-guide_5_buyers,维克丝的买家多付25%。地下开局：第3天和第5天各来一位；她的电话（8390）还能叫更多。
-guide_5_tinkerer,枪械改装爱好者收购未安装的配件。只有展示柜里放着配件时他才会来。
-guide_5_hopper,料斗（维克丝，合同 II）能从容器给打印机上料：不用再手动装料。
-guide_5_orders,第4天起，买家可能会订购一把枪：先付25%，留下枪械订购凭单，3天后回来取。
-guide_5_resell,展示柜里放枪械霓虹灯牌，就会有卖家带着打八折的二手枪上门：用枪械零件修好再交货。
-guide_5_note,配件芯片1到2周回本，枪械芯片要3到5周（含打印机模组）。有许可证时，打印的枪不会留下证据。
+guide_5_viper,“蝰蛇”：3卷耗材打印一把，价值120。
+guide_5_buyers,维克丝的买家：+25%；第3天和第5天各来一位，之后打8390。
+guide_5_orders,枪械订购凭单（第4天起）：先付25%，买家3天后来取。
+guide_5_resell,枪械霓虹灯牌：二手枪打八折上门；用枪械零件修好。
 # ---- 靶场 (Range.cs) ----
 range_title,维克丝的靶场
 range_desc,维克丝会在后屋开一个靶场。花{0}信用点和一发子弹就能试射一把枪，成绩好的话会打上钢印，价值提升5%到15%。
@@ -581,29 +569,23 @@ gsx_attach_any_except,适用于所有带此槽位的枪械，{0}除外
 gsx_attach_sep,、
 shop_vex_syndicate,最近外面流通着一批辛迪加的货。C20-R装我的瞄具和消音器正合适。
 guide_h6,辛迪加装备
-guide_6_c20r,C20-R可装维克丝的瞄具、消音器、制退器和战术灯（不支持10毫米套件）。翻新工作台可修辛迪加枪械。
-guide_6_pen,Cybersun Pen 可当螺丝刀用，也能拆解未安装的配件。
-guide_6_press,维克丝的无壳.22压制机能给Cobra打印子弹：2块废金属加1卷耗材出4发。
-guide_6_vex,2级起维克丝的辛迪加进货出售Cobra、C20-R、弹匣和子弹。炸药订单也收迷你炸弹。
-guide_6_crates,2级订单可能要求无壳枪械。武器箱有几率开出Cobra、C20-R或辛迪加箱（3级）。
-guide_6_note,第14天起（黑市声望40），前辛迪加特工会来出售上行链路和电信水晶。
+guide_6_c20r,C20-R：可装维克丝的瞄具、消音器、制退器和战术灯；翻新工作台能修它。
+guide_6_pen,Cybersun Pen：能当螺丝刀，也能拆解未安装的配件。
+guide_6_press,无壳.22压制机（维克丝）：Cobra的子弹。
+guide_6_vex,维克丝的辛迪加进货（2级）：Cobra、C20-R、弹匣、子弹；还有武器箱。
 guide_h7,夜间的维克丝
-guide_7_card,维克丝在军火铺给你名片：拨打8390。每次服务后，线路占线4天。
-guide_7_buyer,“给我派个买家”：佣金按等级25 / 50 / 90信用点，次日上门。有许可证就不留证据；没有的话，买家多付25%，但会留下证据。
-guide_7_courier,“给我送材料”：她的快递员次日送达。可以按她的价格+20%逐件买，也可以整批买下打八五折。
-guide_7_events,有些夜晚她的军火铺关门（突击搜查、严打）；有些夜晚则会到稀有货，或者全场打折。
-guide_7_discount,订单簿和“黑市人脉”只降低她的枪械和芯片价格：弹药、材料和配件价格不变。
+guide_7_buyer,“给我派个买家”：按等级25 / 50 / 90，次日上门。
+guide_7_events,有些夜晚军火铺关门（突击搜查、严打），也有稀有货或打折之夜。
 guide_h8,店铺设备
-guide_8_bench,翻新工作台（维克丝，I级）：每晚把一把枪的状态提升一级，最高到全新。消耗枪械零件（或金属锭）和电力。
-guide_8_locker,枪柜（维克丝）：可放4把枪，每格一把。连同里面的东西一起出售。
-guide_8_ammo,弹药盒（维克丝）：最多放10发同一口径的子弹。连同内容物一起卖给想买弹药的顾客。
-guide_8_lethal,“守卫”10和“破暴”防暴枪为非致命枪械：无需许可证。致命改装套件能把它们变成真枪（I级）。
-guide_8_crates,箱子（维克丝）：零件箱有2个配件；密封武器箱有1把随机枪械；收藏家箱子有一把全新高端枪和2个稀有配件。
+guide_8_bench,翻新工作台：每晚状态提升一级，最高到全新；消耗枪械零件和金属锭。
+guide_8_locker,枪柜：4把枪，连同枪一起出售。
+guide_8_ammo,弹药盒：10发同一口径的子弹，连同子弹一起出售。
+guide_8_lethal,致命改装套件：“守卫”10或“破暴”→ I级枪械。
 guide_h9,打印机扩展
-guide_9_press,复装机芯片用废金属制作弹药（12号口径还需打印耗材）。只有.22复装机无需金属打印模组。
-guide_9_batch,批量复装模组：每次复装机打印多产出1盒子弹，材料消耗不变。速度慢、耗电大，可叠加。
-guide_9_pouch,芯片收纳袋（维克丝）：可装16枚芯片。放进打印机的芯片槽，再从中选择配方。
-guide_9_kit,补给套件（维克丝，II级）：对打印机使用。此后打印机会从店铺取出芯片所需材料，并列出店铺里的芯片。
+guide_9_press,复装机芯片：用废金属制作弹药；除.22外都需要金属打印模组。
+guide_9_batch,批量复装模组：每次打印多出1盒子弹。速度慢，可叠加。
+guide_9_pouch,芯片收纳袋：16枚芯片；在芯片槽里从中选择配方。
+guide_9_kit,补给套件：从你的店铺给打印机补料，并列出店里的芯片。
 order_syndicate,我要一把无壳弹的枪。地上不能留弹壳，什么痕迹都不能留。
 event_vex_syndicate_desc,维克丝弄到了一批辛迪加装备：一把 Cobra、无壳弹，签下合同III后还有C20-R。
 shop_vex_event_syndicate,刚到了一箱辛迪加的货，有Cobra和无壳弹。趁还有，赶紧拿吧。
@@ -627,13 +609,11 @@ gsx_tagged_parcel_flavor,维克丝原样出售。“这种东西我不拆。你�
 rare_crate_weapon,{0}%概率获得1个完美纯度金属锭。
 parcel_opened,包裹的追踪器响了。治安部给你的店记上一笔非法持有（赃物）。
 guide_rare_h,完美纯度金属
-guide_rare_ore,完美纯度金属锭：高端枪身、合金枪管内衬和弹道瞄具。打印机投入格里的所有金属锭都必须是完美纯度，否则不会开始打印。
+guide_rare_ore,完美纯度金属锭：高端枪身、合金枪管内衬、弹道瞄具；打印时必须全部完美纯度。
 guide_rare_elec,电子元件（普通）：柳叶刀和弹道瞄具。
 guide_rare_guns,III级
 guide_rare_guns_v,柳叶刀、奔牛、堡垒
-guide_rare_sources,来源：只放金属矿石、品质加成高的熔炉；密封武器箱（概率小）。拆解高端枪拿不回完美金属。III级卖家有时会带来一把旧的。
-guide_rare_chips,图纸：没人卖高端芯片。维克丝卖的是枪本身；每种型号第一把用螺丝刀拆解的枪会给出它的芯片。
-guide_rare_parcel,维克丝的带追踪器的包裹是治安部自己的完美金属锭库存，但打开它会被治安部算作非法持有（赃物）。
+guide_rare_sources,来源：只放金属矿石的熔炉；密封武器箱。芯片：拆解每种型号的第一把枪。
 rare_tag_perfect,投入格里只能放完美纯度金属锭
 gsx_fries_display_line,放在展示柜里：会大喊揭穿改造体和通缉犯（热度回到{0}%）。
 fries_aug_1,改造体警报！改造体警报！那家伙身上的金属比我还多，蠢货！
@@ -720,7 +700,7 @@ fries_beacon_again,太晚了，蠢货。他们来了。
 fries_officer_greet,就是他！他想把我拆了！
 fries_officer_1,治安部。这个地址触发了一个企业紧急信标。
 fries_officer_2,这把手枪是机密原型机，已登记为失窃物品。而你试图把它拆开。
-fries_officer_3,持有失窃原型机。你被捕了。双手放在柜台上。
+fries_officer_3,持有失窃原型机。连同芯片一起没收。没把你一起带走，算你走运。
 fries_muffle_1,唔
 fries_muffle_2,呜呜
 fries_muffle_3,呜呜呜
@@ -764,7 +744,8 @@ patron_hello_1,我来取我的藏品。
 patron_hello_2,让我看看你给我找到了什么。
 patron_hello_3,我的收藏在等着呢。拿出来看看。
 patron_row_maker,制造商：{0}
-patron_row_new,状态：全新
+patron_row_new,状态：全新（打印，或在翻新工作台上翻新到全新）
+patron_from,他们的型号：{0}。
 patron_row_model,他的收藏里还没有的型号
 patron_row_inlay,装有金色镶嵌
 patron_row_crown,收藏级的珍品
@@ -808,13 +789,12 @@ patron_gallery_bonus,有访客在那里看到了你的作品：每{0}天会有�
 patron_gallery_none,完成一圈后，他画廊的访客就会来你的店。
 patron_gallery_nightlog,一位在赞助人画廊里看中你作品的访客，今天会来买枪。
 guide_patron_h,赞助人
-guide_patron_list,买下店面后，赞助人会把清单留在柜台上：想要的藏品、下次来访和他要求的资产。
-guide_patron_circles,共四圈，按预估总资产开放：15000、40000、100000、175000。每完成一圈，上层区声望提升，并得到一件收藏级珍品。
-guide_patron_auction,从第III圈起，他的拍卖行每周六晚上开放：付费入场，三件拍品，与一位收藏家竞价。拍下的拍品会送到店里。
-guide_patron_gallery,他的画廊展出你交给他的藏品。每完成一圈，访客就来得更勤：一位上层区公民每7、6、5天，最后每4天来买一把枪。
-guide_patron_fee,入场费2000，第IV圈3500，收藏完成后5000，而且这趟会占用你当晚的外出。那位收藏家常常把价格抬到远高于估价。
+guide_patron_list,赞助人：店面归你且签下维克丝合同 I 后，他放在柜台的清单写着他想要什么。
+guide_patron_circles,圈（资产15000／40000／100000／175000）：上层区声望和一件收藏品。
+guide_patron_auction,拍卖（第III圈，周六晚上）：入场费2000起，与收藏家竞拍三件拍品。
+guide_patron_gallery,例：第I圈后，一位上层区公民每7天来买一次；之后6、5、4天。
 gsx_chem_capsule_name,装药胶囊
-gsx_chem_capsule_desc,对液体容器使用可吸取25毫升，再对弹药使用：混合液会给5发子弹加上一种特性。
+gsx_chem_capsule_desc,对液体容器使用可吸取25毫升，再对普通的.22或10毫米子弹或打开的弹药盒使用：混合液会给5发子弹加上一种特性。
 gsx_chem_round_22_name,.22 SR弹药
 gsx_chem_round_10_name,10毫米弹药
 gsx_chem_round_45_name,.45 AFP弹药
@@ -841,15 +821,14 @@ chem_buyer_right,就是这个。
 chem_buyer_wrong,不要这个。我只要{0}弹药。
 chem_buyer_premium,特种弹药加价
 guide_chem_h,化学弹药
-guide_chem_capsule,装药胶囊（维克丝，I 级合同）：先对装有25毫升混合液的容器使用，再对普通弹药使用。一次装药=5发。
+guide_chem_capsule,装药胶囊（维克丝，合同I）：装填普通.22/10毫米子弹（穿甲弹和非致命弹不行），散装或在打开的盒里都可以。
 guide_chem_mixes,麻醉：梦帽菇萃取液30%\n剧毒：梦魇帽菇萃取液30%\n燃烧：酒精40%＋脂合剂15%\n腐蚀：酸60%
-guide_chem_rounds,用于普通的.22、10毫米、.45和12号口径弹药。每种特性都会提高价值和违禁品等级。收弹药的顾客都会买；特别的顾客会为他要的特性多付钱。
-guide_chem_rules,每发最多两种特性。麻醉不能与其他特性组合；燃烧与剧毒也不能组合。
+guide_chem_rules,每种特性都提高价值和违禁品等级；每发最多两种。麻醉只能单独用；燃烧和剧毒不能组合。
 guide_fil_h,3D打印耗材
-guide_fil_blend,把营养果放进搅拌机打碎，容器里会有淀粉和水。再加少量酸。
-guide_fil_dry,用蒸发器烘干容器：每晚至少蒸掉300毫升水。
-guide_fil_die,耗材挤出模头（维克丝，I 级合同）：用在干燥的容器上。25毫升淀粉+2毫升酸=1份耗材。
-guide_fil_note,鼠标移到容器上，会显示能做出几份耗材，或还缺什么。
+guide_fil_blend,搅拌机：营养果打出淀粉和水；加少量酸。
+guide_fil_dry,蒸发器：烘干容器，每晚至少300毫升水。
+guide_fil_die,耗材挤出模头（维克丝，合同I）：在干燥的容器上，25毫升淀粉+2毫升酸=1份耗材。
+guide_fil_note,例：100毫升淀粉+8毫升酸=4份耗材（鼠标移上去可查看）。
 # ---- Armer un camp (lot factionarms, GSX_FACTION_ARMS) ----
 arms_rev_title,园艺工具委托
 arms_rev_desc_1,新的园艺工具，小得能揣进口袋。
@@ -897,10 +876,10 @@ arms_letter_body_rev,你卖给我们的枪撑住了下层区。在没人肯帮�
 arms_letter_body_sec,谨代表指挥部，感谢你对治安部的协助。在我们最需要的时候，你的装备保障了我们的人员。
 arms_letter_body_bm,你本可以卖给任何人。你卖给了我的人，现在这一层靠我们的买卖运转。别肉麻。V
 guide_arms_h,武装一个阵营
-guide_arms_lots,从第10天起，只要开通了市场委托，革命军、治安部（需要对应等级的武器许可证）和黑市会在你的电脑上发布枪械批量委托。
-guide_arms_pay,委托的报酬低于柜台售价（大致能抵消造枪成本），但会提升你在该阵营的声望，同时降低你在其敌对阵营的声望。
-guide_arms_end,买下店铺之后，你武装得最多的阵营会来道谢。
-guide_arms_note,委托会拿走店里最先找到的同型号枪械，配件一并带走：等只剩要交的枪时再交付。
+guide_arms_lots,枪械批量委托（第10天起）：革命军、治安部、黑市，出现在市场委托里。
+guide_arms_pay,报酬：价值的60%；该阵营更喜欢你，其敌对阵营则相反。
+guide_arms_end,买下店铺后，你武装得最多的阵营会来道谢。
+guide_arms_note,委托会拿走店里最先找到的同型号枪械，配件一并带走。
 # ---- Uncapped guns (Uncapped.cs, lot holdout) ----
 gsx_renegade_name,“叛徒”（无限制）
 gsx_renegade_desc,性能极高，但不稳定且属于违禁品。一把.45 AFP手枪，内置拆掉了安全限制的超科技后坐力调节器。
@@ -916,36 +895,36 @@ uncapped_buyer_1,听说你手上有无限制的货。我的客户肯为这种家
 uncapped_buyer_2,我有{0}信用点，还另外加价。只要无限制的货。
 uncapped_buyer_premium,黑市加价
 guide_uncapped_h,无限制枪械
-guide_uncapped_rule,高危级违禁品：没有任何许可证能覆盖。比其他任何枪都强得多，但几乎没有可靠性，也很难修理。
-guide_uncapped_where,没有芯片。黑市信任你之后（声望60），军火贩子会带一把来；维克丝从III级起，在特别供货之夜也会有一把。
-guide_uncapped_sell,只要你手上有一把，黑市掮客就可能上门收购，在加价后的价格上再额外加价。
-guide_uncapped_risk,检查时被发现：逮捕，除非你上头有人。每卖一次，都按加价后的价格记一次武器走私罪。
+guide_uncapped_rule,无限制枪械：高危级违禁品，没有许可证能覆盖。强得多，但几乎不可靠。
+guide_uncapped_where,来源：军火贩子（黑市60），III级起维克丝的特别供货。
+guide_uncapped_sell,例：掮客可能在加价后的价格上再加价值的50%。
+guide_uncapped_risk,检查时被发现：逮捕。每卖一次都算武器走私。
 # ---- Limited chips (LimitedChip.cs, lot limitedchip) ----
 limited_chip_name,{0}（限次副本）
 limited_chip_desc,3D打印蓝图的廉价副本。每打印一次就会损耗，耗尽后便无法再用。
 limited_chip_spent,未耗尽的副本
 limited_chip_bagged,从袋子里取出的副本
 guide_limited_h,限次副本
-guide_limited_copies,限次副本（维克丝，直到 II 级合同）：“守卫”10非致命手枪一开始就有，“蝰蛇”.22手枪和竞赛扳机在 I 级合同。价格是芯片的一半，可打印 3 次（枪）或 4 次（扳机）。
-guide_limited_bag,装在袋子里出售：双击打开，打开前打印机不接受。每完成一次打印，耐久度减 1。
-guide_limited_note,耗尽的副本无法再打印，价值只剩十分之一。两份副本的价格等于一枚芯片，而芯片永不损耗。
+guide_limited_copies,限次副本（维克丝，直到合同II）：“守卫”10、“蝰蛇”.22、竞赛扳机，半价。
+guide_limited_bag,袋子：双击打开。每次打印耐久度-1；耗尽后价值只剩十分之一。
+guide_limited_note,例：枪的副本能印3次；两份副本等于一枚芯片的价格，而芯片永不损耗。
 guide_range_h,维克丝的靶场
-guide_range_test,人脉网络，II 级合同之后（400）。第二天维克丝会来店里；之后在她的军火铺点击她，选一把枪试射。
-guide_range_game,15 信用点和一发子弹，用自己的或维克丝的。10 个靶子逐个落下：用鼠标射击。3 个平民，打中一个扣 2 分；连中 3 发加 1 分。
-guide_range_mark,铜、银、金：钢印让枪的价值 +5／+10／+15%。门槛因枪而异。每把枪的最高分会保留；维克丝也有自己的纪录等你打破。
+guide_range_test,靶场：人脉网络，合同II之后（400）；在维克丝的军火铺选一把枪。
+guide_range_game,测试：15信用点和一发子弹。击倒10个靶子，别打3个平民。
+guide_range_mark,例：金钢印：价值+15%（银+10%，铜+5%）。
 guide_fries_h,ZHA-J1
-guide_fries_case,放在展示柜里时，ZHA-J1会大喊揭穿伪装的改造体和通缉犯，但热度会回到100%。
-guide_fries_screw,它拆不开：两次警告之后，紧急信标会叫来治安部。
-guide_fries_muffle,装上消音器，它的话就变得含糊不清。
+guide_fries_case,展示柜里的ZHA-J1会大喊揭穿改造体和通缉犯；他们的热度回到100%。
+guide_fries_screw,拆不开：两次警告之后，紧急信标会叫来治安部。
+guide_fries_muffle,消音器让它的话含糊不清；简易消音器每三个词漏一个。
 guide_samm_h,土制管枪与解放之刃
-guide_samm_pipe,土制管枪：I 级手工 .22。来卖枪的下层区居民有时会带一把（20%）；在垃圾倾倒场搜寻偶尔能找到一把“较差”状态的（1%）。
-guide_samm_edge,解放之刃：III 级武士刀。拥有“突袭所得”后，革命军的突袭者有时会带来一把（15%）。
-guide_samm_request,拥有“革命军市场委托”后，突袭者带来刀的两天后，一个革命军小组会在店里电脑上求购：500 信用点，7 天。
+guide_samm_pipe,土制管枪：I级手工.22。下层区卖家（20%），垃圾倾倒场搜寻（1%，“较差”）。
+guide_samm_edge,解放之刃：III级武士刀。有“突袭所得”时，革命军的突袭者会带来（15%）。
+guide_samm_request,例：突袭者带来刀的两天后，一个革命军小组想要它：500信用点，7天。
 guide_finish_h,涂装
-guide_finish_menu,右键点击武器，再点“配置”：选择已解锁的涂装。免费，只改外观：不加风格，也不加价值。
-guide_finish_camos,每种型号各有一套：卖给顾客即可依次解锁 6 种迷彩（最多 10 次，其中两次要“全新”状态），然后是黄金。
-guide_finish_mastery,3／6／10 种型号拿到黄金后，所有黄金武器解锁钻石、脉冲星和虚空。
-guide_finish_refused,大部分由彩色部件构成的武器无法上涂装。
+guide_finish_menu,涂装：右键点击武器，“配置”。免费，只改外观。
+guide_finish_camos,迷彩：卖出一种型号以解锁它的6种，然后是黄金（最多10次，其中两次“全新”）。
+guide_finish_mastery,3／6／10种型号拿到黄金，所有黄金武器解锁钻石、脉冲星、虚空。
+guide_finish_refused,主要由彩色部件构成：不能上涂装。
 # ---- Expertise d'armes anciennes (lot appraisal, GSX_APPRAISAL) ----
 appraisal_antique_type,古董左轮手枪
 gsx_antique_guide_name,古董左轮手枪鉴定指南
@@ -955,10 +934,10 @@ appraisal_guide_base,基础价值
 appraisal_guide_base_body,估价栏显示该型号的基础价值。按下列加减项逐一增减信用点即可。
 appraisal_guide_model,{0} — {1}信用点
 appraisal_guide_condition,2. 状态
-appraisal_guide_condition_body,枪械状态可以在物品提示中查看。用放大镜观察时，状态良好和极佳的枪可能看起来一样。
+appraisal_guide_condition_body,看金属的磨损：状态良好的枪有少许使用痕迹，极佳的则没有。物品提示里也能查看状态。
 appraisal_guide_factor,{0} — {1}信用点
 appraisal_guide_series,3. 系列钢印
-appraisal_guide_series_body,查看枪身上的钢印：罗马数字，或数量相同的厂家星标。越早的系列越值钱。序列号被磨掉的话，就看不出系列了。
+appraisal_guide_series_body,查看枪身上的钢印。越早的系列越值钱。序列号被磨掉的话，就看不出系列了。
 appraisal_guide_parts,4. 更换的零件
 appraisal_guide_parts_body,如果木质握把颜色偏浅、转轮特别亮，说明这些零件已被更换。
 appraisal_guide_original,原装零件
@@ -970,10 +949,11 @@ appraisal_guide_make_body,竞赛合金枪身颜色浅、很亮。走私仿品是
 appraisal_make_original,原厂
 appraisal_make_alloy,竞赛合金
 appraisal_make_copy,走私仿品
+appraisal_guide_numeral,罗马数字
 appraisal_guide_symbol,厂家星标：价值相同
 appraisal_guide_scrubbed,序列号被磨掉 — {0}信用点
 appraisal_guide_addons,5. 改装
-appraisal_guide_addons_body,崭新发亮的击锤和扳机，或者枪管上的开孔和绿色准星。这些加成可以叠加。
+appraisal_guide_addons_body,镀金的击锤和扳机，或者枪管上的开孔和绿色准星。这些加成可以叠加。
 appraisal_addon_trigger,竞赛击锤与扳机
 appraisal_addon_ported,开孔枪管与氚光准星
 appraisal_guide_sets,6. 套装加成
@@ -991,12 +971,12 @@ gsx_ammo_12_flechette_flavor,每发霰弹装着一把钢镖。能打穿护甲，
 ammochip_press_name,3D打印机芯片：{0}压制机
 ammochip_press_desc,让打印机制作{0}：{1}可做出{2}发。不需要模组。
 ammochip_press_desc_metal,让打印机制作{0}：{1}可做出{2}发。需要金属打印模组。
-guide_ammochips_presses,特种弹压制机（维克丝）：非致命.22一开始就有；非致命和穿甲10毫米、穿甲.22、10毫米亚音速弹在 II 级合同；12号口径箭形弹在 III 级合同。穿甲弹和箭形弹要用金属锭。
-guide_ammochips_rounds,亚音速弹（违禁品等级2）和箭形弹（违禁品等级3）可以卖给收弹药的顾客，以及订单完成后留下的买家，含违禁品加价。同等级的枪械许可证可以覆盖它们。
+guide_ammochips_presses,特种弹压制机（维克丝，开局到合同III）：非致命、穿甲、亚音速、箭形弹；穿甲和箭形弹消耗金属锭。
+guide_ammochips_rounds,亚音速弹和箭形弹：违禁品等级2和3；收弹药的顾客会付违禁品加价。
 guide_vchips_h,游戏物品芯片
-guide_vchips_mods,维克丝出售游戏中原本没有芯片的配件芯片，等级与游戏里的卖家相同：I 到 III 级合同，冲锋枪和霰弹枪配件在 III 级。
-guide_vchips_guns,哨兵3型（II 级合同）、“和平使者”重型冲锋枪和“壁垒”双动式霰弹枪（III 级合同）的框架芯片。需要金属打印模组和计算机数控模组；装上枪械零件，框架就成为一把全新的枪。
-guide_vchips_note,按件算，游戏里的卖家仍然更便宜：一枚芯片要印好几次才回本。
+guide_vchips_mods,游戏配件芯片（维克丝）：合同I至III，等级与游戏里的卖家相同。
+guide_vchips_guns,框架芯片：哨兵3型（合同II）、“和平使者”、“壁垒”（合同III）；用枪械零件完成。
+guide_vchips_note,例：一枚芯片200至500；按件算卖家更便宜，芯片要印很多次才回本。
 guide_ammochips_h,特种弹
 # ---- Explosives (Explosives.cs, lot explosives, GSX_EXPLOSIVES) ----
 gsx_charge_mold_name,炸药成型模具
@@ -1026,15 +1006,15 @@ samm_edge_request_desc,我们在找一把刻有第九旗锻造厂印记的武士
 samm_pipe_found,你找到了一把磨损的土制管枪。
 # ---- Manual: explosives (lot explosives), underbarrel and impulse arms (lots masterkey, stun) ----
 guide_explo_h,炸药
-guide_explo_mold,炸药成型模具（维克丝，II 级合同）：在非酒类容器中加入每份25毫升还原剂和10毫升酸，用蒸发器蒸干水分（0毫升），再把模具拖到容器上即可制成炸药坯。
-guide_explo_charge,土制炸药芯片（维克丝，II 级合同）：3份炸药坯、1个电子元件、1份耗材=3份土制炸药。
-guide_explo_c4,塑性炸药芯片（维克丝，III 级合同）：6份炸药坯、2个电子元件、2份耗材=2份塑性炸药，耗时2晚。
-guide_explo_orders,违禁品2级（土制炸药）和3级（塑性炸药）。III 级合同起，维克丝可能派来要买2至4份的顾客：军火贩运。
+guide_explo_mold,炸药成型模具（维克丝，合同II）：干燥的还原剂 → 炸药坯。
+guide_explo_charge,土制炸药芯片（合同II）：小型炸药，一晚。
+guide_explo_c4,塑性炸药芯片（合同III）：威力更大，两晚。
+guide_explo_orders,合同III起，维克丝可能派来要买2至4份的顾客：军火贩运。
 guide_gear_h,下挂武器与脉冲武器
-guide_gear_masterkey,12号口径下挂式霰弹枪（维克丝，III级）：适用于“和平使者”、“远瞻”等长枪。火力+55%，操控-60%。
-guide_gear_impulse,脉冲武器（维克丝的芯片，I至III级）：简易电击刺棒、脉冲警棍、脉冲手枪。不算枪械：无需许可证。
-guide_gear_taser,下挂式电击器（维克丝，II级）：适用于“和平使者”、“远瞻”等长枪。风格+15%，操控-15%。
-guide_gear_melee,下单后想买近战武器的顾客会买走脉冲武器。违禁品：脉冲警棍（1级），以及装了限压解除器的武器（2级）。
+guide_gear_masterkey,12号口径下挂式霰弹枪（III级）：仅限长枪；火力+55%，操控-60%。
+guide_gear_impulse,脉冲武器（I至III级）：简易电击刺棒、脉冲警棍、脉冲手枪；不算枪械，无需许可证。
+guide_gear_taser,下挂式电击器（II级）：仅限长枪；风格+15%，操控-15%。
+guide_gear_melee,例：想买近战武器的顾客买走一根脉冲警棍（违禁品1级）。
 print_quality_value,打印质量（{0}%）
 # ---- Lot supply ----
 vex_phone_choice_buyer_busy,[要一位买枪的顾客（还要占线{0}天）]
@@ -1048,8 +1028,8 @@ supply_2_title,零件供货商 II
 supply_3_title,零件供货商 III
 supply_desc,王尔德会为你介绍一位配件供货商：每晚有+{0}%概率在后柜台发现一个零件箱。可与“慷慨的供货商”叠加。
 supply_bought,这位供货商已经在为你供货了。
-guide_7_card_supply,维克丝在军火铺给你名片：拨打8390。叫过买家后，这项服务占线4天；快递员在最后一次送货的第二天就有空。
-guide_7_courier_supply,“给我送材料”：明天送一批，或者送两批（明天和后天）。可以按她的价格+20%逐件买，也可以整批买下打八五折。
+guide_7_card_supply,维克丝的名片：拨打8390。叫过买家后，这项服务休息4天。
+guide_7_courier_supply,“给我送材料”：1至2批，逐件+20%，整批-15%。
 gsx_finish_woodland,林地
 gsx_finish_red_tiger,赤虎
 gsx_finish_splinter,碎片
@@ -1071,5 +1051,36 @@ gsx_finish_every_gold,所有黄金武器
 guide_credits_h,致谢
 guide_credits_intro,感谢所有游玩、反馈问题、提出创意以及支持本模组的玩家。
 guide_credits_supporters,赞助支持
-guide_credits_supporters_v,"Bangles, Mike g"
+guide_credits_supporters_v,"Bangles, Mike g, AlberTTT, Rommel"
 guide_credits_note,本模组永久免费。赞助支持并将你的名字写入此处：ko-fi.com/probablymazz
+# ---- Manual: examples and glossary ----
+guide_5_example,例：一把“蝰蛇”卖给维克丝的买家能得150。
+guide_1_example,例：有II级许可证或黑市声望40，就满足合同II。
+guide_2_example,例：治安部声望50 = II级许可证：“哨兵”卖出不留证据。
+guide_4_example,例：一份满足所有加成的II级订单：订单簿记3分。
+guide_3_example,例：批量数控模组：每次打印2个框架，2个枪械零件，2把枪。
+guide_9_example,例：.22复装机：1块废金属 = 3发子弹。
+guide_8_example,例：状态“一般”的枪3晚后变“全新”。
+guide_7_example,例：一批价值200：逐件买240，整批买170。
+guide_ammochips_example,例：箭形弹无证卖+100%，有III级许可证+50%。
+guide_explo_example,例：6份炸药坯做成6份土制炸药或2份塑性炸药。
+guide_rare_example,例：维克丝带追踪器的包裹里有4块完美金属锭；打开它属于犯罪。
+guide_chem_example,%＝占容器内全部液体的比例。25毫升＝5发。
+guide_arms_example,例：价值1000的枪拿到600。
+guide_6_example,例：2块废金属+1份耗材=4发Cobra子弹。
+guide_gloss_rank,等级（I至III）：枪的级别，也是它的违禁品等级、许可证和合同。
+guide_gloss_contraband,违禁品：没有对应许可证就卖出，会增加证据。
+guide_gloss_evidence,证据：达到100，治安部会罚款或逮捕。
+guide_gloss_permit,武器许可证（I至III级）：只覆盖同等级的枪。
+guide_gloss_condition,状态：从“较差”到“全新”；越好越值钱。
+guide_gloss_purity,纯度：金属锭有多纯；越纯，打印出的枪越强。
+guide_gloss_durability,耐久度：限次副本还能打印的次数。
+guide_gloss_proof,钢印：靶场给的铜、银或金。
+guide_gloss_book,订单簿积分：每交付一单得分；10分 = 维克丝处-5%（最多20%）。
+guide_gloss_heat,热度：治安部发现赃物的概率；每晚下降。
+guide_gloss_h,术语表
+ponder_bench_1,把磨损的枪放进左侧托盘，把充好电的电池放进供电槽。
+ponder_bench_2,在右侧托盘放入枪械零件或金属锭。
+ponder_bench_3,每晚枪的状态提升一级：较差、一般、良好、极佳、全新。
+ponder_bench_4,每级按枪价值每{1}信用点消耗{0}个枪械零件（向上取整），升到全新再加{2}个。一个金属锭算{3}个零件，纯度越高算得越多。
+ponder_bench_close,点击关闭。

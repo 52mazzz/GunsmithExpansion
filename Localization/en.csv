@@ -217,7 +217,7 @@ module_effect_nozzle,Plastic-printed guns: stats +{0}%
 gsx_module_cnc_series_name,Serial CNC Module
 gsx_module_cnc_series_desc,"A printer module that adds one frame to every gun frame print, for the same material. No effect on guns printed whole in plastic (Viper, Hornet, Liberator). Slow and power hungry. Stacks. Overflow goes to your Store."
 gsx_module_nozzle_name,Precision Nozzle
-gsx_module_nozzle_desc,"A printer module that improves guns printed whole in plastic (Warden-10, Viper, Hornet, Liberator): +20% stats, +40% with two. Slightly slower."
+gsx_module_nozzle_desc,"A printer module that improves guns printed whole in plastic (Warden-10, Viper, Hornet, Liberator): +10% stats, +20% with two. Slightly slower."
 printer_frame_moved,"Printer: output tray full. Sent to your store: ""{1}"" frame x{0}."
 printer_frame_waiting,"Printer: output tray and store full. Waiting in the printer: ""{1}"" frame x{0}. Out the next night there is room."
 printer_stalled_nightlog,"Printer: its modules bring its speed to 0, so nothing was printed. Take a module out."
@@ -226,27 +226,22 @@ guide_name,Gunsmith's Manual
 guide_desc,"A handy manual that contains all the information on Vex's contracts, gun permits and gun printing."
 guide_title,Gunsmith's Manual
 guide_h1,Vex and her Contracts
-guide_1_intro,"Vex visits your Store once you get into gun work, then opens her armory at night. Her contracts are sold in the network."
-guide_1_price,"Vex sells dear: she supplies what nobody else sells, not stock to resell."
-guide_1_c1,"Contract I (250): the Viper, precision attachments, 3D printer, Precision Nozzle, Refurbishing Bench."
-guide_1_c2,"Contract II (500): Sentinel, Blunderpipe, bayonet, .45 ammo, metal and CNC modules, weapon crate."
-guide_1_c3,"Contract III (800): Hornet, Pile Driver, Longsight, .12 ammo, Serial CNC Module, gold inlays, collector's crate."
-guide_1_note,A contract only counts while you are covered for its rank.
+guide_1_intro,Vex visits once you deal in guns; her armory opens at night.
+guide_1_c1,"Contract I (250): Viper, precision attachments, 3D printer, Refurbishing Bench."
+guide_1_c2,"Contract II (500): Sentinel, Blunderpipe, printer modules, weapon crate."
+guide_1_c3,"Contract III (800): Hornet, Pile Driver, Longsight, collector's crate."
 guide_h2,Getting Covered
 guide_2_permit,Gun permit
 guide_2_permit_v,Security 20 / 50 / 80: legal guns
 guide_2_bm,Black Market
 guide_2_bm_v,"Reputation 20 / 40 / 60: contraband, Vex's cat"
-guide_2_showcase,"A permit, or one of Vex's cats, in the display case brings gun buyers."
-guide_2_note_buyers,"No permit: Vex's lucky cats (white, black, gold: tiers I to III) draw her buyers (+25%), as often as a permit."
-guide_2_note_buyers_papers,"Vex's lucky cats (white, black, gold: tiers I to III) draw her buyers (+25%): without a permit, as often as a permit; with one, half as often. They have no papers: every gun sold to them adds evidence."
-guide_2_note_risk,"Each gun sold without a permit adds evidence; at 100, a fine or an arrest. The fix: Wild's Fixers (network), one level per tier."
+guide_2_showcase,Display case: a permit or a lucky cat (I-III) brings gun buyers.
+guide_2_note_risk,No permit: each gun sold adds evidence. Wild's Fixers lower it.
 guide_h3,Printing
 guide_3_printer,Vex sells the 3D printer from contract I.
-guide_3_plastic,"The Viper and the Hornet print whole, in plastic."
+guide_3_plastic,"Viper and Hornet print whole, in plastic."
 guide_3_frame,Frame + gun part = a gun. Frames need the metal and CNC modules.
-guide_3_ingot,"The purer the metal ingots, the better the gun: up to +100% stats."
-guide_3_note,Precision Nozzle: +20%. Serial CNC: 2 frames per print.
+guide_3_ingot,Metal ingots: purer ones give up to +100% stats; Precision Nozzle +10%.
 guide_h4,Ranks and Order Book
 guide_4_r1,Rank I
 guide_4_r1_v,Viper
@@ -255,12 +250,6 @@ guide_4_r2_v,"Sentinel, Blunderpipe, Five-Seven, Fries, Aurora"
 guide_4_r3,Rank III
 guide_4_r3_v,"Hornet, Pile Driver, Longsight, Bulldog, Malorian"
 guide_4_rule,"A gun's rank is also its contraband level, its permit and its contract."
-guide_4_note_book,"Each delivered order earns points: its rank (1, 2 or 3), plus 1 if every bonus is met. 10 points = 5% off Vex's guns and chips, up to 20%. Hover over the price sheet at Vex’s to see your points."
-guide_4_parts,The screwdriver strips a gun into parts.
-guide_1_pic,"Vex, the night armorer. Nobody has ever seen her face."
-guide_2_pic,"A permit, a Sentinel, a Blunderpipe: what buyers come for."
-guide_3_pic,Printed frame + gun part = a working gun.
-guide_4_pic,"Ranks I, II and III: Viper, Sentinel, Longsight."
 gsx_refurb_bench_name,Refurbishing Bench
 gsx_refurb_bench_desc,"Raises one of your guns by one condition step each night, without fail: {0} gun parts per step, {1} parts and {2} metal ingot for New."
 gsx_refurb_bench_desc2,"Raises one of your guns by one condition step each night, without fail. Costs metal ingots (an ingot counts as {0} gun parts, {1} at Very High Purity, {2} at Perfect Purity), or gun parts. Valuable guns cost more."
@@ -489,6 +478,9 @@ config_order_day_tip,The mod's gun orders only come from this day on. Default: 1
 config_section_clients,Clientele
 config_tinkerer_rate,Gun Tinkerer visits (%)
 config_tinkerer_rate_tip,"How often the Gun Tinkerer comes, in % of normal: 50% a day with an attachment in the display case, never without one. 0 = never. Default: 100."
+config_section_finish,Finishes
+config_finish_notice,Unlock notice
+config_finish_notice_tip,The banner and sound when a weapon unlocks a finish. Off: the finish still unlocks.
 gsx_printed_part_name,Plastic Gun Part
 gsx_printed_part_desc,"A plastic gun part. Repairs printed plastic guns, up to Good condition."
 gsx_printed_part_flavor,Good enough for a gun that came out of a printer anyway.
@@ -515,14 +507,10 @@ gsx_autoloader_auto_off,Auto: Off
 gsx_autoloader_auto_tip,"On: before each print, the printer takes its materials from your Store."
 gsx_autoloader_installed,Supply Kit installed
 guide_h5,First Days
-guide_h5b,First Weeks
-guide_5_viper,"3 spools of filament print a Viper worth 120: sell it, print another."
-guide_5_buyers,Vex's buyers pay 25% more. Clandestine start: two come on days 3 and 5; her line (8390) sends more.
-guide_5_tinkerer,The Gun Tinkerer buys loose attachments. He only comes when one is in the display case.
-guide_5_hopper,"Hoppers (Vex, contract II) feed a printer from a container: no more loading by hand."
-guide_5_orders,"From day 4, a buyer may order a gun built: 25% down and a Gun Order Slip, back in 3 days."
-guide_5_resell,"With a Firearm Neon Sign on display, sellers bring used guns at 20% off: repair them with Gun Parts, then deliver."
-guide_5_note,"Attachment chips pay for themselves in 1 to 2 weeks, gun chips in 3 to 5 (printer modules included). Under a permit, printed guns leave no evidence."
+guide_5_viper,"Viper: 3 spools of filament print one, worth 120."
+guide_5_buyers,"Vex's buyers: +25%; two on days 3 and 5, then call 8390."
+guide_5_orders,"Gun Order Slip (day 4+): 25% down, the buyer collects 3 days later."
+guide_5_resell,Firearm Neon Sign: used guns at 20% off; Gun Parts repair them.
 # ---- Shooting range (Range.cs) ----
 range_title,Vex's Shooting Range
 range_desc,Vex will open a shooting range in her back room. Test a gun there for {0} credits and one round: a good score earns a proof mark worth +5% to +15% of its value.
@@ -581,29 +569,23 @@ gsx_attach_any_except,"Fits every gun with this slot, except: {0}"
 gsx_attach_sep,", "
 shop_vex_syndicate,Syndicate gear's going around. A C20-R takes my sights and suppressors fine.
 guide_h6,Syndicate Gear
-guide_6_c20r,"The C20-R takes Vex's sights, suppressors, brake & light (no 10mm kit). The Refurbishing Bench repairs Syndicate guns."
-guide_6_pen,The Cybersun Pen works like a screwdriver and salvages loose attachments.
-guide_6_press,Vex's Caseless .22 Press prints Cobra rounds: 4 for 2 Scrap Metal and 1 Filament.
-guide_6_vex,"From Tier 2, Vex's Syndicate Stock sells Cobra, C20-R, mags & rounds. Explosive orders take minibombs."
-guide_6_crates,"Tier 2 orders can ask for caseless guns. Weapon crates drop Cobra, C20-R, or a Syndicate Crate (Tier 3)."
-guide_6_note,"From day 14 (40 Black Market Reputation), Ex-Syndicate Agents sell uplinks and telecrystals."
+guide_6_c20r,"C20-R: takes Vex's sights, suppressors, brake and light; the bench repairs it."
+guide_6_pen,Cybersun Pen: a screwdriver that also salvages loose attachments.
+guide_6_press,Caseless .22 Press (Vex): Cobra rounds.
+guide_6_vex,"Vex's Syndicate Stock (Tier 2): Cobra, C20-R, mags, rounds; weapon crates too."
 guide_h7,Vex at Night
-guide_7_card,Vex hands you her card at the armory: dial 8390. After each service the line is busy for 4 days.
-guide_7_buyer,"“Send me a buyer”: 25 / 50 / 90 credits by rank, he comes tomorrow. Under a permit, no evidence; without one, +25% and evidence."
-guide_7_courier,"“Deliver materials”: her courier comes tomorrow. Buy item by item at her prices +20%, or take the whole lot at 15% off."
-guide_7_events,"Some nights her armory is closed (raid, lockdown); others bring a rare piece or a discount night."
-guide_7_discount,"The order book and Black Market Contacts only lower her guns and chips: ammo, materials and attachments keep their price."
+guide_7_buyer,"“Send me a buyer”: 25 / 50 / 90 by rank, he comes tomorrow."
+guide_7_events,"Some nights: armory closed (raid, lockdown), a rare piece, or discounts."
 guide_h8,Gear for Your Store
-guide_8_bench,"Refurbishing Bench (Vex, rank I): raises one gun by one condition step each night, up to New. Costs gun parts (or ingots) and power."
-guide_8_locker,"Gun Locker (Vex): holds 4 guns, one per slot. It sells with what is inside."
-guide_8_ammo,Ammo Case (Vex): holds up to 10 rounds of one calibre. It sells with its contents to buyers who want ammo.
-guide_8_lethal,Warden-10 and Riotbreaker are non-lethal: no permit needed. A Lethal Conversion Kit turns them into real guns (rank I).
-guide_8_crates,Crates (Vex): Parts Crate = 2 attachments; Sealed Weapon Crate = 1 random gun; Collector's Crate = a new high-end gun and 2 rare attachments.
+guide_8_bench,"Refurbishing Bench: +1 condition step a night, up to New; uses gun parts and ingots."
+guide_8_locker,"Gun Locker: 4 guns, sold with them."
+guide_8_ammo,"Ammo Case: 10 rounds of one calibre, sold with them."
+guide_8_lethal,Lethal Conversion Kit: Warden-10 or Riotbreaker → rank I gun.
 guide_h9,Printer Extras
-guide_9_press,Press chips make ammo from Scrap Metal (12 gauge: plus Filament). Only the .22 press runs without the Metal Printer Module.
-guide_9_batch,"Serial Reloading Module: +1 ammo box per press print using the same materials. Slow, power hungry, stackable."
-guide_9_pouch,"Chip Pouch (Vex): holds 16 chips. Put it in the printer's chip slot, then pick the recipe from it."
-guide_9_kit,"Supply Kit (Vex, rank II): use it on the printer. It then takes the chip's materials from your Store and lists your Store's chips."
+guide_9_press,Press chips: ammo from Scrap Metal; all but .22 need the Metal Printer Module.
+guide_9_batch,Serial Reloading Module: +1 ammo box per print. Slow; stacks.
+guide_9_pouch,Chip Pouch: 16 chips; pick the recipe from it in the chip slot.
+guide_9_kit,"Supply Kit: feeds a printer from your Store, lists its chips."
 order_syndicate,"I need a caseless piece. No brass on the floor, nothing left behind."
 event_vex_syndicate_desc,"Vex got her hands on Syndicate gear: a Cobra, caseless rounds, and a C20-R from contract III."
 shop_vex_event_syndicate,"A Syndicate crate came through. Cobra, caseless rounds. Grab them while they're here."
@@ -627,13 +609,11 @@ gsx_tagged_parcel_flavor,"Vex sells it as is. ""I don't open those. You do, and 
 rare_crate_weapon,{0}% chance of a Metal Ingot of Perfect Purity.
 parcel_opened,The parcel's tracker went off. Security logs possession of stolen goods against your store.
 guide_rare_h,Perfect Purity Metal
-guide_rare_ore,"Metal Ingot of Perfect Purity: high-end frames, the Alloy Liner and the Ballistic Sight. Every ingot in the printer's input must be Perfect Purity, or the print does not start."
-guide_rare_elec,Electronic Parts (Common): the Lancet and the Ballistic Sight.
+guide_rare_ore,"Perfect Purity ingots: high-end frames, Alloy Liner, Ballistic Sight; the whole print needs them."
+guide_rare_elec,Electronic Parts (Common): Lancet and Ballistic Sight.
 guide_rare_guns,Rank III
 guide_rare_guns_v,"Lancet, Stampede, Bastion"
-guide_rare_sources,"Sources: a furnace fed only Metal Ore, with a high quality bonus; Sealed Weapon Crates (small chance). A high-end gun taken apart gives no perfect metal back. Rank III sellers sometimes bring a worn one."
-guide_rare_chips,Plans: no one sells the high-end chips. Vex sells the guns; the first one of each model stripped with a screwdriver gives its chip.
-guide_rare_parcel,"Vex's Tagged Parcel is Security's own stock of perfect ingots, but opening it counts as possession of stolen goods for Security."
+guide_rare_sources,Sources: a furnace fed only Metal Ore; Sealed Weapon Crates. Chips: strip each model's first gun.
 rare_tag_perfect,only Metal Ingots of Perfect Purity in the input
 gsx_fries_display_line,"In the display case: calls out Augs and wanted criminals, loudly (Heat back to {0}%)."
 fries_aug_1,"AUG ALERT! AUG ALERT! That one's got more chrome than me, dumbass!"
@@ -720,7 +700,7 @@ fries_beacon_again,"Too late, dumbass. They're coming."
 fries_officer_greet,That's him! He tried to TAKE ME APART!
 fries_officer_1,Security. A corporate emergency beacon went off at this address.
 fries_officer_2,This pistol is a classified prototype. Reported stolen. And you tried to open it.
-fries_officer_3,Possession of a stolen prototype. You're under arrest. Hands on the counter.
+fries_officer_3,"Possession of a stolen prototype. We're seizing it, chip and all. Count yourself lucky we're not taking you too."
 fries_muffle_1,mf
 fries_muffle_2,mmf
 fries_muffle_3,mmmmf
@@ -764,7 +744,8 @@ patron_hello_1,I've come for my piece.
 patron_hello_2,Let's see what you've found for me.
 patron_hello_3,My collection is waiting. Show me.
 patron_row_maker,Maker: {0}
-patron_row_new,Condition: New
+patron_row_new,"Condition: New (printed, or raised on the Refurbishing Bench)"
+patron_from,Their line: {0}.
 patron_row_model,A model not yet in his collection
 patron_row_inlay,Gold Inlay fitted
 patron_row_crown,A collector's piece
@@ -808,13 +789,12 @@ patron_gallery_bonus,Visitors who saw your work there: an Upper Level Citizen co
 patron_gallery_none,"Once a circle is complete, his gallery's visitors will come to your store."
 patron_gallery_nightlog,"A visitor of the Patron's gallery, taken with your work, is coming to buy a gun today."
 guide_patron_h,The Patron
-guide_patron_list,"Once you own the store, the Patron leaves his list on the counter: the piece he wants, his next visit and the wealth he waits for."
-guide_patron_circles,"Four circles, opened by your Estimated Total Wealth: 15,000, 40,000, 100,000, 175,000. Each one completed raises your Upper Level Reputation and brings a collector's piece."
-guide_patron_auction,"From circle III, his auction house opens on Saturday nights: paid entry, three lots, bids against a collector. Lots you win are delivered to the store."
-guide_patron_gallery,"His gallery shows the pieces you gave him. Each circle completed brings its visitors more often: an Upper Level Citizen buying a gun every 7, 6, 5, then 4 days."
-guide_patron_fee,"The entry costs 2,000, then 3,500 at circle IV and 5,000 once the collection is complete, and the trip uses your night out. The collector often bids well above the estimate."
+guide_patron_list,"Patron: after the store and Vex Contract I, his counter list names his wish."
+guide_patron_circles,"Circles (15,000 / 40,000 / 100,000 / 175,000 wealth): Upper Level Reputation and a collector's piece."
+guide_patron_auction,"Auction (circle III, Saturday night): entry from 2,000, three lots against a collector."
+guide_patron_gallery,"Example: after circle I, an Upper Level Citizen buys every 7 days; then 6, 5, 4."
 gsx_chem_capsule_name,Charge Capsule
-gsx_chem_capsule_desc,"Use it on a liquid container to draw 25 mL, then on ammo: the mix gives 5 rounds one trait."
+gsx_chem_capsule_desc,"Use it on a liquid container to draw 25 mL, then on plain .22 or 10mm rounds or an open ammo box: the mix gives 5 rounds one trait."
 gsx_chem_round_22_name,.22 SR Ammunition
 gsx_chem_round_10_name,10mm Ammunition
 gsx_chem_round_45_name,.45 AFP Ammunition
@@ -841,15 +821,14 @@ chem_buyer_right,That's the stuff.
 chem_buyer_wrong,Not that. {0} rounds only.
 chem_buyer_premium,Special Ammo Premium
 guide_chem_h,Chemical Ammo
-guide_chem_capsule,"Charge Capsule (Vex, contract I): use it on a container holding 25 mL of a mix, then on plain ammo. One charge = 5 rounds."
+guide_chem_capsule,"Charge Capsule (Vex, contract I): charges plain .22/10mm rounds (no AP, non-lethal), loose or in open boxes."
 guide_chem_mixes,Tranquilizer: Dream Cap Extract 30%\nToxic: Nightmare Extract 30%\nIncendiary: Alcohol 40% + Lipobond Agent 15%\nCorrosive: Acid 60%
-guide_chem_rounds,"Plain .22, 10mm, .45 and 12 gauge ammo. Each trait adds value and contraband. Ammo buyers take them; a special buyer pays more for the trait he asks for."
-guide_chem_rules,Two traits per round. Tranquilizer takes no other; Incendiary and Toxic never mix.
+guide_chem_rules,Traits add value and contraband. Two max; Tranquilizer alone; never Incendiary with Toxic.
 guide_fil_h,3D Printing Filament
-guide_fil_blend,Blend Nutrifruit in the Blender: the container fills with starch and water. Add a little acid.
-guide_fil_dry,Dry the container in the Evaporator: it removes 300 mL of water or more a night.
-guide_fil_die,"Filament Die (Vex, contract I): use it on the dry container. 25 mL of starch + 2 mL of acid = 1 filament."
-guide_fil_note,"Hover over the container: it shows how many filaments it will give, or what is missing."
+guide_fil_blend,Blender: Nutrifruit gives starch and water; add a little acid.
+guide_fil_dry,"Evaporator: dries the container, 300 mL of water or more a night."
+guide_fil_die,"Filament Die (Vex, contract I): on the dry container, 25 mL starch + 2 mL acid = 1 filament."
+guide_fil_note,Example: 100 mL starch + 8 mL acid = 4 filaments (hover to see).
 # ---- Armer un camp (lot factionarms, GSX_FACTION_ARMS) ----
 arms_rev_title,Garden Tools
 arms_rev_desc_1,"New garden tools, small enough for a pocket."
@@ -897,10 +876,10 @@ arms_letter_body_rev,The guns you sold us held the Lower Levels. We remember who
 arms_letter_body_sec,"On behalf of Command, thank you for your service to the Security Department. Your equipment kept our officers supplied when we needed it most."
 arms_letter_body_bm,"You could have sold to anyone. You sold to my people, and now this deck runs on our deals. Don't get sentimental about it. - V"
 guide_arms_h,Arming a Faction
-guide_arms_lots,"From day 10, with Marketplace Requests, the Revolution, Security (with the gun permit of that rank) and the Black Market post gun lots on your PC."
-guide_arms_pay,"A lot pays less than counter sales (roughly covering crafting costs), while raising your standing with that faction and lowering it with its enemy."
-guide_arms_end,"Once you buy out the Store, the faction you armed the most comes to thank you."
-guide_arms_note,"A lot takes the first guns of that model found in your Store, attachments included: fill it when only the guns to deliver are left."
+guide_arms_lots,"Gun lots (day 10): Revolution, Security, Black Market, in Marketplace Requests."
+guide_arms_pay,"Pay: 60% of their value; that faction likes you more, its enemy less."
+guide_arms_end,Buy out the Store: your top-armed faction comes to thank you.
+guide_arms_note,"A lot takes the first matching guns in your Store, attachments included."
 # ---- Uncapped guns (Uncapped.cs, lot holdout) ----
 gsx_renegade_name,Renegade (Uncapped)
 gsx_renegade_desc,"High-performance, but unstable, and illegal. A .45 AFP pistol built around a hypertech recoil governor with its safeties stripped out."
@@ -916,36 +895,36 @@ uncapped_buyer_1,Word is you're holding uncapped hardware. My clients pay well f
 uncapped_buyer_2,"I've got {0} credits, and I pay a premium. Uncapped pieces only."
 uncapped_buyer_premium,Black Market Premium
 guide_uncapped_h,Uncapped Guns
-guide_uncapped_rule,"Critical-Level Contraband: no permit covers them. Far stronger than any other gun, but almost no reliability, and hard to repair."
-guide_uncapped_where,"No chip. A gunrunner brings one once the Black Market trusts you (reputation 60), and Vex has one on Special Stock nights from rank III."
-guide_uncapped_sell,"While you own one, a black market broker may come for it and pay a premium on top of the marked-up price."
-guide_uncapped_risk,"Found in an inspection: arrest, unless you have friends in high places. Every sale is a weapon trafficking crime on the marked-up price."
+guide_uncapped_rule,"Uncapped guns: Critical-Level Contraband, no permit covers them. Far stronger, barely reliable."
+guide_uncapped_where,"Sources: a gunrunner (Black Market 60), Vex's Special Stock from rank III."
+guide_uncapped_sell,Example: a broker may add 50% of its value to the marked-up price.
+guide_uncapped_risk,Found in an inspection: arrest. Each sale is weapon trafficking.
 # ---- Limited chips (LimitedChip.cs, lot limitedchip) ----
 limited_chip_name,"{0}, Limited Copy"
 limited_chip_desc,A cheap copy of a 3D printer blueprint. It wears with every print and is useless once worn out.
 limited_chip_spent,an unworn copy
 limited_chip_bagged,a copy out of its bag
 guide_limited_h,Limited Copies
-guide_limited_copies,"Limited copies (Vex, until contract II): Warden-10 from the start, Viper .22 and Match Trigger with contract I. Half the price of the chip, for 3 prints (guns) or 4 (trigger)."
-guide_limited_bag,"Sold in a bag: double-click to open it, the printer refuses it until then. Each finished print takes one point of Durability."
-guide_limited_note,"Worn out, a copy no longer prints and is worth a tenth of its value. Two copies cost as much as the chip, which never wears out."
+guide_limited_copies,"Limited copies (Vex, before contract II): Warden-10, Viper .22, Match Trigger, at half price."
+guide_limited_bag,"Bag: double-click to open. 1 Durability per print; worn out, a tenth of its value."
+guide_limited_note,"Example: a gun copy prints 3 times; two copies cost the chip, which never wears out."
 guide_range_h,Vex's Shooting Range
-guide_range_test,"Wild network, after contract II (400). The next day Vex comes by; then click her at her armory and pick a gun to test."
-guide_range_game,"15 credits and one round, yours or Vex's. 10 targets drop one by one: shoot them with the mouse. 3 civilians cost 2 points each; 3 hits in a row add 1."
-guide_range_mark,"Bronze, silver or gold: a proof mark worth +5 / +10 / +15% of the gun's value. The thresholds depend on the gun. Your best score with each gun is kept; Vex has hers to beat."
+guide_range_test,"Shooting Range: Wild network, after contract II (400); pick a gun at Vex's armory."
+guide_range_game,"Test: 15 credits and a round. Shoot 10 targets, spare the 3 civilians."
+guide_range_mark,"Example: gold proof mark: +15% value (silver +10%, bronze +5%)."
 guide_fries_h,FR1-ES
-guide_fries_case,"In the display case FR1-ES calls out disguised Augs and wanted criminals, loudly: its Heat goes back to 100%."
-guide_fries_screw,"It cannot be taken apart: two warnings, then its emergency beacon calls Security."
-guide_fries_muffle,A suppressor muffles its lines.
+guide_fries_case,"On display, FR1-ES loudly calls out Augs and wanted criminals; Heat back to 100%."
+guide_fries_screw,"No taking it apart: two warnings, then its beacon calls Security."
+guide_fries_muffle,A suppressor muffles its lines; a makeshift one lets one word in three through.
 guide_samm_h,Pipe Gun and Liberation Edge
-guide_samm_pipe,Pipe Gun: a handmade .22 of rank I. A Lower Levels citizen selling a gun sometimes has one (20%); a search at the Dumping Grounds rarely finds one in Poor condition (1%).
-guide_samm_edge,"Liberation Edge: a katana of rank III. With Raid Loot, the Revolution's raiders sometimes bring one (15%)."
-guide_samm_request,"With Revolution Marketplace Request, two days after a raider offers the blade, a Revolution cell asks for it on the store PC: 500 credits, 7 days."
+guide_samm_pipe,"Pipe Gun: handmade .22, rank I. Lower Levels sellers (20%), Dumping Grounds searches (1%, Poor)."
+guide_samm_edge,Liberation Edge: a rank III katana. Revolution raiders bring one with Raid Loot (15%).
+guide_samm_request,"Example: two days after a raider offers the blade, a Revolution cell wants it: 500 credits, 7 days."
 guide_finish_h,Finishes
-guide_finish_menu,"Right-click a weapon, then Configure: pick an unlocked finish. Free and for looks only: no bonus to style or value."
-guide_finish_camos,"Each model has its own: sell it to customers to unlock its 6 camos one after another (up to 10 sales, two in New condition), then Gold."
-guide_finish_mastery,"Gold on 3 / 6 / 10 models unlocks Diamond, Pulsar and Void on every Gold weapon."
-guide_finish_refused,A weapon made mostly of coloured parts cannot take a finish.
+guide_finish_menu,"Finishes: right-click a weapon, Configure. Free, looks only."
+guide_finish_camos,"Camos: sell a model to unlock its 6 camos, then Gold (up to 10 sales, two in New)."
+guide_finish_mastery,"Gold on 3 / 6 / 10 models unlocks Diamond, Pulsar, Void for all Gold weapons."
+guide_finish_refused,Mostly coloured parts: no finish.
 # ---- Expertise d'armes anciennes (lot appraisal, GSX_APPRAISAL) ----
 appraisal_antique_type,Antique Revolvers
 gsx_antique_guide_name,Antique Revolver Appraisal Guide
@@ -955,10 +934,10 @@ appraisal_guide_base,Base Value
 appraisal_guide_base_body,"The appraisal field starts at the model’s base value. Add or subtract each adjustment below, in credits."
 appraisal_guide_model,{0} — {1} credits
 appraisal_guide_condition,2. Condition
-appraisal_guide_condition_body,Check the condition in the revolver’s tooltip. A Good and an Excellent piece can look the same under the magnifying glass.
+appraisal_guide_condition_body,"Read the wear on the metal: a Good piece shows a few handling marks, an Excellent one none. The tooltip gives the condition too."
 appraisal_guide_factor,{0} — {1} credits
 appraisal_guide_series,3. Series Stamp
-appraisal_guide_series_body,"Find the stamp on the frame: a Roman numeral, or as many of the maker’s stars. Earlier series are worth more. A ground-off serial makes the series unreadable."
+appraisal_guide_series_body,"Find the stamp on the frame. Earlier series are worth more. A ground-off serial makes the series unreadable."
 appraisal_guide_parts,4. Replaced Parts
 appraisal_guide_parts_body,Pale wood on the grip and a bright cylinder are signs that parts have been replaced.
 appraisal_guide_original,Original parts
@@ -970,10 +949,11 @@ appraisal_guide_make_body,"A match alloy frame is pale and bright. A bootleg cop
 appraisal_make_original,Original
 appraisal_make_alloy,Match alloy
 appraisal_make_copy,Bootleg copy
+appraisal_guide_numeral,Roman numeral
 appraisal_guide_symbol,Maker’s stars: same value
 appraisal_guide_scrubbed,Ground-off serial — {0} credits
 appraisal_guide_addons,5. Modifications
-appraisal_guide_addons_body,"A bright new hammer and trigger, or vents in the barrel with a green sight. These bonuses stack."
+appraisal_guide_addons_body,"A gold-plated hammer and trigger, or vents in the barrel with a green sight. These bonuses stack."
 appraisal_addon_trigger,Match hammer and trigger
 appraisal_addon_ported,Ported barrel and tritium sight
 appraisal_guide_sets,6. Set Bonus
@@ -991,12 +971,12 @@ gsx_ammo_12_flechette_flavor,"Each shell holds a fistful of steel darts. They go
 ammochip_press_name,{0} Press 3D Printer Chip
 ammochip_press_desc,Lets the printer make {0}: {1} make {2} rounds. No module required.
 ammochip_press_desc_metal,Lets the printer make {0}: {1} make {2} rounds. Requires the Metal Printer Module.
-guide_ammochips_presses,"Special-round presses (Vex): non-lethal .22 from the start; non-lethal and AP 10mm, AP .22 and 10mm subsonic with contract II; 12 gauge flechettes with contract III. AP and flechettes use an ingot."
-guide_ammochips_rounds,"Subsonic (contraband 2) and flechette (contraband 3) rounds sell to ammo buyers and to the buyer who stays after an order, at the contraband markup. A gun permit of the same level covers them."
+guide_ammochips_presses,"Special-round presses (Vex, start to contract III): non-lethal, AP, subsonic, flechettes; AP and flechettes use an ingot."
+guide_ammochips_rounds,Subsonic and flechette rounds: contraband 2 and 3; ammo buyers pay the contraband markup.
 guide_vchips_h,Game Chips
-guide_vchips_mods,"Vex sells chips for the game's attachments that had none, at the rank of the game's seller: contract I to III, SMG and shotgun gear at III."
-guide_vchips_guns,"Frame chips for the Sentinel Mk. III (contract II), the Peacemaker Heavy SMG and the Rampart Dual-Action Shotgun (contract III). Metal Printer and CNC Modules; a gun part finishes the frame into a new gun."
-guide_vchips_note,The game's sellers stay cheaper per piece: a chip pays off after several prints.
+guide_vchips_mods,"Game attachment chips (Vex): contract I to III, at the rank of the game's seller."
+guide_vchips_guns,"Frame chips: Sentinel Mk. III (contract II), Peacemaker, Rampart (contract III); a gun part finishes them."
+guide_vchips_note,"Example: chips cost 200-500; sellers stay cheaper per piece, so a chip pays off over many prints."
 guide_ammochips_h,Special Rounds
 # ---- Explosives (Explosives.cs, lot explosives, GSX_EXPLOSIVES) ----
 gsx_charge_mold_name,Charge Mold
@@ -1026,15 +1006,15 @@ samm_edge_request_desc,We're looking for the katana stamped by Ninth Banner Forg
 samm_pipe_found,You find a worn Pipe Gun.
 # ---- Manual: explosives (lot explosives), underbarrel and impulse arms (lots masterkey, stun) ----
 guide_explo_h,Explosives
-guide_explo_mold,"Charge Mold (Vex, contract II): put Reducing Agent (25 mL) + Acid (10 mL) per Raw Charge in a non-wine bottle, dry it to 0 mL water in an Evaporator, then drag the mold onto it."
-guide_explo_charge,"Improvised Charge chip (Vex, contract II): 3 Raw Charges, 1 Electronic Parts, 1 Filament = 3 charges."
-guide_explo_c4,"Plastic Explosive chip (Vex, contract III): 6 Raw Charges, 2 Electronic Parts, 2 Filament = 2 Plastic Explosives, 2 nights."
-guide_explo_orders,"Contraband 2 (charges) and 3 (Plastic Explosive). From contract III, Vex may send a buyer for 2 to 4: arms trafficking crime."
+guide_explo_mold,"Charge Mold (Vex, contract II): dried reducing mix → Raw Charges."
+guide_explo_charge,"Improvised Charge chip (contract II): small charges, one night."
+guide_explo_c4,"Plastic Explosive chip (contract III): stronger, two nights."
+guide_explo_orders,"From contract III, Vex may send a buyer for 2-4: trafficking crime."
 guide_gear_h,Underbarrel and Impulse
-guide_gear_masterkey,"Underbarrel 12 Gauge Shotgun (Vex, rank III): for long guns such as the Peacemaker and the Longsight. Firepower +55%, ergonomics -60%."
-guide_gear_impulse,"Impulse weapons (chips at Vex, rank I to III): Improvised Stun Prod, Shock Baton, Pulse Pistol. Not firearms: no gun permit."
-guide_gear_taser,"Underbarrel Taser (Vex, rank II): for long guns such as the Peacemaker and the Longsight. Style +15%, ergonomics -15%."
-guide_gear_melee,"Buyers who want a melee weapon after an order take impulse weapons. Contraband: the Shock Baton (level 1), and a weapon with a Voltage Delimiter (level 2)."
+guide_gear_masterkey,"Underbarrel 12 Gauge Shotgun (rank III): long guns only; firepower +55%, ergonomics -60%."
+guide_gear_impulse,"Impulse weapons (rank I-III): Stun Prod, Shock Baton, Pulse Pistol; not firearms, no permit."
+guide_gear_taser,"Underbarrel Taser (rank II): long guns only; style +15%, ergonomics -15%."
+guide_gear_melee,Example: a melee buyer takes a Shock Baton (contraband 1).
 print_quality_value,Print quality ({0}%)
 # ---- Lot supply: courier on its own, parts supplier ----
 vex_phone_choice_buyer_busy,[Ask for a gun buyer (busy for {0} more days)]
@@ -1048,8 +1028,8 @@ supply_2_title,Parts Supplier II
 supply_3_title,Parts Supplier III
 supply_desc,"Wild will put you in touch with an attachment supplier: each night, +{0}% chance to find a parts crate on the back counter. Stacks with Generous Supplier."
 supply_bought,This supplier already works for you.
-guide_7_card_supply,"Vex hands you her card at the armory: dial 8390. After a buyer, that service is busy for 4 days; the courier is free again the day after her last delivery."
-guide_7_courier_supply,"“Deliver materials”: one lot tomorrow, or two lots (tomorrow and the day after). Buy item by item at her prices +20%, or take the whole lot at 15% off."
+guide_7_card_supply,"Vex's card: dial 8390. After a buyer, that service rests 4 days."
+guide_7_courier_supply,"“Deliver materials”: 1-2 lots, item by item +20%, whole 15% off."
 gsx_finish_woodland,Woodland
 gsx_finish_red_tiger,Red Tiger
 gsx_finish_splinter,Splinter
@@ -1071,5 +1051,36 @@ gsx_finish_every_gold,every Gold weapon
 guide_credits_h,Credits
 guide_credits_intro,"Thank you to everyone who plays, shares feedback, suggests new gear and supports the mod."
 guide_credits_supporters,Supporters
-guide_credits_supporters_v,"Bangles, Mike g"
+guide_credits_supporters_v,"Bangles, Mike g, AlberTTT, Rommel"
 guide_credits_note,Always 100% free. Support the mod & get your name here: ko-fi.com/probablymazz
+# ---- Manual: examples and glossary ----
+guide_5_example,Example: a Viper brings 150 to Vex's buyer.
+guide_1_example,Example: contract II counts with Permit II or Black Market 40.
+guide_2_example,Example: Security Reputation 50 = Permit II: Sentinels sell without evidence.
+guide_4_example,Example: a rank II order with every bonus: 3 order book points.
+guide_3_example,"Example: Serial CNC Module: 2 frames per print, 2 gun parts, 2 guns."
+guide_9_example,Example: .22 press: 1 Scrap Metal = 3 rounds.
+guide_8_example,Example: a Fair gun is New after 3 nights.
+guide_7_example,"Example: a 200 lot: 240 item by item, 170 whole."
+guide_ammochips_example,"Example: flechettes sell +100% without a permit, +50% with Permit III."
+guide_explo_example,"Example: 6 Raw Charges make 6 charges, or 2 Plastic Explosives."
+guide_rare_example,Example: Vex's Tagged Parcel holds 4 perfect ingots; opening it is a crime.
+guide_chem_example,% of the container's liquid. 25 mL = 5 rounds.
+guide_arms_example,"Example: guns worth 1,000 pay 600."
+guide_6_example,Example: 2 Scrap Metal + 1 Filament = 4 Cobra rounds.
+guide_gloss_rank,"Rank (I-III): a gun's tier, contraband level, permit and contract."
+guide_gloss_contraband,"Contraband: sold without a covering permit, it adds evidence."
+guide_gloss_evidence,"Evidence: at 100, Security fines or arrests you."
+guide_gloss_permit,Weapon Permit (I-III): covers guns of its own level only.
+guide_gloss_condition,Condition: Poor to New; better is worth more.
+guide_gloss_purity,Purity: how clean an ingot is; purer prints stronger guns.
+guide_gloss_durability,Durability: prints left on a limited copy.
+guide_gloss_proof,"Proof mark: bronze, silver or gold, from the Shooting Range."
+guide_gloss_book,Order book points: per delivered order; 10 = 5% off at Vex (max 20%).
+guide_gloss_heat,Heat: chance Security spots a stolen item; drops each night.
+guide_gloss_h,Glossary
+ponder_bench_1,Put a worn gun in the left tray and a charged battery in the power slot.
+ponder_bench_2,Fill the right tray with gun parts or metal ingots.
+ponder_bench_3,"Each night the gun gains one condition step: Poor, Fair, Good, Excellent, New."
+ponder_bench_4,"Each step costs {0} gun parts per {1} credits of the gun's value (rounded up), {2} more for New. An ingot counts as {3} parts, a purer one for more."
+ponder_bench_close,Click to close.

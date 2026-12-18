@@ -42,6 +42,12 @@ namespace GunsmithExpansion
 
         public static GameItem Make(string id) => DirectoryMaster.Item(id);
 
+        /// <summary>Destroys a temporary item that was never placed. Not GraphUtils.DestroyIfUnplaced: it reports a loss, and anti-loss mods hook it and give the item back as a copy.</summary>
+        public static void Discard(GameItem item)
+        {
+            if (item != null && item.parentInventory == null) item.Destroy();
+        }
+
         public static T Pick<T>(IList<(T value, int weight)> table)
         {
             int total = 0;

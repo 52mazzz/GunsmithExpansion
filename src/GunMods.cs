@@ -66,6 +66,11 @@ namespace GunsmithExpansion
             GunModHelper.RegisterExclusiveGroup(ReliabilityGroup, REINFORCED_FRAME
                 , ALLOY_LINER
             );
+
+            // These game guns have no overlay anchors for our visible attachments: they would mount unseen.
+            foreach (string gun in new[] { "decker_smg", "stinger_smg", "double_barrel_shotgun" })
+                foreach (string id in new[] { HOLO_SIGHT, SCOPE_2X, MUZZLE_BRAKE, HEAVY_SUPPRESSOR, TACTICAL_LIGHT, BALLISTIC_SIGHT })
+                    ModHelper.SetGunModCompatibility(Gsx.MOD_ID, gun, id, false);
         }
 
         private static GameItem Mod(string id, Slot slot, long value,

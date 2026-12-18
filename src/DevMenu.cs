@@ -28,11 +28,13 @@ namespace GunsmithExpansion
         private static readonly string[] CRATES = { Crates.PARTS, Crates.AMMO, Crates.WEAPON, Crates.COLLECTOR };
 
         // GunsItemDirectory and GunModDirectory ids
-        private static readonly string[] VANILLA_GUNS = { "printed_gun", "handmade_pistol", "heavy_handmade_pistol", "glock_receiver", "revolver", "smg", "shotgun", "stun_gun", "tazer" };
+        private static readonly string[] VANILLA_GUNS = { "printed_gun", "handmade_pistol", "heavy_handmade_pistol", "glock_receiver", "revolver", "smg", "shotgun", "stun_gun", "tazer",
+            "decker_smg", "stinger_smg", "double_barrel_shotgun" };
         private static readonly string[] VANILLA_MODS = { "rds", "rds_makeshift", "silencer", "silencer2", "silencer_makeshift", "barrel", "compensator",
             "mag_10mm", "mag_10mm_high", "mag_10mm_ext", "mag_22", "mag_22_high", "mag_22_ext", "mag_10mm_smg", "mag_10mm_smg_high", "mag_10mm_smg_box",
             "laser", "laser2", "laser_toy", "bipod", "gl", "grip", "stock", "short_stock", "internal_springs", "internal_springs_improved",
-            "trigger_group", "match_barrel", "pistol_switch", "ammo_display", "grip_gel" };
+            "trigger_group", "match_barrel", "pistol_switch", "ammo_display", "grip_gel",
+            "scope_compact", "scope_variable", "sight_ar_reflex", "grip_express", "double_barrel_stock", "double_barrel_pistol_grip" };
 
         private const string WINDOW = "gsx_dev_panel";
 
@@ -75,6 +77,7 @@ namespace GunsmithExpansion
                     "The game's printer with the metal and CNC modules, a power block and a charged battery, every chip of the mod, the .22 and 10mm presses, the serial reloading, serial CNC and nozzle modules, the material bin, a printed part, ingots, scrap, plastic and gun parts."),
                 B("Frames + gun parts", SpawnFrames, "Each printed frame and a gun part to finish it (drop the part on the frame)."),
                 B("Refurbishing bench kit", SpawnBenchKit, "The bench, a full battery, a worn Sentinelle 10, 8 gun parts and an ingot: enough to bring it to New."),
+                B("Ponder: bench", Guide.OpenBenchPonder, "Opens the manual on the bench's page and plays its animated steps."),
             };
             const string CRATE_TIP = "The next collector's crate holds this, until a collector's crate opens. Not saved.";
             var crate = new List<Button>
@@ -698,7 +701,7 @@ namespace GunsmithExpansion
                     GameItem item = Gsx.Make(id);
                     if (item == null) { bad.Add(id + " (null)"); continue; }
                     if (string.IsNullOrEmpty(item.name) || item.name.StartsWith("gsx_")) bad.Add(id + " (no name)");
-                    GraphUtils.DestroyIfUnplaced(item, "Gunsmith self-test");
+                    Gsx.Discard(item);
                 }
                 catch (System.Exception e)
                 {

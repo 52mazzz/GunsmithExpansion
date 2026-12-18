@@ -252,7 +252,8 @@ namespace GunsmithExpansion
                 parts.pouchOn = ChipPouch.Fit(parts.chip);
                 if (parts.pouchOn) ChipPouch.AddPicker(printer, parts);
                 if (parts.pouchOn) LetRackTakePouch(row);
-                parts.loaderOn = parts.left != null && parts.battery != null && parts.modules != null && Autoloader.Fit(printer, parts);
+                // no module grid needed: a modded printer may have none (modules only feed SyncModuleTags, null-safe)
+                parts.loaderOn = parts.left != null && parts.battery != null && Autoloader.Fit(printer, parts);
                 if (!parts.loaderOn && parts.left == null) Warn("the printer's input grid was not found (game update?); the Autoloader stays off.");
                 // set even with both off: the speed guard protects every printer. The cycle function itself is not touched.
                 Action<GameItem, GameInventory, SlotMarker> early = printer.onCycleEndEarlySlotItemFunc;

@@ -1,7 +1,7 @@
 namespace GunsmithExpansion
 {
-    /// <summary>Reloads for .22 and 10mm, plus .45 AFP and 12 gauge rounds: the game defines those calibers
-    /// (GunHelper.CALIBER_45AFP / CALIBER_12GAUGE) but ships no ammo, so ammo buyers would find nothing.</summary>
+    /// <summary>Reloads for .22 and 10mm, plus .45 AFP and 12 gauge rounds. The game ships no .45 AFP ammo;
+    /// its 12 gauge shells now exist too, the mod's stay a separate item.</summary>
     internal static class Ammo
     {
         public const string AMMO_22_RELOAD = "gsx_ammo_22_reload";

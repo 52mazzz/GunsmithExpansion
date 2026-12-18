@@ -8,7 +8,7 @@ namespace GunsmithExpansion
     ///  - chips: the current recipe is copied onto the saved one; a chip in a running print waits for a later load;
     ///  - gun values: replaced only when equal to the old base value (add a GunValues line per change);
     ///  - calibers: Blunderpipe and Riotbreaker 10mm -> 12 gauge, Pile Driver -> .45 AFP;
-    ///  - Viper base stats (RestatViper);
+    ///  - Viper base stats (RestatViper), then guns printed with the base stats in OldStats (RestatSaved);
     ///  - recoil control of guns converted by the caliber kit (CapConverted), the game's guns included.
     /// </summary>
     internal static class Rebalance
@@ -102,8 +102,8 @@ namespace GunsmithExpansion
                         }
                     }
                     if (Retype(item)) retyped++;
-                    if (RestatViper(item)) restated++;
-                    if (CapConverted(item)) capped++;   // after RestatViper, which takes the kit's changes out first
+                    if (RestatViper(item) | RestatSaved(item, fresh)) restated++;   // Viper first: from 2.1.1, then from 3.0.2
+                    if (CapConverted(item)) capped++;   // after the restats, which take the kit's changes out first
                     if (Recaliber(item)) recalibered++;
                     if (GunValues.TryGetValue(item.identifier, out var value))
                     {
@@ -143,13 +143,13 @@ namespace GunsmithExpansion
             {
                 foreach (GameItem m in fresh.Values)
                 {
-                    if (m != null) GraphUtils.DestroyIfUnplaced(m);
+                    Gsx.Discard(m);
                 }
             }
             if (attachments > 0) Gsx.Log.Log("Rebalance: " + attachments + " attachment(s) updated.");
             if (makers > 0) Gsx.Log.Log("Rebalance: " + makers + " gun(s) now show their maker (Guns.Maker).");
             if (recalibered > 0) Gsx.Log.Log("Rebalance: " + recalibered + " gun(s) now in .45 AFP / 12 gauge (Guns.CALIBER_2_0).");
-            if (restated > 0) Gsx.Log.Log("Rebalance: " + restated + " Viper(s) now have the current style, reliability, recoil, ergonomics and accuracy.");
+            if (restated > 0) Gsx.Log.Log("Rebalance: " + restated + " gun(s) now have the current base stats.");
             if (capped > 0) Gsx.Log.Log("Rebalance: " + capped + " converted gun(s) now have at most " + Caliber.MAX_RECOIL + " recoil control.");
             if (retyped > 0) Gsx.Log.Log("Rebalance: " + retyped + " gun(s) now " + Guns.LOW_TIER + " (Guns.LOW_TIER).");
             if (benches > 0) Gsx.Log.Log("Rebalance: " + benches + " refurbishing bench(es) no longer take the module bay expansion kit.");
@@ -234,15 +234,9 @@ namespace GunsmithExpansion
             if (item.identifier != Guns.POCKET_PISTOL || !item.IsTag("ADV_GUN_TAG")) return false;
             try
             {
-                var bare = new int[StatTags.Length];
-                for (int i = 0; i < bare.Length; i++) bare[i] = item.GetTagReadonly(StatTags[i]).GetInt();
+                int[] bare = Stats(item);
                 bool kit = Caliber.IsConverted(item);
-                if (kit)
-                {
-                    bare[0] -= Caliber.FIREPOWER;
-                    bare[REC] -= Caliber.RECOIL;
-                    bare[REL] -= Caliber.PLASTIC_RELIABILITY;
-                }
+                if (kit) Kit(bare, item.identifier, -1);
                 int[] old = ViperBase(true), now = ViperBase(false);
                 // Old on both accuracy and ergonomics (2.1.1); anything else is left alone.
                 if (bare[0] <= 0 || bare[ACC] * now[0] * 2 <= bare[0] * (old[ACC] + now[ACC])
@@ -252,7 +246,7 @@ namespace GunsmithExpansion
                 var prints = new List<(int q, int n)>();
                 for (int q = 0; q <= MAX_PRINT_QUALITY; q++)
                 {
-                    for (int n = 0; n <= Production.NOZZLE_MAX_BONUS; n += Production.NOZZLE_BONUS)
+                    foreach (int n in Nozzles)
                     {
                         if (Same(Printed(old, q, n), bare)) prints.Add((q, n));
                     }
@@ -263,11 +257,7 @@ namespace GunsmithExpansion
                     result = (int[])bare.Clone();
                     foreach (int i in ViperChanged) result[i] = (int)System.Math.Round(bare[i] * (double)now[i] / old[i]);
                 }
-                if (kit)
-                {
-                    result[REC] += Caliber.RECOIL;
-                    result[REL] += Caliber.PLASTIC_RELIABILITY;
-                }
+                if (kit) Kit(result, item.identifier, 1);
                 foreach (int i in ViperChanged)
                 {
                     int value = System.Math.Max(Caliber.MIN_STAT, result[i]);
@@ -281,6 +271,72 @@ namespace GunsmithExpansion
                 Gsx.Log.Error("Viper stats update: " + e);
                 return false;
             }
+        }
+
+        // Base stats before 3.0.3, in StatTags order.
+        private static readonly Dictionary<string, int[]> OldStats = new Dictionary<string, int[]>
+        {
+            { Guns.POCKET_PISTOL, new[] { 18, 15, 35, 55, 50, 15 } },
+            { Guns.COMPACT_SMG, new[] { 48, 42, 45, 45, 55, 35 } },
+            { Guns.SERVICE_10, new[] { 34, 38, 55, 38, 55, 48 } },
+            { Guns.FIVE_SEVEN, new[] { 30, 36, 46, 58, 52, 44 } },
+        };
+        private static readonly int[] Nozzles = { 0, 10, 20, 40 };   // Precision Nozzle steps, current and before 3.0.3
+
+        /// <summary>Guns saved with the base stats in OldStats get the current ones, as in RestatViper but on all six stats.
+        /// A converted gun's recoil may have been capped, so it is not compared. No print found: left alone, so a second
+        /// load (current stats, which no old print gives) changes nothing.</summary>
+        private static bool RestatSaved(GameItem item, Dictionary<string, GameItem> fresh)
+        {
+            if (!OldStats.TryGetValue(item.identifier, out int[] old) || !item.IsTag("ADV_GUN_TAG")) return false;
+            try
+            {
+                GameItem model = GetModel(item.identifier, fresh);
+                if (model == null) return false;
+                int[] bare = Stats(item);
+                bool kit = Caliber.IsConverted(item);
+                if (kit) Kit(bare, item.identifier, -1);
+                var prints = new List<(int q, int n)>();
+                for (int q = 0; q <= MAX_PRINT_QUALITY; q++)
+                {
+                    foreach (int n in Nozzles)
+                    {
+                        int[] p = Printed(old, q, n);
+                        if (kit) p[REC] = bare[REC];
+                        if (Same(p, bare)) prints.Add((q, n));
+                    }
+                }
+                if (prints.Count == 0) return false;
+                int[] result = Printed(Stats(model), prints[prints.Count / 2].q, prints[prints.Count / 2].n);
+                if (kit) Kit(result, item.identifier, 1);
+                for (int i = 0; i < result.Length; i++)
+                {
+                    int value = System.Math.Max(Caliber.MIN_STAT, result[i]);
+                    item.ModifyTag(StatTags[i], state => state.SetInt(value));
+                }
+                GunHelper.UpdateCurrentGunStats(item);
+                return true;
+            }
+            catch (System.Exception e)
+            {
+                Gsx.Log.Error("Gun stats update: " + e);
+                return false;
+            }
+        }
+
+        private static int[] Stats(GameItem item)
+        {
+            var s = new int[StatTags.Length];
+            for (int i = 0; i < s.Length; i++) s[i] = item.GetTagReadonly(StatTags[i]).GetInt();
+            return s;
+        }
+
+        /// <summary>Adds (sign 1) or takes out (sign -1) the caliber kit's changes (Caliber.Convert).</summary>
+        private static void Kit(int[] s, string id, int sign)
+        {
+            s[0] += sign * Caliber.FIREPOWER;
+            s[REC] += sign * Caliber.RECOIL;
+            if (Guns.IsPlastic(id)) s[REL] += sign * Caliber.PLASTIC_RELIABILITY;
         }
 
         private static int[] Printed(int[] stats, int quality, int nozzle)

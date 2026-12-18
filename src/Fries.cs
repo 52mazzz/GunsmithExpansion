@@ -120,7 +120,7 @@ namespace GunsmithExpansion
         }
 
         /// <summary>A game screen is open over the store (reports, phone, PC, papers...). The bubble sits on the overlay
-        /// root, above them, so it must hide. The panels EmporiumEntry.LeaveStore closes, plus the two reports.</summary>
+        /// root, above them, so it must hide. The panels EmporiumEntry.LeaveStore closes, the two reports, menus, map and inspection.</summary>
         public static bool ScreenOpen() =>
             Up(StartOfDayUIManager.Instance?.UIPanel) || Up(EndOfDayUIManager.Instance?.UI) || Up(AdvCalendarUIManager.Instance?.UIPanel)
             || Up(PhoneUIManager.Instance?.phonePanel) || Up(PCUIManager.Instance?.panel) || Up(ReputationUIManager.Instance?.uiPanel)
@@ -129,7 +129,12 @@ namespace GunsmithExpansion
             || Up(ChemScannerUIManager.Instance?.panel) || Up(WaterScannerUIManager.Instance?.panel) || Up(WaterStripUIManager.Instance?.panel)
             || Up(ChemFinisherUIManager.Instance?.UIPanel) || Up(PlantAnalyserUIManager.Instance?.UIPanel) || Up(RecorderUIManager.Instance?.UIPanel)
             || Up(ExchangeUIManager.Instance?.panel) || Up(LabelerUIManager.Instance?.panel) || Up(LabelerBlueUIManager.Instance?.panel)
-            || Up(WildUIManager.Instance?.panel);
+            || Up(WildUIManager.Instance?.panel) || Up(StoreUIManager.Instance?.escapeUIManager?.menuPanel)
+            || Up(StoreUIManager.Instance?.confirmPanelUIManager?.panel) || Up(GameOptionUIManager.Instance?.optionPanel)
+            || Up(DialogSettingUIManager.Instance?.optionPanel) || Up(GameOverUIManager.Instance?.uiPanel)
+            || Up(GenericConfirmationUIManager.Instance?.panel) || Up(LoanPanelUIManager.Instance?.panel) || Up(MapUIManager.Instance?.mapPanel)
+            || Up(ModUIManager.Instance?.panel) || Up(NewsUIManager.Instance?.uiGameObject) || Up(NotebookUIManager.Instance?.panelObject)
+            || Up(ScratcherUIManager.Instance?.ui) || Up(CommissaryUIManager.Instance?.panel) || Up(InspectionUIManager.Instance?.panel);
 
         private static bool Up(GameObject panel) => panel != null && panel.activeInHierarchy;
 
@@ -694,6 +699,7 @@ namespace GunsmithExpansion
                 if (RenderHandler.current == null) return;
                 window = new PixelWindow();
                 window.handler.SetParent(RenderHandler.current.overlayRoot);
+                window.handler.rectTransform.SetAsFirstSibling();   // under the game's own overlay windows (confirm, tooltip, dragged item)
                 window.handler.name = "FR1-ES Bubble";
                 text = new RichTextElement(canResize: false, -1, -1, hasRaycast: false);
                 text.SetPadding(8, 8, 8, 8);

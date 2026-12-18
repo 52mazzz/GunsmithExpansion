@@ -7,6 +7,7 @@ namespace GunsmithExpansion
         public const int ORDER_SHARE_MAX = 40, ORDER_DAY_MAX = 30, TINKERER_RATE_MAX = 200;
 
         private static ConfigEntry<int> orderShare, orderDay, tinkererRate;
+        private static ConfigEntry<bool> finishNotice;
 
         /// <summary>Called once the mod's assets are loaded (OnModAssetsLoaded); from OnEnable the texts are not found yet.</summary>
         public static void Register()
@@ -34,6 +35,8 @@ namespace GunsmithExpansion
                     1, ORDER_DAY_MAX, Gsx.Localized("config_order_day_tip"));
                 tinkererRate = config.Define("tinkerer_rate", 100, Gsx.L("config_section_clients"), Gsx.Localized("config_tinkerer_rate"),
                     0, TINKERER_RATE_MAX, Gsx.Localized("config_tinkerer_rate_tip"));
+                finishNotice = config.Define("finish_notice", true, Gsx.L("config_section_finish"), Gsx.Localized("config_finish_notice"),
+                    Gsx.Localized("config_finish_notice_tip"));
             }
             catch (System.Exception e)
             {
@@ -48,6 +51,9 @@ namespace GunsmithExpansion
 
         /// <summary>The Gun Tinkerer's daily chances, in % of the normal ones (Workshop.TinkererChance).</summary>
         public static int TinkererRate => Clamp(tinkererRate?.Value ?? 100, 0, TINKERER_RATE_MAX);
+
+        /// <summary>The finish unlock notice and its ping (Finish.Notify).</summary>
+        public static bool FinishNotice => finishNotice?.Value ?? true;
 
         private static int Clamp(int v, int min, int max) => v < min ? min : v > max ? max : v;
     }

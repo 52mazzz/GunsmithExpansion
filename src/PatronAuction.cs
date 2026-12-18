@@ -37,7 +37,7 @@ namespace GunsmithExpansion
         private static void SetStr(string key, string value) => ModHelper.SetModData(Gsx.MOD_ID, key, value);
 
         /// <summary>The item's name in the current language; another mod's gun has no "Item" entry: its saved name then.</summary>
-        private static string ItemName(string id, string fallback = null)
+        internal static string ItemName(string id, string fallback = null)
         {
             string name = id.StartsWith("gsx_", StringComparison.Ordinal) ? Gsx.L(id + "_name")
                 : LocHelper.GetLocalizedOrDefault("Item", "item_" + id + "_name", string.IsNullOrEmpty(fallback) ? id : fallback);

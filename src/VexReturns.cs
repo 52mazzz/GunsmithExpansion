@@ -32,7 +32,7 @@ namespace GunsmithExpansion
             ModHelper.SetModData(Gsx.MOD_ID, KEY, ledger.parcels.Count == 0 ? "" : JsonUtility.ToJson(ledger));
 
         // Only whole stacks move: a failed delivery leaves exactly what was recorded.
-        /// <summary>After returning from any afterhour trip, rescues owned mod items (e.g. Crucible) still left in a pocket/bag slot.</summary>
+        /// <summary>After returning from an afterhour trip, rescues owned items the game left in a pocket/bag slot (not saved) because the shop was full.</summary>
         internal static void RescuePockets(string locationId)
         {
             EmporiumEntry store = EmporiumEntry.Instance;
@@ -41,7 +41,9 @@ namespace GunsmithExpansion
             foreach (GameSlotInventory slot in new[] { store.afterhourPocketSlotInvBackpack, store.afterhourPocketSlotInvLeft, store.afterhourPocketSlotInvRight })
             {
                 GameItem item = slot?.childItem;
-                if (item == null || item.identifier == null || !item.identifier.StartsWith("gsx_", StringComparison.Ordinal) || !GeneralHelper.IsItemOwned(item)) continue;
+                if (item == null || item.identifier == null || !GeneralHelper.IsItemOwned(item)) continue;
+                // At Vex every item; elsewhere only ours, the rest stays as in the base game.
+                if (locationId != NightShop.LOCATION_ID && !item.identifier.StartsWith("gsx_", StringComparison.Ordinal)) continue;
                 Gsx.Log.Log("Afterhour pocket rescue (" + (locationId ?? "?") + "): " + item.identifier + ".");
                 BringHome(item, store);
                 rescued = true;
@@ -121,19 +123,18 @@ namespace GunsmithExpansion
                     if (item == null) continue;
                     var members = GraphUtils.FindAllChildrenType<GameItem>(item);
                     members.Add(item);
-                    if (members.Count != nodes.Count) continue;
-                    // Factories can add default features. The game's loader clears those before restoring saved ones.
+                    // Same as the game's loader: clear factory features, restore saved ones, skip those whose owner is unknown.
                     foreach (GameItem member in members) member.RemoveAllFeature();
                     if (features != null)
                         foreach (ItemFeature f in features)
-                            members.First(m => m.uniqueId == f.parentItemUniqueId).itemFeatures.Add(f);
+                            members.FirstOrDefault(m => m.uniqueId == f.parentItemUniqueId)?.itemFeatures.Add(f);
                     if (!Place(item, store)) continue;
                     item = null;
                     ledger.parcels.RemoveAt(i);
                     Write(ledger);
                 }
                 catch (Exception e) { Gsx.Log.Warning("Vex delivery: " + e); }
-                finally { if (item != null) GraphUtils.DestroyIfUnplaced(item); }
+                finally { Gsx.Discard(item); }
             }
         }
     }

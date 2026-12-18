@@ -74,7 +74,8 @@ namespace GunsmithExpansion
             Sell(GunMods.MASTERKEY, 3, 210),
             Sell(GunMods.TASER_MODULE, 2, 110),   // value 80 x 1.4
             // Conversion orders come at every rank, so the kit stays (LessLethal.cs).
-            Sell(LessLethal.KIT, 0, 125),
+            // Above 1.4x: the kit adds its whole value to the gun, so a Vex gun + kit must not beat a best order.
+            Sell(LessLethal.KIT, 0, 155),
             Sell(Caliber.KIT, 2, 105),   // 10mm caliber kit (Caliber.cs, fitted by the bench): value 75 x 1.4, tier of the 10mm guns
 
             Sell(Ammo.AMMO_22_RELOAD, 0, 16),
@@ -153,10 +154,10 @@ namespace GunsmithExpansion
             // 3D printing: the two printer modules the carcasses need (vanilla: weekly Retired Gunsmith only), presses, chips.
             Sell("printer_module_metal", 2, 450),
             Sell("printer_module_cnc", 2, 600),
-            // The game's hoppers (value 300 x 1.4), a Dr. Jackson item from day 21: one pair from contract II, so a printer
-            // loads from a container. Autoloader Kit (Autoloader.cs): the printer draws from the whole store.
-            Sell(HopperHelper.INTAKE_ID, 2, 420),
-            Sell(HopperHelper.OUTLET_ID, 2, 420),
+            // The game's hoppers (value 100 x 1.4), a Dr. Jackson item from day 21: one pair from contract II, so a printer
+            // loads from a container. Autoloader Kit (Autoloader.cs, value 300 x 1.4): the printer draws from the whole store.
+            Sell(HopperHelper.INTAKE_ID, 2, 140),
+            Sell(HopperHelper.OUTLET_ID, 2, 140),
             Sell(Autoloader.KIT_ID, 2, 420),
             Sell(ChipPouch.ID, 0, 70),                        // chip pouch, value 50 x 1.4
             // Production (Production.cs): Precision Nozzle, Serial Reloading Module (value 300 x 1.4), Serial CNC Module.
@@ -191,10 +192,10 @@ namespace GunsmithExpansion
             Sell("printer_chip_gun_part", 2, 360),
             Sell("printer_chip_combat_machete", 2, 576),
             SellUntil(Printing.ChipId(Guns.LL_PISTOL), 0, 2, 300),
-            // Cheap limited copies (LimitedChip.cs), value x 1.2 like the other chips, rank of the permanent chip, up to LimitedChip.LAST_TIER.
-            Sell(LimitedChip.IdOf(Printing.ChipId(Guns.LL_PISTOL)), 0, 150),
-            Sell(LimitedChip.IdOf(Printing.ChipId(Guns.POCKET_PISTOL)), 1, 180),
-            Sell(LimitedChip.IdOf(Production.AttachmentChipId(GunMods.MATCH_TRIGGER)), 1, 150),
+            // Cheap limited copies (LimitedChip.cs), a third of the permanent chip, rank of the permanent chip, up to LimitedChip.LAST_TIER.
+            Sell(LimitedChip.IdOf(Printing.ChipId(Guns.LL_PISTOL)), 0, 100),
+            Sell(LimitedChip.IdOf(Printing.ChipId(Guns.POCKET_PISTOL)), 1, 120),
+            Sell(LimitedChip.IdOf(Production.AttachmentChipId(GunMods.MATCH_TRIGGER)), 1, 100),
             Sell(Production.AttachmentChipId(GunMods.MATCH_TRIGGER), 1, 300),
             Sell(Production.AttachmentChipId(GunMods.ANGLED_GRIP), 1, 265),
             Sell(Production.AttachmentChipId(GunMods.MUZZLE_BRAKE), 1, 310),
@@ -272,6 +273,7 @@ namespace GunsmithExpansion
                 loc.backCounterPosition = (w, h) => new Vector2((float)(w / 2) - (float)(w / 100) * 18f, 0f - (float)(h / 100) * 55f);
             }
             ModHook.OnAfterhourLeaveLate += ReturnNotice;
+            ModHook.OnAfterhourArriveEarly += LeaveIfStillHere;
             ModHook.OnShutterOpenedEarly += VexReturns.Deliver;
             ModHook.OnGoingSleepLate += VexReturns.Deliver;
         }
@@ -279,6 +281,7 @@ namespace GunsmithExpansion
         public static void Unregister()
         {
             ModHook.OnAfterhourLeaveLate -= ReturnNotice;
+            ModHook.OnAfterhourArriveEarly -= LeaveIfStillHere;
             ModHook.OnShutterOpenedEarly -= VexReturns.Deliver;
             ModHook.OnGoingSleepLate -= VexReturns.Deliver;
         }
@@ -430,12 +433,14 @@ namespace GunsmithExpansion
         // ---- visit -------------------------------------------------------------
 
         private static GameObject priceSheet;
+        private static bool visiting;
 
         private static void Arrive()
         {
             EmporiumEntry shop = EmporiumEntry.Instance;
             MapUIManager map = MapUIManager.Instance;
             if (shop == null || map == null || PlayerStore.Instance == null) return;
+            visiting = true;
             // First: the game opens the panel right after onArrive, and without it shows an empty window with only Return.
             UseMerchantPanel();
 
@@ -597,7 +602,35 @@ namespace GunsmithExpansion
             priceSheet.AddComponent<TooltipContainer>().content = OrderBookLine() + "\n" + Gsx.L("shop_sheet_note");
         }
 
+        // A mod that chains several places a night may travel on without calling Leave: leave on the next arrival.
+        private static void LeaveIfStillHere(string locationId)
+        {
+            if (visiting && locationId != LOCATION_ID) Leave();
+        }
+
         private static void Leave()
+        {
+            visiting = false;
+            try { EmptyCounters(); }
+            finally
+            {
+                // Always, even if a step above failed: the counters, credits and board tab are the store's own by day.
+                VexBoard.DestroyChrome();
+                MapUIManager map = MapUIManager.Instance;
+                if (map != null)
+                {
+                    map.ResetCreditDisplayPosition();
+                    map.DeactivateClientOutsideStore();
+                }
+                if (priceSheet != null)
+                {
+                    UnityEngine.Object.Destroy(priceSheet);
+                    priceSheet = null;
+                }
+            }
+        }
+
+        private static void EmptyCounters()
         {
             if (parcelHung != null && GeneralHelper.IsItemOwned(parcelHung)) RareMaterials.ParcelBought();
             parcelHung = null;
@@ -627,20 +660,10 @@ namespace GunsmithExpansion
             shop.ClearFrontInv();   // Vex's unsold stock
             shop.ClearBackInv();
             map.TransferCounterToBackInv();
-            // The game clears loose outing items after this callback. Return the filled bag first.
-            foreach (GameSlotInventory slot in new[] { shop.afterhourPocketSlotInvBackpack, shop.afterhourPocketSlotInvLeft, shop.afterhourPocketSlotInvRight })
-                VexReturns.BringHome(slot?.childItem, shop);
+            // Bag and hands: the game brings them home after this callback (other mods hook that step); RescuePockets takes what is left.
             foreach (GameItem item in owned) VexReturns.BringHome(item, shop);
             foreach (GameItem item in new List<GameItem>(shop.afterhourInventory.childItems))
                 VexReturns.BringHome(item, shop);
-
-            map.ResetCreditDisplayPosition();
-            map.DeactivateClientOutsideStore();
-            if (priceSheet != null)
-            {
-                UnityEngine.Object.Destroy(priceSheet);
-                priceSheet = null;
-            }
         }
 
         // ---- panel ------------------------------------------------------------

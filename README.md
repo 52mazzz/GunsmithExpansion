@@ -11,7 +11,7 @@ Source code of Vanilla Overhaul - Gunsmith, the gun module of Vanilla Overhaul, 
 Players: get it from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3834619049).
 This repository is for modders who want to read the code or make their mod work alongside it.
 
-Current version: **3.0.2** (game 0.46 / 0.46D). `main` follows development, so it can be a little
+Current version: **3.0.3** (game 0.46 / 0.46D). `main` follows development, so it can be a little
 ahead of the Workshop release; see `CHANGELOG.txt`.
 
 ## Building
@@ -62,10 +62,9 @@ Don't keep a local build and the Workshop subscription active at the same time: 
   - `GunHelper.MultiplyBaseStat` (`PrintQuality.cs`)
   - `GunOrderData.CreateServiceGun` (`LessLethal.cs`)
   - `GunOrderData.CreateServiceOrder` (`LessLethal.cs`)
-  - `GunOrderData.GetTotalReward` (`Progression.cs`)
+  - `GunOrderData.GetCreditReward` (`Progression.cs`)
   - `GunOrderData.IsAccepted` (`LessLethal.cs`)
   - `GunOrderData.OnOrderAccepted` (`Progression.cs`)
-  - `GunOrderData.PlayerHasGunOfTier` (`Progression.cs`)
   - `IconProvider.Awake` (`SpriteRecipes.cs`)
   - `ItemMouseDragHandler.EndDrag` (`Fries.cs`)
   - `ItemMouseDragHandler.StartDrag` (`Fries.cs`)
@@ -82,6 +81,7 @@ Don't keep a local build and the Workshop subscription active at the same time: 
   - `ScavHelper.ScavengeDumpingGrounds` (`SammWeapons.cs`)
   - `ShowcaseHelper.GetDisplayCasePrediction` (`VexCats.cs`, `Workshop.cs`)
   - `StartingPerkIconLoader.Start` (`SpriteRecipes.cs`)
+  - `StoreClient.IsClientRefusingItem` (`GunRack.cs`)
   - `StoreClientListDict.CreateStoreClient` (`Workshop.cs`)
   - `StoreClientListDict.GetClientDisplayName` (`Workshop.cs`)
   - `StoreClientListGun.CreateLLGunSeller` (`Workshop.cs`)

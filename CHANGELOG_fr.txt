@@ -1,3 +1,39 @@
+3.0.3
+Changements
+* Nouveau réglage « Annonce de déblocage » (section Finitions) : coupe la bannière et le son quand une arme débloque une finition. La finition se débloque quand même.
+* Équilibrage : la Vipère .22 et le Frelon sont moins fiables (plastique), le Sentinelle 10 perd un peu de puissance de feu, fiabilité, ergonomie et précision, et le recul et la fiabilité du Five-Seven descendent au niveau du Mk. III.
+* La Buse de précision donne maintenant +10 % par buse (+20 % au plus).
+* Les armes que vous avez déjà prennent les nouvelles stats toutes seules.
+* Les contrats de lots d'armes de faction paient maintenant 80 % de la valeur des armes (au lieu de 60 %).
+* Les copies limitées de puces chez Vex coûtent maintenant le tiers de la puce : 120 pour la Vipère .22, 100 pour le Gardien-10 et la Détente de compétition.
+* Le Mécène ne traite plus qu'avec les armuriers : il vient la première fois une fois la boutique à vous et le Contrat Vex I signé.
+* Guide d'expertise des revolvers anciens : la page de l'état montre les trois revolvers dans les quatre états, un revolver en bon état porte maintenant quelques marques de manipulation, la page des poinçons a des titres, et la détente de match est plaquée or pour se voir sur l'alliage de compétition.
+* Le stand de tir de Vex range vos armes par nom, puis par valeur.
+* Adapté à la mise à jour du jeu du 12 décembre : les nouvelles armes et les nouveaux accessoires du jeu sont pris en charge, et les accessoires du mod ne vont plus sur le pistolet-mitrailleur Decker, le pistolet-mitrailleur Stinger ni le fusil à double canon.
+* Vex vend les trémies 140 chacune (le jeu les estime maintenant à 100).
+* Le Kit de conversion létale coûte 155 chez Vex (avant 125) : une arme de Vex plus le kit ne rapporte plus davantage que la meilleure commande.
+Corrections de bugs
+* Les commandes payées par un objet comptent de nouveau leur valeur pour les défis de finition, les acheteurs de Vex et la ligne « vaut ».
+* Les objets achetés chez Vex et gardés en main quand la boutique est pleine ne sont plus perdus : Vex les livre à l'ouverture de la boutique s'il y a de la place, y compris ceux qu'elle gardait déjà.
+* En quittant Vex, le jeu et les autres mods comme Transit Quota rapportent d'abord votre sac.
+* Les mods qui récupèrent les objets perdus ne dupliquent plus les objets temporaires du mod.
+* Après une visite chez Vex, les comptoirs, les crédits et l'onglet du tableau de la boutique reviennent toujours à leur état de jour, y compris avec les mods qui enchaînent plusieurs lieux par nuit.
+* Hors départs Armurier, Vex passe aussi dès que vous avez un permis d'arme, et au plus tard le jour 7.
+* Le tournevis sur la FR1-ES ne termine plus la partie : après les avertissements, la Sécurité saisit la FR1-ES et sa puce, et ce qui était monté dessus vous revient.
+* Le représentant de la corpo qui cherche la FR1-ES ne revient plus qu'une fois, et un mensonge réussi avec toutes les FR1-ES cachées rapporte maintenant la puce, posée d'abord sur le comptoir.
+* Les personnages de l'histoire qui achètent une FR1-ES ne reviennent plus réclamer un remboursement avec des répliques qui ne sont pas les leurs.
+* La bulle de la FR1-ES se cache désormais derrière le menu pause, la carte, le carnet et les autres écrans pleins, et reste sous les fenêtres du jeu.
+* La Capsule de charge accepte les cartouches simples empilées par d'autres mods et celles des boîtes de munitions du jeu ouvertes. Le manuel explique ce que veut dire le %.
+* Le Kit d'approvisionnement prend aussi les produits finis dans la sortie des machines, comme les lingots du four.
+* Le Kit d'approvisionnement marche sur les imprimantes sans case de module.
+* Un Casier à armes rempli se vend à un client qui achèterait chacune de ses armes.
+* Les cases du Casier à armes sont plus larges : un pistolet avec le silencieux Owl y entre.
+* Le Mécène ne redemande plus une pièce déjà remise, liste les modèles du fabricant qu'il cherche encore et accepte les armes Redbriar pour Frontier.
+* La ligne « État : Neuf » du Mécène dit comment l'obtenir : imprimée, ou remise à neuf au Banc de remise à neuf.
+* Les finitions des lames n'attendent plus une vente à l'état Neuf.
+* Les commandes de service ne demandent plus de puissance de feu sur les armes sans pièce de puissance de feu ; elles demandent une autre stat.
+* Un immense merci à AlberTTT et Rommel pour les ventilos de GPU ! Le mod reste 100 % gratuit ; si les mises à jour vous plaisent, vous pouvez le soutenir et apparaître dans le Manuel de l'armurier sur Ko-fi : https://ko-fi.com/probablymazz
+
 3.0.2
 Changements
 * Les affiches de Vex et Nutrifruit se plient désormais en 3x1 au lieu de 3x3.

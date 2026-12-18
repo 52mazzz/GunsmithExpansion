@@ -146,7 +146,7 @@ namespace GunsmithExpansion
             return new[]
             {
                 root + MAKES[a.Make] + (a.Condition == Cond.Poor ? "_damage" : ""),   // whole drawing, like the game's damaged hands
-                a.Condition == Cond.Fair ? root + "_wear" : null,
+                a.Condition == Cond.Fair ? root + "_wear" : a.Condition == Cond.Good ? root + "_light" : null,
                 a.Replaced ? root + "_parts" : null,
                 a.Trigger ? root + "_trigger" : null,
                 a.Ported ? root + "_ported" : null,

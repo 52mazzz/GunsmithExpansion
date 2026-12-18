@@ -5,11 +5,11 @@ using UnityEngine;
 namespace GunsmithExpansion
 {
     /// <summary>Gun Locker (id gsx_gun_rack, from its earlier name Gun Rack): one gun per slot, like the game's toolbox
-    /// stores tools (ToolboxHelper.CreateToolboxWindow), four guns in 4x4 cells. Only the store's own guns
-    /// (GunHelper.IsSelfDefenceGun), never a client's service-order gun (SERVICE_GUN_TAG).
+    /// stores tools (ToolboxHelper.CreateToolboxWindow), four guns, 4x2 slots that grow to the gun. Only the store's
+    /// own guns (GunHelper.IsSelfDefenceGun), never a client's service-order gun (SERVICE_GUN_TAG).
     /// Typed WEAPON while it holds a gun, like the Ammo Case with its rounds: the display case counts its guns
     /// (PlayerStore.GetTypesByValue) and a weapon buyer may buy it whole if he wants every gun inside
-    /// (StoreClient.IsClientRefusingItem). It never locks: a search sees the guns and contraband inside counts.
+    /// (GunRackSalePatch). It never locks: a search sees the guns and contraband inside counts.
     /// Gun orders still want the gun itself on the back counter (GunOrderData.ResolveOrderGun).
     /// Slots are saved by order (SaveManager): never change their number or order. A gun is drawn behind the glass
     /// like the bottles in MachineWineRack: the slot hands the locker a sprite (parentItemSpriteModifierForItemFunc),
@@ -35,7 +35,9 @@ namespace GunsmithExpansion
             var panels = new List<MachineryPanel>();
             for (int i = 0; i < SLOTS; i++)
             {
-                var slot = new GameSlotInventory(2, 2);
+                // 4x2 when empty: a drop lands only if the gun's centre is over the slot, and a 2x2 slot missed
+                // pistols with a suppressor. It grows to the gun once filled.
+                var slot = new GameSlotInventory(4, 2);
                 int priority = SLOTS - i;   // fill from the first slot, like the toolbox
                 slot.slotPriorityFunc = (_, _, _) => 5 + priority;
                 slot.mayInventoryAddItemFunc = (gun, _) =>
@@ -83,6 +85,31 @@ namespace GunsmithExpansion
             {
                 rack.RemoveGameItemType(WEAPON);
             }
+        }
+    }
+
+    /// <summary>The game refuses a container if the client wouldn't buy everything inside, down to each gun's
+    /// magazine and rounds (guns themselves skip that, ADV_GUN_TAG). Judge the locker by its guns instead.</summary>
+    [HarmonyLib.HarmonyPatch(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem))]
+    internal static class GunRackSalePatch
+    {
+        private static System.Exception Cleanup(System.Exception error) => PatchGuard.Skip(error, nameof(GunRackSalePatch));
+
+        private static void Postfix(StoreClient __instance, GameItem gameItem, bool ignoreContents, ref bool __result)
+        {
+            try
+            {
+                if (!__result || ignoreContents || gameItem?.identifier != GunRack.ID || LockHelper.IsCurrentlyLocked(gameItem)) return;
+                if (__instance.IsClientRefusingItem(gameItem, true)) return;
+                var row = gameItem.contentWindow?.childElement as MachineryPanelRow;
+                for (int i = 0; i < GunRack.SLOTS; i++)
+                {
+                    List<GameItem> guns = PrinterCycle.Inv<GameSlotInventory>(row, "slot" + i)?.childItems;
+                    if (guns != null && guns.Any(gun => !__instance.IsClientBuyingThisItem(gun))) return;
+                }
+                __result = false;
+            }
+            catch (System.Exception e) { PatchGuard.Fail(nameof(GunRackSalePatch), e); }
         }
     }
 }

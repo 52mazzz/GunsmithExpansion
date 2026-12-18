@@ -149,7 +149,7 @@ namespace GunsmithExpansion
             GameItem model = DirectoryMaster.Has<GameItem>(id) ? DirectoryMaster.Item(id) : null;
             if (model == null) return fallback;
             v = (int)model.unitValue;
-            GraphUtils.DestroyIfUnplaced(model);
+            Gsx.Discard(model);
             reference[id] = v;
             return v;
         }

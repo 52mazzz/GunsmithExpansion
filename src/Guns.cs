@@ -118,8 +118,9 @@ namespace GunsmithExpansion
         }
 
         // Viper base stats. Printed New (+30%), the old 40 / 60 / 70 filled tier-2 reliability orders like a Glock and, with
-        // the 10mm caliber kit, tier-3 handling orders above the game's SMG. Saved Vipers are updated by Rebalance.
-        public const int VIPER_FIREPOWER = 18, VIPER_STYLE = 15, VIPER_RELIABILITY = 35, VIPER_RECOIL = 55, VIPER_ERGONOMICS = 50, VIPER_ACCURACY = 15;
+        // the 10mm caliber kit, tier-3 handling orders above the game's SMG. Plastic: less reliable than the Mk. III (42).
+        // Saved Vipers are updated by Rebalance.
+        public const int VIPER_FIREPOWER = 18, VIPER_STYLE = 15, VIPER_RELIABILITY = 28, VIPER_RECOIL = 55, VIPER_ERGONOMICS = 50, VIPER_ACCURACY = 15;
 
         public static void RegisterItems(ModItemDirectory dir)
         {
@@ -133,9 +134,9 @@ namespace GunsmithExpansion
             dir.Add(SLUG_GUN, () => Gun(SLUG_GUN, LOW_TIER, 210, 2, Sound.Heavy, null,
                 firepower: 38, style: 10, reliability: 30, recoil: 15, ergonomics: 25, accuracy: 20, caliber: 12, repair: 120));
             dir.Add(SERVICE_10, () => Gun(SERVICE_10, "MIDLINE", 240, 2, Sound.Pistol, "pistol_reload",
-                firepower: 34, style: 38, reliability: 55, recoil: 38, ergonomics: 55, accuracy: 48, caliber: 10, repair: 70));
+                firepower: 32, style: 38, reliability: 46, recoil: 38, ergonomics: 52, accuracy: 46, caliber: 10, repair: 70));
             dir.Add(COMPACT_SMG, () => Gun(COMPACT_SMG, LOW_TIER, 250, 3, Sound.Heavy, "smg_reload",
-                firepower: 48, style: 42, reliability: 45, recoil: 45, ergonomics: 55, accuracy: 35, caliber: 22, repair: 50));
+                firepower: 48, style: 42, reliability: 38, recoil: 45, ergonomics: 55, accuracy: 35, caliber: 22, repair: 50));
             dir.Add(HAND_CANNON, () => Gun(HAND_CANNON, "MIDLINE", 400, 3, Sound.Gun, "pistol_reload",
                 firepower: 62, style: 58, reliability: 40, recoil: 15, ergonomics: 30, accuracy: 45, caliber: 45, repair: 50));
             dir.Add(CARBINE, () => Gun(CARBINE, "MIDLINE", 520, 3, Sound.Heavy, "smg_reload",
@@ -152,10 +153,10 @@ namespace GunsmithExpansion
             // sells (style 55), but the buggy AI fails rank 2 reliability 32 orders until refurbished (Good 30, Excellent 34).
             dir.Add(FRIES, () => Fries.Track(Gun(FRIES, "MIDLINE", 280, 2, Sound.Pistol, "pistol_reload",
                 firepower: 32, style: 55, reliability: 30, recoil: 45, ergonomics: 50, accuracy: 68, caliber: 10, repair: 70)));
-            // Rank 2 like the Sentinel 10: .22 so it takes .22 magazines (and the 10mm kit); soft recoil (58) for the rank 2
-            // handling bonus, but under every rank 3 minimum (firepower 57-59, reliability 59).
+            // Rank 2 like the Sentinel 10: .22 so it takes .22 magazines (and the 10mm kit); recoil and
+            // reliability (42) no better than the Mk. III, under every rank 3 minimum (firepower 57-59, reliability 59).
             dir.Add(FIVE_SEVEN, () => Gun(FIVE_SEVEN, "MIDLINE", 260, 2, Sound.Pistol, "pistol_reload_light",
-                firepower: 30, style: 36, reliability: 46, recoil: 58, ergonomics: 52, accuracy: 44, caliber: 22, repair: 65));
+                firepower: 30, style: 36, reliability: 42, recoil: 42, ergonomics: 52, accuracy: 44, caliber: 22, repair: 65));
             // High-end rank 3: in Good condition each meets the rank 3 minimums (firepower 59, reliability 59). Values are
             // 2.5 to 3.2 x their materials (Printing.Metal): perfect ingot 150, electronic parts 33. Lancet and Stampede:
             // style and recoil set so that the game's full stock brings back their old fixed-stock values.

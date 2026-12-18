@@ -44,10 +44,12 @@ namespace GunsmithExpansion
             ModHook.OnGenerateCustomerNormal += AddScenarioBuyers;
             ModHook.OnHandlingNightlyServicesLate += PlanShadyBuyer;
             RegisterExtraBuyers(true);
+            RegisterOrderGuns();
         }
 
         public static void Unregister()
         {
+            GunOrderData.RemoveRegisteredGuns(Gsx.MOD_ID);
             ModHelper.RemoveNetworkUpgrades(Gsx.MOD_ID);
             contractsRegistered = false;
             ModHook.OnGameLoadedInit -= RegisterContracts;
@@ -431,26 +433,23 @@ namespace GunsmithExpansion
         }
 
         // ---- mod guns by order tier ---------------------------------------------------
-        /// <summary>Order tier of each mod gun = its contraband level = the permit that covers it.</summary>
-        public static int OrderTierOf(string gunId)
+        /// <summary>Order tier of each mod gun = its contraband level = the permit that covers it. The game then counts
+        /// them when it favors service orders (no owned gun of the order's tier). Uncapped guns: none, they are not for
+        /// orders (owning one must not cut the service orders).</summary>
+        private static void RegisterOrderGuns()
         {
-            switch (gunId)
+            string[][] byTier =
             {
-                case SammWeapons.PIPE:
-                case Guns.POCKET_PISTOL: return 1;
-                case Guns.SERVICE_10:
-                case Guns.SLUG_GUN:
-                case Guns.FIVE_SEVEN:
-                case Guns.FRIES:
-                case Guns.GILDED_PISTOL: return 2;
-                case Guns.COMPACT_SMG:
-                case Guns.HAND_CANNON:
-                case Guns.CARBINE:
-                case Guns.MALORIAN:
-                case Guns.SNUB_REVOLVER: return 3;
-                // Uncapped guns: none, they are not for orders (owning one must not cut the service orders)
-                default: return RareMaterials.IsRareGun(gunId) ? 3 : 0;
-            }
+                new[] { SammWeapons.PIPE, Guns.POCKET_PISTOL },
+                new[] { Guns.SERVICE_10, Guns.SLUG_GUN, Guns.GILDED_PISTOL,
+                    Guns.FIVE_SEVEN,
+                    Guns.FRIES,
+                },
+                new[] { Guns.COMPACT_SMG, Guns.HAND_CANNON, Guns.CARBINE, Guns.MALORIAN, Guns.SNUB_REVOLVER },
+                RareMaterials.GUNS,
+            };
+            for (int i = 0; i < byTier.Length; i++)
+                foreach (string id in byTier[i]) GunOrderData.RegisterGun(Gsx.MOD_ID, id, Math.Min(i + 1, 3));
         }
     }
 
@@ -493,7 +492,7 @@ namespace GunsmithExpansion
     /// own worth (base, condition and attachments; no contraband, event or retail markup), so a good gun is not sold at a
     /// loss, while buying a gun from Vex (1.4x its value at best) to deliver it still earns nothing. Service and "best"
     /// orders keep the game's pay. Shown in the order screen too.</summary>
-    [HarmonyPatch(typeof(GunOrderData), nameof(GunOrderData.GetTotalReward), new[] { typeof(GameItem) })]
+    [HarmonyPatch(typeof(GunOrderData), nameof(GunOrderData.GetCreditReward), new[] { typeof(GameItem) })]
     internal static class ShadyPremiumPatch
     {
         private static Exception Cleanup(Exception error) => PatchGuard.Skip(error, nameof(ShadyPremiumPatch));
@@ -524,27 +523,6 @@ namespace GunsmithExpansion
                     if (f != null && !f.isDisabled && f.GetValueStage() == ItemFeature.ValueStage.Innate) innate += f.GetCurrentValueMod();
             double own = (gun.unitValue + gun.GetComplexeItemValue()) * Math.Max(0.0, 1.0 + innate / 100.0);
             return (int)Math.Round(own) + gun.GetItemMiscValue(useMarkup: false, withChild: true, includeEvents: false, forceMarkup: false, inheritClientMods: false);
-        }
-    }
-
-    /// <summary>The game favors service orders (the client brings their own gun) when the player owns no gun of the
-    /// order's tier, but only knows vanilla guns (GunOrderData.TIER_GUN_IDS): mod guns count too.</summary>
-    [HarmonyPatch(typeof(GunOrderData), nameof(GunOrderData.PlayerHasGunOfTier), new[] { typeof(int) })]
-    internal static class ModGunTierPatch
-    {
-        private static Exception Cleanup(Exception error) => PatchGuard.Skip(error, nameof(ModGunTierPatch));
-
-        private static void Postfix(int tier, ref bool __result)
-        {
-            if (__result || EmporiumEntry.Instance == null) return;
-            foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
-            {
-                if (item.IsTag("ADV_GUN_TAG") && Progression.OrderTierOf(item.identifier) == tier)
-                {
-                    __result = true;
-                    return;
-                }
-            }
         }
     }
 }
